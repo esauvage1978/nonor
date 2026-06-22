@@ -1,0 +1,242 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout
+	title="Contact — Les P'tits Plats de Nonor"
+	description="Contactez Les P'tits Plats de Nonor pour un devis personnalisé. Traiteur événementiel, livraison à domicile et organisation d'événements."
+>
+	<Header />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-subtitle">Parlons de votre projet</p>
+				<h1 class="section-title">Contact</h1>
+				<div class="gold-divider"></div>
+				<p class="page-hero__intro">
+					Vous avez un événement à organiser ? Remplissez le formulaire ci-dessous et nous vous
+					recontacterons dans les plus brefs délais.
+				</p>
+			</div>
+		</section>
+
+		<section class="section">
+			<div class="container contact-grid">
+				<div class="contact-info">
+					<h2 class="contact-info__title">Éléonore Lemaire</h2>
+					<p class="contact-info__role">Les P'tits Plats de Nonor</p>
+					<div class="gold-divider" style="margin-left: 0;"></div>
+					<p class="contact-info__text">
+						Traiteur événementiel, plats livrés à domicile et organisation d'événements.
+						Chaque demande est étudiée avec soin pour vous proposer une offre sur mesure.
+					</p>
+
+					<div class="contact-info__items">
+						<div class="contact-info__item">
+							<span class="contact-info__label">Prestations</span>
+							<span>Petit déjeuner · Planches apéritives · Menus de fête · Mariages</span>
+						</div>
+						<div class="contact-info__item">
+							<span class="contact-info__label">Zone</span>
+							<span>Livraison à domicile &amp; événements sur place</span>
+						</div>
+					</div>
+				</div>
+
+				<form class="contact-form" name="contact" method="POST">
+					<div class="form-group">
+						<label for="name">Nom complet *</label>
+						<input type="text" id="name" name="name" required placeholder="Votre nom" />
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label for="email">Email *</label>
+							<input type="email" id="email" name="email" required placeholder="votre@email.fr" />
+						</div>
+						<div class="form-group">
+							<label for="phone">Téléphone</label>
+							<input type="tel" id="phone" name="phone" placeholder="06 00 00 00 00" />
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="prestation">Type de prestation *</label>
+						<select id="prestation" name="prestation" required>
+							<option value="">Sélectionnez une prestation</option>
+							<option value="petit-dejeuner">Petit déjeuner en livraison</option>
+							<option value="planches">Planches apéritives</option>
+							<option value="menus">Menus de fête / soirée</option>
+							<option value="mariage">Mariage</option>
+							<option value="autre">Autre</option>
+						</select>
+					</div>
+
+					<div class="form-row">
+						<div class="form-group">
+							<label for="date">Date de l'événement</label>
+							<input type="date" id="date" name="date" />
+						</div>
+						<div class="form-group">
+							<label for="guests">Nombre de convives</label>
+							<input type="number" id="guests" name="guests" min="1" placeholder="Ex : 20" />
+						</div>
+					</div>
+
+					<div class="form-group">
+						<label for="message">Votre message *</label>
+						<textarea
+							id="message"
+							name="message"
+							rows="5"
+							required
+							placeholder="Décrivez votre projet, vos envies, vos contraintes alimentaires..."
+						></textarea>
+					</div>
+
+					<button type="submit" class="btn">Envoyer ma demande</button>
+				</form>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 560px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.4fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.contact-info__title {
+		font-family: var(--font-script);
+		font-size: 2.5rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.contact-info__role {
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+		margin-bottom: 0.5rem;
+	}
+
+	.contact-info__text {
+		color: var(--color-gray);
+		line-height: 1.8;
+		margin-bottom: 2rem;
+	}
+
+	.contact-info__items {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.contact-info__item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.contact-info__label {
+		font-size: 0.65rem;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+	}
+
+	.contact-info__item span:last-child {
+		font-size: 0.9rem;
+		color: var(--color-gray);
+	}
+
+	.contact-form {
+		background-color: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+		padding: 2.5rem;
+	}
+
+	.form-group {
+		margin-bottom: 1.25rem;
+	}
+
+	.form-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+
+	.form-group label {
+		display: block;
+		font-size: 0.7rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-black);
+		margin-bottom: 0.5rem;
+	}
+
+	.form-group input,
+	.form-group select,
+	.form-group textarea {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		font-family: var(--font-sans);
+		font-size: 0.9rem;
+		color: var(--color-black);
+		background-color: var(--color-white);
+		border: 1px solid var(--color-gray-light);
+		transition: border-color 0.3s ease;
+	}
+
+	.form-group input:focus,
+	.form-group select:focus,
+	.form-group textarea:focus {
+		outline: none;
+		border-color: var(--color-gold);
+	}
+
+	.form-group textarea {
+		resize: vertical;
+		min-height: 120px;
+	}
+
+	@media (max-width: 768px) {
+		.contact-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+
+		.form-row {
+			grid-template-columns: 1fr;
+		}
+
+		.contact-form {
+			padding: 1.5rem;
+		}
+	}
+</style>

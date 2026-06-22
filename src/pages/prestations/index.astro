@@ -1,0 +1,213 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+
+const prestations = [
+	{
+		id: 'petit-dejeuner',
+		icon: '☕',
+		title: 'Petit déjeuner en livraison',
+		tagline: 'Commencez la journée en douceur',
+		description:
+			'Offrez-vous un réveil gourmand sans effort. Nos paniers petit déjeuner sont composés de viennoiseries fraîches, pains artisanaux, confitures maison, jus pressés et boissons chaudes. Idéal pour un brunch entre amis, un séminaire d\'entreprise ou un événement matinal.',
+		items: ['Viennoiseries & pains variés', 'Confitures & miel artisanal', 'Jus de fruits frais', 'Café, thé & chocolat chaud', 'Options salées disponibles'],
+	},
+	{
+		id: 'planches',
+		icon: '🧀',
+		title: 'Planches apéritives',
+		tagline: 'L\'art de partager',
+		description:
+			'Nos planches apéritives sont de véritables œuvres gourmandes : fromages affinés, charcuteries fines, crudités croquantes, dips maison et touches sucrées-salées. Parfaites pour un apéritif entre amis, un cocktail d\'entreprise ou en entrée de vos réceptions.',
+		items: ['Fromages & charcuteries sélectionnés', 'Crudités & dips maison', 'Touches sucrées-salées', 'Formats individuels ou à partager', 'Adaptées au nombre de convives'],
+	},
+	{
+		id: 'menus',
+		icon: '🎄',
+		title: 'Menus complets pour vos soirées',
+		tagline: 'Fêtes & célébrations',
+		description:
+			'Pour les fêtes de fin d\'année, les anniversaires ou toute célébration familiale, nous proposons des menus complets clé en main : entrée, plat, fromage et dessert. Vous n\'avez qu\'à réchauffer et servir — nous nous occupons du reste.',
+		items: ['Menus entrée / plat / dessert', 'Formules fêtes de fin d\'année', 'Plats à réchauffer ou prêts à servir', 'Options végétariennes', 'Livraison à domicile incluse'],
+	},
+	{
+		id: 'mariage',
+		icon: '💍',
+		title: 'Traiteur pour mariages',
+		tagline: 'Le jour le plus beau de votre vie',
+		description:
+			'Votre mariage mérite une cuisine d\'exception. Nous créons avec vous un menu sur mesure, de l\'apéritif au dessert, en passant par le vin d\'honneur et le repas. Service complet sur votre lieu de réception, avec une présentation soignée et un accompagnement personnalisé.',
+		items: ['Menu personnalisé selon vos goûts', 'Apéritif & vin d\'honneur', 'Repas assis ou buffet', 'Pièce montée & desserts', 'Service sur place'],
+	},
+];
+---
+
+<Layout
+	title="Nos prestations — Les P'tits Plats de Nonor"
+	description="Découvrez nos prestations traiteur : petit déjeuner en livraison, planches apéritives, menus de fête et service mariage."
+>
+	<Header />
+
+	<main>
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-subtitle">Traiteur événementiel</p>
+				<h1 class="section-title">Nos prestations</h1>
+				<div class="gold-divider"></div>
+				<p class="page-hero__intro">
+					Des formules adaptées à chaque occasion, préparées avec soin et livrées directement chez vous
+					ou sur votre lieu de réception.
+				</p>
+			</div>
+		</section>
+
+		{
+			prestations.map((prestation, index) => (
+				<section
+					id={prestation.id}
+					class:list={['prestation', { 'prestation--alt': index % 2 !== 0 }]}
+				>
+					<div class="container prestation__inner">
+						<div class="prestation__icon" aria-hidden="true">{prestation.icon}</div>
+						<div class="prestation__content">
+							<p class="prestation__tagline">{prestation.tagline}</p>
+							<h2 class="prestation__title">{prestation.title}</h2>
+							<div class="gold-divider" style="margin-left: 0;"></div>
+							<p class="prestation__desc">{prestation.description}</p>
+							<ul class="prestation__list">
+								{prestation.items.map((item) => (
+									<li>{item}</li>
+								))}
+							</ul>
+							<a href="/contact" class="btn" style="margin-top: 1.5rem;">Demander un devis</a>
+						</div>
+					</div>
+				</section>
+			))
+		}
+
+		<section class="cta">
+			<div class="container cta__inner">
+				<h2 class="cta__title">Une idée en tête ?</h2>
+				<p class="cta__text">Parlons de votre projet — chaque demande est étudiée avec attention.</p>
+				<a href="/contact" class="btn">Nous contacter</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 600px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.prestation {
+		padding: 5rem 0;
+	}
+
+	.prestation--alt {
+		background-color: var(--color-cream);
+	}
+
+	.prestation__inner {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.prestation__icon {
+		font-size: 4rem;
+		line-height: 1;
+		padding-top: 0.5rem;
+	}
+
+	.prestation__tagline {
+		font-size: 0.7rem;
+		font-weight: 500;
+		letter-spacing: 0.25em;
+		text-transform: uppercase;
+		color: var(--color-gold);
+		margin-bottom: 0.5rem;
+	}
+
+	.prestation__title {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 4vw, 2.75rem);
+		margin-bottom: 0.5rem;
+	}
+
+	.prestation__desc {
+		color: var(--color-gray);
+		line-height: 1.8;
+		margin-bottom: 1.5rem;
+		max-width: 640px;
+	}
+
+	.prestation__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 0.5rem 1.5rem;
+	}
+
+	.prestation__list li {
+		font-size: 0.9rem;
+		color: var(--color-black);
+		padding-left: 1.25rem;
+		position: relative;
+	}
+
+	.prestation__list li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--color-gold);
+		font-size: 0.6rem;
+		top: 0.35rem;
+	}
+
+	.cta {
+		background-color: var(--color-black);
+		padding: 5rem 0;
+	}
+
+	.cta__inner {
+		text-align: center;
+	}
+
+	.cta__title {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 5vw, 3rem);
+		color: var(--color-white);
+		margin-bottom: 1rem;
+	}
+
+	.cta__text {
+		color: rgba(255, 255, 255, 0.7);
+		margin-bottom: 2rem;
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 600px) {
+		.prestation__inner {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+	}
+</style>

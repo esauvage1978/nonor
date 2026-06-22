@@ -1,0 +1,164 @@
+---
+const navLinks = [
+	{ href: '/', label: 'Accueil' },
+	{ href: '/prestations', label: 'Prestations' },
+	{ href: '/contact', label: 'Contact' },
+];
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="header">
+	<div class="container header__inner">
+		<a href="/" class="header__logo">
+			<img src="/images/logo.png" alt="Les P'tits Plats de Nonor" width="180" height="auto" />
+		</a>
+
+		<nav class="header__nav" aria-label="Navigation principale">
+			<ul class="header__list">
+				{
+					navLinks.map((link) => (
+						<li>
+							<a
+								href={link.href}
+								class:list={['header__link', { 'header__link--active': currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) }]}
+							>
+								{link.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+
+		<button class="header__burger" aria-label="Ouvrir le menu" aria-expanded="false">
+			<span></span>
+			<span></span>
+			<span></span>
+		</button>
+	</div>
+</header>
+
+<style>
+	.header {
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		z-index: 100;
+		background-color: rgba(255, 255, 255, 0.97);
+		border-bottom: 1px solid var(--color-gray-light);
+		backdrop-filter: blur(8px);
+	}
+
+	.header__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		height: var(--header-height);
+	}
+
+	.header__logo img {
+		height: 60px;
+		width: auto;
+	}
+
+	.header__list {
+		display: flex;
+		gap: 2.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.header__link {
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--color-black);
+		transition: color 0.3s ease;
+		position: relative;
+	}
+
+	.header__link::after {
+		content: '';
+		position: absolute;
+		bottom: -4px;
+		left: 0;
+		width: 0;
+		height: 1px;
+		background-color: var(--color-gold);
+		transition: width 0.3s ease;
+	}
+
+	.header__link:hover,
+	.header__link--active {
+		color: var(--color-gold);
+	}
+
+	.header__link:hover::after,
+	.header__link--active::after {
+		width: 100%;
+	}
+
+	.header__burger {
+		display: none;
+		flex-direction: column;
+		gap: 5px;
+		background: none;
+		border: none;
+		cursor: pointer;
+		padding: 4px;
+	}
+
+	.header__burger span {
+		display: block;
+		width: 24px;
+		height: 2px;
+		background-color: var(--color-black);
+		transition: all 0.3s ease;
+	}
+
+	@media (max-width: 768px) {
+		.header__burger {
+			display: flex;
+		}
+
+		.header__nav {
+			position: fixed;
+			top: var(--header-height);
+			left: 0;
+			right: 0;
+			background-color: var(--color-white);
+			border-bottom: 1px solid var(--color-gray-light);
+			padding: 1.5rem;
+			transform: translateY(-120%);
+			opacity: 0;
+			transition: all 0.3s ease;
+			pointer-events: none;
+		}
+
+		.header__nav.is-open {
+			transform: translateY(0);
+			opacity: 1;
+			pointer-events: all;
+		}
+
+		.header__list {
+			flex-direction: column;
+			gap: 1.5rem;
+			align-items: center;
+		}
+	}
+</style>
+
+<script>
+	const burger = document.querySelector('.header__burger');
+	const nav = document.querySelector('.header__nav');
+
+	burger?.addEventListener('click', () => {
+		const isOpen = nav?.classList.toggle('is-open');
+		burger.setAttribute('aria-expanded', String(isOpen));
+	});
+</script>

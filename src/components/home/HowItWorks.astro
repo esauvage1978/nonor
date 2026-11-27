@@ -1,0 +1,161 @@
+---
+/**
+ * Deux parcours distincts, fidèles au fonctionnement réel :
+ * pas de paiement en ligne, une demande (formulaire ou téléphone), un devis écrit gratuit,
+ * puis la validation du récapitulatif avec le règlement (aucune commande validée sans règlement).
+ */
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const content = {
+	fr: [
+		{
+			title: 'Pour une commande gourmande',
+			steps: [
+				['Je choisis ma gourmandise', 'Petit déjeuner, planche à partager ou menu de fête.'],
+				['Je fais ma demande', 'Par le formulaire ou par téléphone, avec la date, le lieu et le nombre de personnes.'],
+				['Je reçois mon récapitulatif', 'Le détail de ma commande et son prix, sans engagement tant que je ne l’ai pas validé.'],
+				['Je valide et je me régale', 'Je valide le récapitulatif avec mon règlement (espèces, chèque ou virement), puis je suis livré à l’heure convenue.'],
+			],
+			cta: { label: 'Choisir ma gourmandise', href: getRoutePath('prestations', 'fr') },
+		},
+		{
+			title: 'Pour un événement',
+			steps: [
+				['Je présente mon événement', 'Date, lieu, nombre d’invités, envies : racontez-moi tout.'],
+				['On en parle ensemble', 'Nous affinons le menu, le format et le service.'],
+				['Je reçois une proposition sur mesure', 'Un devis détaillé, gratuit et sans engagement.'],
+				['Je profite de mon événement', 'Le jour J, Nonor s’occupe des plats. Vous, de vos invités.'],
+			],
+			cta: { label: 'Présenter mon événement', href: `${getRoutePath('contact', 'fr')}#formulaire` },
+		},
+	],
+	en: [
+		{
+			title: 'For a food order',
+			steps: [
+				['I pick my treat', 'Breakfast, a sharing board or a party menu.'],
+				['I send my request', 'Through the form or by phone, with the date, place and number of people.'],
+				['I get my summary', 'The details of my order and its price, with no commitment until I approve it.'],
+				['I confirm and enjoy', 'I approve the summary with my payment (cash, cheque or bank transfer), then I get my delivery at the agreed time.'],
+			],
+			cta: { label: 'Choose my treat', href: getRoutePath('prestations', 'en') },
+		},
+		{
+			title: 'For an event',
+			steps: [
+				['I describe my event', 'Date, venue, number of guests, wishes: tell me everything.'],
+				['We talk it through', 'We fine-tune the menu, the format and the service.'],
+				['I get a tailored proposal', 'A detailed, free, no-obligation quote.'],
+				['I enjoy my event', 'On the day, Nonor takes care of the food. You take care of your guests.'],
+			],
+			cta: { label: 'Tell me about my event', href: `${getRoutePath('contact', 'en')}#formulaire` },
+		},
+	],
+}[locale];
+---
+
+<div class="journeys">
+	{
+		content.map((journey, j) => (
+			<section class="journey reveal" aria-labelledby={`journey-${j}`}>
+				<h3 id={`journey-${j}`} class="journey__title">{journey.title}</h3>
+				<ol class="journey__steps">
+					{journey.steps.map(([title, text], i) => (
+						<li class="step">
+							<span class="step__num" aria-hidden="true">{i + 1}</span>
+							<div>
+								<p class="step__title">{title}</p>
+								<p class="step__text">{text}</p>
+							</div>
+						</li>
+					))}
+				</ol>
+				<a href={journey.cta.href} class:list={['btn', { 'btn--outline': j === 0 }]}>
+					{journey.cta.label}
+				</a>
+			</section>
+		))
+	}
+</div>
+
+<style>
+	.journeys {
+		display: grid;
+		gap: var(--space-6);
+	}
+
+	.journey {
+		background-color: var(--color-white);
+		border-radius: var(--radius-lg);
+		padding: var(--space-6) var(--space-5);
+	}
+
+	.journey__title {
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		margin-bottom: var(--space-5);
+	}
+
+	.journey__steps {
+		list-style: none;
+		margin: 0 0 var(--space-6);
+		padding: 0;
+		display: grid;
+		gap: var(--space-4);
+		position: relative;
+	}
+
+	.step {
+		display: grid;
+		grid-template-columns: 2.5rem 1fr;
+		gap: var(--space-4);
+		align-items: start;
+	}
+
+	.step__num {
+		display: grid;
+		place-items: center;
+		width: 2.5rem;
+		height: 2.5rem;
+		border-radius: 50%;
+		border: 1px solid var(--color-gold);
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		color: var(--color-gold-text);
+		background-color: var(--color-cream);
+	}
+
+	.step__title {
+		font-weight: 700;
+		margin: 0.35rem 0 0.15rem;
+	}
+
+	.step__text {
+		margin: 0;
+		font-size: var(--text-sm);
+		color: var(--color-ink-soft);
+		line-height: 1.6;
+	}
+
+	@media (max-width: 479px) {
+		.journey .btn {
+			width: 100%;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.journeys {
+			grid-template-columns: 1fr 1fr;
+		}
+
+		.journey {
+			padding: var(--space-7);
+		}
+	}
+</style>

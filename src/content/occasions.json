@@ -1,0 +1,11 @@
+[
+	{ "id": "anniversaire", "label": { "fr": "Un anniversaire", "en": "A birthday" }, "hint": { "fr": "Menus de fête", "en": "Party menus" }, "prestation": "menus" },
+	{ "id": "mariage", "label": { "fr": "Un mariage", "en": "A wedding" }, "hint": { "fr": "Du vin d'honneur au dessert", "en": "From drinks to dessert" }, "prestation": "mariage" },
+	{ "id": "famille", "label": { "fr": "Un repas de famille", "en": "A family meal" }, "hint": { "fr": "Menus complets", "en": "Full menus" }, "prestation": "menus" },
+	{ "id": "amis", "label": { "fr": "Une soirée entre amis", "en": "A night with friends" }, "hint": { "fr": "Planches à partager", "en": "Sharing boards" }, "prestation": "planches" },
+	{ "id": "surprise", "label": { "fr": "Un petit déjeuner surprise", "en": "A surprise breakfast" }, "hint": { "fr": "Livré au réveil", "en": "Delivered at wake-up" }, "prestation": "petit-dejeuner" },
+	{ "id": "seminaire", "label": { "fr": "Un séminaire", "en": "A seminar" }, "hint": { "fr": "Petit déjeuner d'équipe", "en": "Team breakfast" }, "prestation": "petit-dejeuner" },
+	{ "id": "entreprise", "label": { "fr": "Un cocktail d'entreprise", "en": "A corporate drinks party" }, "hint": { "fr": "Planches apéritives", "en": "Aperitif boards" }, "prestation": "planches" },
+	{ "id": "fetes", "label": { "fr": "Les fêtes de fin d'année", "en": "The festive season" }, "hint": { "fr": "Menus de fête", "en": "Party menus" }, "prestation": "menus" },
+	{ "id": "bapteme", "visible": false, "label": { "fr": "Un baptême", "en": "A christening" }, "hint": { "fr": "À confirmer par Éléonore", "en": "To be confirmed" }, "prestation": "menus" }
+]

@@ -1,0 +1,141 @@
+---
+import { Picture, Image } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getSettings, paragraphs, tr, type Localized } from '../../lib/home';
+import { getIllustration, getPhoto } from '../../lib/media';
+import Logo from '../Logo.astro';
+import SectionHeading from './SectionHeading.astro';
+
+interface Props {
+	locale: Locale;
+	kicker?: Localized;
+	title?: Localized;
+	intro?: Localized;
+}
+
+const { locale, kicker, title, intro } = Astro.props;
+const settings = await getSettings();
+const portrait = settings.portrait ? getPhoto(settings.portrait) : null;
+const frame = getIllustration('cadre-herbes.png');
+const contactHref = getRoutePath('contact', locale);
+const cta = locale === 'fr' ? 'Parler de mon projet avec Éléonore' : 'Talk to Éléonore about my plans';
+---
+
+<div class="story">
+	<figure class="story__visual reveal">
+		<div class:list={['story__portrait', { 'story__portrait--logo': !portrait }]}>
+			{
+				portrait ? (
+					<Picture
+						src={portrait}
+						alt={tr(settings.portraitAlt, locale)}
+						formats={['avif', 'webp']}
+						widths={[360, 540, 720]}
+						sizes="(max-width: 767px) 80vw, 36vw"
+						quality={72}
+						loading="lazy"
+					/>
+				) : (
+					<Logo variant="content" class="story__logo" />
+				)
+			}
+		</div>
+		<Image
+			src={frame}
+			alt=""
+			widths={[260, 420, 640]}
+			sizes="(max-width: 767px) 55vw, 22vw"
+			format="webp"
+			quality={80}
+			class="story__frame"
+			loading="lazy"
+			aria-hidden="true"
+		/>
+	</figure>
+
+	<div class="story__text">
+		<SectionHeading id="nonor-title" kicker={tr(kicker, locale)} title={tr(title, locale)} align="left" />
+		{paragraphs(intro, locale).map((p) => <p class="story__p">{p}</p>)}
+		<p class="story__signature" aria-hidden="true">Éléonore</p>
+		<a href={contactHref} class="btn btn--outline">{cta}</a>
+	</div>
+</div>
+
+<style>
+	.story {
+		display: grid;
+		gap: var(--space-7);
+		align-items: center;
+	}
+
+	.story__visual {
+		position: relative;
+		margin: 0 auto;
+		width: min(100%, 420px);
+		padding: var(--space-5) var(--space-5) var(--space-6) var(--space-7);
+	}
+
+	.story__portrait {
+		position: relative;
+		aspect-ratio: 4 / 5;
+		border-radius: 999px 999px var(--radius-lg) var(--radius-lg);
+		overflow: hidden;
+		background-color: var(--color-sand);
+	}
+
+	.story__portrait :global(img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.story__portrait--logo {
+		display: grid;
+		place-items: center;
+		background:
+			radial-gradient(60% 50% at 50% 50%, rgba(255, 255, 255, 0.85), transparent 75%),
+			var(--color-sand);
+	}
+
+	.story__portrait--logo :global(.story__logo) {
+		width: 74% !important;
+		height: auto !important;
+		object-fit: contain !important;
+	}
+
+	.story__visual :global(.story__frame) {
+		position: absolute;
+		left: 0;
+		bottom: 0;
+		width: 62%;
+		height: auto;
+		pointer-events: none;
+	}
+
+	.story__p {
+		font-size: var(--text-base);
+		line-height: 1.85;
+		color: var(--color-ink-soft);
+	}
+
+	.story__signature {
+		font-family: var(--font-script);
+		font-size: 2.6rem;
+		line-height: 1;
+		color: var(--color-gold-text);
+		margin: var(--space-4) 0 var(--space-6);
+	}
+
+	@media (min-width: 900px) {
+		.story {
+			grid-template-columns: 0.9fr 1.1fr;
+			gap: clamp(3rem, 7vw, 7rem);
+		}
+
+		.story__visual {
+			width: 100%;
+			max-width: 460px;
+		}
+	}
+</style>

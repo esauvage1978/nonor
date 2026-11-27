@@ -1,0 +1,244 @@
+---
+/**
+ * Galerie des réalisations (photos authentiques uniquement) :
+ * mosaïque éditoriale, chargement différé, agrandissement dans une boîte de dialogue accessible.
+ */
+import { Picture, getImage } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { tr } from '../../lib/home';
+import { getPhoto } from '../../lib/media';
+
+type Photo = {
+	id: string;
+	photo: string;
+	alt: { fr: string; en: string };
+	legende?: { fr: string; en: string };
+	grande: boolean;
+};
+
+interface Props {
+	locale: Locale;
+	photos: Photo[];
+}
+
+const { locale, photos } = Astro.props;
+const labels =
+	locale === 'fr'
+		? { open: 'Agrandir la photo', close: 'Fermer', prev: 'Photo précédente', next: 'Photo suivante', dialog: 'Photo agrandie' }
+		: { open: 'Enlarge photo', close: 'Close', prev: 'Previous photo', next: 'Next photo', dialog: 'Enlarged photo' };
+
+const items = await Promise.all(
+	photos.map(async (p) => {
+		const img = getPhoto(p.photo);
+		const large = await getImage({ src: img, format: 'webp', width: Math.min(img.width, 1280), quality: 80 });
+		return { ...p, img, large: large.src };
+	}),
+);
+---
+
+<ul class="gallery" role="list">
+	{
+		items.map((item, i) => (
+			<li class:list={['gallery__item reveal', { 'gallery__item--large': item.grande }]}>
+				<button type="button" class="gallery__button" data-index={i} aria-label={`${labels.open} : ${tr(item.alt, locale)}`}>
+					<Picture
+						src={item.img}
+						alt={tr(item.alt, locale)}
+						formats={['avif', 'webp']}
+						widths={[320, 560, 800]}
+						sizes={item.grande ? '(max-width: 767px) 100vw, 50vw' : '(max-width: 767px) 50vw, 25vw'}
+						quality={68}
+						loading="lazy"
+						decoding="async"
+					/>
+				</button>
+				{item.legende && tr(item.legende, locale) && <p class="gallery__caption">{tr(item.legende, locale)}</p>}
+			</li>
+		))
+	}
+</ul>
+
+<dialog class="lightbox" aria-label={labels.dialog}>
+	<figure class="lightbox__figure">
+		<img class="lightbox__img" alt="" />
+		<figcaption class="lightbox__caption"></figcaption>
+	</figure>
+	<button type="button" class="lightbox__btn lightbox__close" aria-label={labels.close}>×</button>
+	<button type="button" class="lightbox__btn lightbox__prev" aria-label={labels.prev}>‹</button>
+	<button type="button" class="lightbox__btn lightbox__next" aria-label={labels.next}>›</button>
+	<script
+		type="application/json"
+		class="lightbox__data"
+		set:html={JSON.stringify(items.map((i) => ({ src: i.large, alt: tr(i.alt, locale), caption: tr(i.legende, locale) })))}
+	/>
+</dialog>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('.lightbox');
+	if (dialog) {
+		const data: { src: string; alt: string; caption: string }[] = JSON.parse(
+			dialog.querySelector('.lightbox__data')?.textContent ?? '[]',
+		);
+		const img = dialog.querySelector<HTMLImageElement>('.lightbox__img')!;
+		const caption = dialog.querySelector<HTMLElement>('.lightbox__caption')!;
+		let current = 0;
+		let opener: HTMLElement | null = null;
+		const show = (i: number) => {
+			current = (i + data.length) % data.length;
+			img.src = data[current].src;
+			img.alt = data[current].alt;
+			caption.textContent = data[current].caption;
+		};
+		document.querySelectorAll<HTMLButtonElement>('.gallery__button').forEach((btn) =>
+			btn.addEventListener('click', () => {
+				opener = btn;
+				show(Number(btn.dataset.index));
+				dialog.showModal();
+			}),
+		);
+		dialog.querySelector('.lightbox__close')?.addEventListener('click', () => dialog.close());
+		dialog.querySelector('.lightbox__prev')?.addEventListener('click', () => show(current - 1));
+		dialog.querySelector('.lightbox__next')?.addEventListener('click', () => show(current + 1));
+		dialog.addEventListener('keydown', (e) => {
+			if (e.key === 'ArrowLeft') show(current - 1);
+			if (e.key === 'ArrowRight') show(current + 1);
+		});
+		dialog.addEventListener('click', (e) => {
+			if (e.target === dialog) dialog.close();
+		});
+		dialog.addEventListener('close', () => opener?.focus());
+	}
+</script>
+
+<style>
+	.gallery {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		grid-auto-flow: dense;
+		gap: var(--space-3);
+	}
+
+	.gallery__item {
+		margin: 0;
+	}
+
+	.gallery__item--large {
+		grid-column: span 2;
+	}
+
+	.gallery__button {
+		display: block;
+		width: 100%;
+		padding: 0;
+		border: 0;
+		background: var(--color-sand);
+		border-radius: var(--radius-md);
+		overflow: hidden;
+		cursor: zoom-in;
+		aspect-ratio: 1;
+	}
+
+	.gallery__item--large .gallery__button {
+		aspect-ratio: 16 / 10;
+	}
+
+	.gallery__button :global(picture),
+	.gallery__button :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.8s var(--ease);
+	}
+
+	.gallery__button:hover :global(img) {
+		transform: scale(1.04);
+	}
+
+	.gallery__caption {
+		font-size: var(--text-xs);
+		color: var(--color-ink-soft);
+		margin: var(--space-2) 0 0;
+	}
+
+	@media (min-width: 768px) {
+		.gallery {
+			grid-template-columns: repeat(4, 1fr);
+			gap: var(--space-4);
+		}
+
+		.gallery__item--large {
+			grid-row: span 2;
+		}
+
+		.gallery__item--large .gallery__button {
+			aspect-ratio: auto;
+			height: calc(100% - 1.75rem);
+		}
+	}
+
+	.lightbox {
+		width: min(96vw, 1100px);
+		max-height: 94vh;
+		padding: 0;
+		border: 0;
+		border-radius: var(--radius-md);
+		background: var(--color-night);
+		color: var(--color-cream);
+	}
+
+	.lightbox::backdrop {
+		background: rgba(20, 16, 13, 0.82);
+	}
+
+	.lightbox__figure {
+		margin: 0;
+	}
+
+	.lightbox__img {
+		display: block;
+		width: 100%;
+		max-height: 84vh;
+		object-fit: contain;
+	}
+
+	.lightbox__caption {
+		padding: var(--space-3) var(--space-5);
+		font-size: var(--text-sm);
+	}
+
+	.lightbox__btn {
+		position: absolute;
+		width: var(--tap-min);
+		height: var(--tap-min);
+		border: 0;
+		border-radius: 50%;
+		background: rgba(250, 248, 245, 0.92);
+		color: var(--color-ink);
+		font-size: 1.6rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.lightbox__close {
+		top: var(--space-3);
+		right: var(--space-3);
+	}
+
+	.lightbox__prev,
+	.lightbox__next {
+		top: 50%;
+		transform: translateY(-50%);
+	}
+
+	.lightbox__prev {
+		left: var(--space-3);
+	}
+
+	.lightbox__next {
+		right: var(--space-3);
+	}
+</style>

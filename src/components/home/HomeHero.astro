@@ -1,0 +1,326 @@
+---
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import type { Locale } from '../../i18n/config';
+import { getUi } from '../../i18n/ui';
+import { ctaHref, tr } from '../../lib/home';
+import { getPhoto, getIllustration } from '../../lib/media';
+import HeroBadge from '../HeroBadge.astro';
+import Icon from '../Icon.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const entry = await getEntry('hero', 'accueil');
+if (!entry) throw new Error('src/content/hero.json : entrée "accueil" manquante');
+const hero = entry.data;
+const photo = getPhoto(hero.photo);
+const sprig = getIllustration('thym');
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<div class="hero__media">
+		<Picture
+			src={photo}
+			alt={tr(hero.photoAlt, locale)}
+			formats={['avif', 'webp']}
+			widths={[480, 640, 828, 1024]}
+			sizes="(max-width: 1023px) 100vw, 56vw"
+			quality={58}
+			loading="eager"
+			fetchpriority="high"
+			class="hero__image"
+		/>
+	</div>
+
+	<div class="container container--wide hero__grid">
+		<div class="hero__content">
+			<img src={sprig.src} width={sprig.width} height={sprig.height} alt="" class="hero__sprig" aria-hidden="true" loading="lazy" />
+			<p class="kicker hero__eyebrow">{tr(hero.eyebrow, locale)}</p>
+			<h1 id="hero-title" class="hero__title">{tr(hero.title, locale)}</h1>
+			<p class="hero__subtitle">{tr(hero.subtitle, locale)}</p>
+			<div class="hero__actions">
+				<a href={ctaHref(hero.primaryCta.route, locale, hero.primaryCta.prestation)} class="btn hero__btn">
+					{tr(hero.primaryCta.label, locale)}
+				</a>
+				<a
+					href={ctaHref(hero.secondaryCta.route, locale, hero.secondaryCta.prestation)}
+					class="btn btn--outline hero__btn hero__btn--secondary"
+				>
+					{tr(hero.secondaryCta.label, locale)}
+				</a>
+			</div>
+			<p class="hero__location">
+				<Icon name="map-pin" size={18} inheritColor />
+				<span>{tr(hero.location, locale)}</span>
+			</p>
+		</div>
+		<div class="hero__frame" aria-hidden="true">
+			<HeroBadge line1={ui.home.heroBadgeLine1} line2={ui.home.heroBadgeLine2} class="hero__badge" />
+		</div>
+	</div>
+</section>
+
+<style>
+	/* ——— Mobile d'abord : photo immersive, texte clair sur voile chaud ——— */
+	.hero {
+		position: relative;
+		display: grid;
+		min-height: clamp(560px, calc(100svh - var(--header-height)), 760px);
+		background-color: var(--color-night);
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.hero__media {
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+	}
+
+	.hero__media :global(picture),
+	.hero__media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.hero__media :global(img) {
+		object-fit: cover;
+		object-position: 40% 35%;
+	}
+
+	.hero__media::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			180deg,
+			rgba(33, 28, 24, 0.1) 0%,
+			rgba(33, 28, 24, 0.45) 32%,
+			rgba(33, 28, 24, 0.86) 60%,
+			rgba(33, 28, 24, 0.94) 100%
+		);
+	}
+
+	.hero__grid {
+		display: flex;
+		align-items: flex-end;
+		padding-top: var(--space-8);
+		padding-bottom: var(--space-6);
+	}
+
+	.hero__content {
+		position: relative;
+		max-width: 36rem;
+		color: var(--color-cream);
+	}
+
+	.hero__sprig {
+		display: none;
+	}
+
+	.hero__eyebrow {
+		color: var(--color-gold-light);
+		margin-bottom: var(--space-3);
+	}
+
+	.hero__title {
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-size: clamp(2.45rem, 1.6rem + 4.2vw, 3.4rem);
+		line-height: 1.12;
+		color: var(--color-white);
+		margin-bottom: var(--space-4);
+		text-wrap: balance;
+	}
+
+	.hero__subtitle {
+		font-size: var(--text-base);
+		line-height: 1.7;
+		color: rgba(250, 248, 245, 0.92);
+		margin-bottom: var(--space-5);
+		max-width: 32rem;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-direction: column;
+		gap: var(--space-3);
+	}
+
+	.hero__btn {
+		width: 100%;
+	}
+
+	.hero__btn:not(.hero__btn--secondary) {
+		background-color: var(--color-cream);
+		border-color: var(--color-cream);
+		color: var(--color-ink);
+	}
+
+	.hero__btn:not(.hero__btn--secondary):hover {
+		background-color: var(--color-gold-light);
+		border-color: var(--color-gold-light);
+	}
+
+	.hero__btn--secondary {
+		background-color: transparent;
+		border-color: rgba(250, 248, 245, 0.75);
+		color: var(--color-cream);
+	}
+
+	.hero__btn--secondary:hover {
+		background-color: var(--color-cream);
+		border-color: var(--color-cream);
+		color: var(--color-ink);
+	}
+
+	.hero__location {
+		display: flex;
+		align-items: flex-start;
+		gap: var(--space-2);
+		margin: var(--space-5) 0 0;
+		font-size: var(--text-xs);
+		line-height: 1.5;
+		color: rgba(250, 248, 245, 0.88);
+	}
+
+	.hero__location :global(.icon) {
+		color: var(--color-gold-light);
+		margin-top: 1px;
+	}
+
+	.hero__frame {
+		display: none;
+	}
+
+	@media (min-width: 560px) {
+		.hero__actions {
+			flex-direction: row;
+			flex-wrap: wrap;
+		}
+
+		.hero__btn {
+			width: auto;
+		}
+	}
+
+	/* ——— Desktop : composition éditoriale, texte sur crème, photo cadrée à droite ——— */
+	@media (min-width: 1024px) {
+		.hero {
+			min-height: clamp(560px, calc(100svh - var(--header-height)), 720px);
+			background-color: var(--color-cream);
+		}
+
+		.hero__media {
+			left: auto;
+			width: 54%;
+			top: var(--space-6);
+			bottom: var(--space-6);
+			right: 0;
+			border-radius: 220px 0 0 220px;
+			overflow: hidden;
+		}
+
+		.hero__media::after {
+			background: linear-gradient(90deg, rgba(33, 28, 24, 0.12), transparent 30%);
+		}
+
+		.hero__media :global(img) {
+			object-position: 30% 50%;
+		}
+
+		.hero__grid {
+			align-items: center;
+			padding-block: var(--space-8);
+		}
+
+		.hero__content {
+			color: var(--color-ink);
+			max-width: min(40%, 34rem);
+		}
+
+		.hero__sprig {
+			display: block;
+			position: absolute;
+			width: 64px;
+			height: auto;
+			top: -1.5rem;
+			left: -5.25rem;
+			transform: rotate(-12deg);
+			opacity: 0.9;
+		}
+
+		.hero__eyebrow {
+			color: var(--color-gold-text);
+		}
+
+		.hero__title {
+			color: var(--color-black);
+			font-size: clamp(3.2rem, 1.2rem + 3.3vw, 4.6rem);
+			margin-bottom: var(--space-5);
+		}
+
+		.hero__subtitle {
+			color: var(--color-ink-soft);
+			font-size: var(--text-lg);
+		}
+
+		.hero__btn:not(.hero__btn--secondary) {
+			background-color: var(--color-gold-button);
+			border-color: var(--color-gold-button);
+			color: var(--color-white);
+		}
+
+		.hero__btn:not(.hero__btn--secondary):hover {
+			background-color: var(--color-gold-button-hover);
+			border-color: var(--color-gold-button-hover);
+			color: var(--color-white);
+		}
+
+		.hero__btn--secondary {
+			border-color: var(--color-gold-text);
+			color: var(--color-gold-text);
+		}
+
+		.hero__btn--secondary:hover {
+			background-color: var(--color-gold-button);
+			border-color: var(--color-gold-button);
+			color: var(--color-white);
+		}
+
+		.hero__location {
+			color: var(--color-ink-soft);
+		}
+
+		.hero__location :global(.icon) {
+			color: var(--color-gold);
+		}
+
+		.hero__frame {
+			display: block;
+			position: absolute;
+			left: 46%;
+			bottom: clamp(2.5rem, 7vh, 4.5rem);
+			transform: translateX(-50%);
+			z-index: 2;
+		}
+
+		.hero__frame :global(.hero-badge__image) {
+			width: clamp(7.5rem, 9vw, 9.5rem);
+			filter: drop-shadow(0 10px 18px rgba(40, 24, 12, 0.3));
+		}
+	}
+
+	@media (min-width: 1600px) {
+		.hero__media {
+			width: 52%;
+			right: calc((100vw - var(--max-width-wide)) / 2 - 4rem);
+			border-radius: 220px;
+		}
+	}
+</style>

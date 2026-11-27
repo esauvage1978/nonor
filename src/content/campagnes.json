@@ -1,0 +1,82 @@
+[
+	{
+		"id": "fin-annee-2026",
+		"statut": "publie",
+		"priorite": 10,
+		"debut": "2026-11-15",
+		"fin": "2026-12-31",
+		"kicker": {
+			"fr": "Carte de fin d'année 2026",
+			"en": "Year-end menu 2026"
+		},
+		"title": {
+			"fr": "Cette année, profitez des fêtes.",
+			"en": "This year, enjoy the holidays."
+		},
+		"titleAccent": {
+			"fr": "Nonor s'occupe du repas.",
+			"en": "Nonor takes care of the food."
+		},
+		"description": {
+			"fr": "Pain surprise, plateaux apéritifs, entrées, plats à 16 € par personne et plateau de fromages : tout est fait maison et livré chez vous.",
+			"en": "Surprise loaves, aperitif platters, starters, mains at €16 per person and cheese platters: all homemade and delivered to your door."
+		},
+		"points": [
+			{
+				"fr": "Commande avant le 17 décembre pour Noël, avant le 24 décembre pour le Nouvel An",
+				"en": "Order by 17 December for Christmas, by 24 December for New Year's Eve"
+			},
+			{
+				"fr": "Livraison le 24/12 (11 h – 15 h), le 25/12 (9 h – 12 h) et le 31/12 (13 h – 16 h)",
+				"en": "Delivery on 24 Dec (11am – 3pm), 25 Dec (9am – 12pm) and 31 Dec (1pm – 4pm)"
+			}
+		],
+		"imageDesktop": "fin-annee-desktop.png",
+		"imageMobile": "fin-annee-mobile.png",
+		"cta": {
+			"label": {
+				"fr": "Voir la carte et les prix",
+				"en": "See the menu and prices"
+			},
+			"route": "carte-fin-annee"
+		},
+		"ctaSecondaire": {
+			"label": {
+				"fr": "Passer commande",
+				"en": "Place an order"
+			},
+			"route": "contact",
+			"prestation": "menus"
+		}
+	},
+	{
+		"id": "saint-valentin-2027",
+		"statut": "brouillon",
+		"priorite": 5,
+		"debut": "2027-01-20",
+		"fin": "2027-02-14",
+		"kicker": {
+			"fr": "Saint-Valentin",
+			"en": "Valentine's Day"
+		},
+		"title": {
+			"fr": "Un dîner à deux, sans passer la soirée en cuisine.",
+			"en": "Dinner for two, without spending the evening in the kitchen."
+		},
+		"description": {
+			"fr": "Modèle prêt à l'emploi : à compléter avec l'offre réelle avant de passer le statut à « publie ».",
+			"en": "Ready-made template: fill in the real offer before switching the status to \"publie\"."
+		},
+		"imageDesktop": "fin-annee-desktop.png",
+		"imageMobile": "fin-annee-mobile.png",
+		"cta": {
+			"label": {
+				"fr": "Réserver",
+				"en": "Book"
+			},
+			"route": "contact",
+			"prestation": "menus"
+		},
+		"points": []
+	}
+]

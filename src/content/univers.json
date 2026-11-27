@@ -1,0 +1,107 @@
+[
+	{
+		"id": "reveils",
+		"prestation": "petit-dejeuner",
+		"title": {
+			"fr": "Les réveils gourmands",
+			"en": "Tasty mornings"
+		},
+		"accroche": {
+			"fr": "Petits déjeuners et brunchs livrés",
+			"en": "Breakfasts and brunches, delivered"
+		},
+		"description": {
+			"fr": "Viennoiseries, pains, confitures, jus de fruits et boissons chaudes, livrés chez vous ou sur votre lieu de réception. Pour un réveil surprise, un brunch entre amis ou un séminaire.",
+			"en": "Pastries, bread, jams, fruit juice and hot drinks, delivered to your home or venue. For a surprise breakfast, a brunch with friends or a team seminar."
+		},
+		"photo": "petit-dejeuner.png",
+		"photoAlt": {
+			"fr": "Plateau petit déjeuner avec pains, viennoiseries, fruits et jus préparé par Nonor",
+			"en": "Breakfast tray with bread, pastries, fruit and juice prepared by Nonor"
+		},
+		"cta": {
+			"fr": "Composer mon petit déjeuner",
+			"en": "Build my breakfast"
+		}
+	},
+	{
+		"id": "aperos",
+		"prestation": "planches",
+		"title": {
+			"fr": "Les apéros qui rassemblent",
+			"en": "Drinks that bring people together"
+		},
+		"accroche": {
+			"fr": "Planches à partager",
+			"en": "Sharing boards"
+		},
+		"description": {
+			"fr": "Fromages, charcuteries, crudités et dips maison, en format individuel ou à partager, adaptés au nombre de convives. Entre amis ou en entreprise.",
+			"en": "Cheeses, charcuterie, crudités and homemade dips, in individual or sharing formats, sized to your guest list. With friends or colleagues."
+		},
+		"photo": "planche-aperitive.png",
+		"photoAlt": {
+			"fr": "Planche apéritive de charcuteries, fromages et pain préparée par Nonor",
+			"en": "Aperitif board of charcuterie, cheese and bread prepared by Nonor"
+		},
+		"cta": {
+			"fr": "Préparer mon apéro",
+			"en": "Plan my aperitif"
+		},
+		"tarifIndicatif": {
+			"fr": "Repère de prix (carte de fin d'année 2026) : plateau apéritif à partager à 4,50 € par personne, plateau froid de 30 pièces à 28 €.",
+			"en": "Price guide (2026 year-end menu): sharing aperitif platter €4.50 per person, cold platter of 30 pieces €28."
+		}
+	},
+	{
+		"id": "repas",
+		"prestation": "menus",
+		"title": {
+			"fr": "Les repas qui font plaisir",
+			"en": "Meals that make people happy"
+		},
+		"accroche": {
+			"fr": "Menus de fête et repas de famille",
+			"en": "Festive menus and family meals"
+		},
+		"description": {
+			"fr": "Entrée, plat, fromage et dessert, à réchauffer ou prêts à servir, avec des options végétariennes. Pour les anniversaires, les fêtes de fin d'année et les repas en famille.",
+			"en": "Starter, main, cheese and dessert, ready to reheat or serve, with vegetarian options. For birthdays, the festive season and family gatherings."
+		},
+		"photo": "",
+		"illustration": "olivier",
+		"cta": {
+			"fr": "Découvrir les menus",
+			"en": "See the menus"
+		},
+		"tarifIndicatif": {
+			"fr": "Repère de prix (carte de fin d'année 2026) : plats à 16 € par personne, plateau de fromages à 6 € par personne.",
+			"en": "Price guide (2026 year-end menu): mains €16 per person, cheese platter €6 per person."
+		}
+	},
+	{
+		"id": "inoubliables",
+		"prestation": "mariage",
+		"title": {
+			"fr": "Les moments inoubliables",
+			"en": "Unforgettable days"
+		},
+		"accroche": {
+			"fr": "Mariages et réceptions",
+			"en": "Weddings and receptions"
+		},
+		"description": {
+			"fr": "Un menu construit avec vous, du vin d'honneur au dessert, en buffet ou en repas assis, avec service sur place.",
+			"en": "A menu designed with you, from the drinks reception to dessert, as a buffet or a sit-down meal, with on-site service."
+		},
+		"photo": "mariage-pieces-montees.png",
+		"photoAlt": {
+			"fr": "Pièces montées de mariage décorées, préparées par Nonor",
+			"en": "Decorated wedding cakes prepared by Nonor"
+		},
+		"cta": {
+			"fr": "Imaginer mon mariage",
+			"en": "Imagine my wedding"
+		}
+	}
+]

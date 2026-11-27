@@ -1,0 +1,207 @@
+---
+/**
+ * Offre du moment : la campagne publiée et en cours (src/content/campagnes.json)
+ * la plus prioritaire. Aucune campagne active = section absente de la page.
+ */
+import { getImage } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { ctaHref, getActiveCampaign, tr } from '../../lib/home';
+import { getCampaignImage } from '../../lib/media';
+import Icon from '../Icon.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const campaign = await getActiveCampaign();
+
+let desktop, mobile, endIso;
+if (campaign) {
+	const d = getCampaignImage(campaign.imageDesktop);
+	const m = getCampaignImage(campaign.imageMobile);
+	desktop = await getImage({ src: d, format: 'webp', width: 560, quality: 72 });
+	mobile = await getImage({ src: m, format: 'webp', width: 640, quality: 68 });
+	const end = new Date(campaign.fin);
+	end.setHours(23, 59, 59, 999);
+	endIso = end.toISOString();
+}
+---
+
+{
+	campaign && desktop && mobile && (
+		<section class="campaign" aria-labelledby="campaign-title" data-campaign-end={endIso}>
+			<div class="container">
+			<div class="campaign__card">
+				<picture class="campaign__art" aria-hidden="true">
+					<source media="(min-width: 900px)" srcset={desktop.src} width={desktop.attributes.width} height={desktop.attributes.height} />
+					<img
+						src={mobile.src}
+						width={mobile.attributes.width}
+						height={mobile.attributes.height}
+						alt=""
+						loading="lazy"
+						decoding="async"
+					/>
+				</picture>
+				<div class="campaign__content">
+					{campaign.kicker && <p class="kicker">{tr(campaign.kicker, locale)}</p>}
+					<h2 id="campaign-title" class="campaign__title">
+						<span class="campaign__title-main">{tr(campaign.title, locale)}</span>
+						{campaign.titleAccent && <span class="campaign__title-accent">{tr(campaign.titleAccent, locale)}</span>}
+					</h2>
+					<p class="campaign__text">{tr(campaign.description, locale)}</p>
+					{campaign.points.length > 0 && (
+						<ul class="campaign__points">
+							{campaign.points.map((pt) => (
+								<li>
+									<Icon name="check" size={18} />
+									<span>{tr(pt, locale)}</span>
+								</li>
+							))}
+						</ul>
+					)}
+					<div class="campaign__actions">
+						<a href={ctaHref(campaign.cta.route, locale, campaign.cta.prestation)} class="btn">
+							{tr(campaign.cta.label, locale)}
+						</a>
+						{campaign.ctaSecondaire && (
+							<a
+								href={ctaHref(campaign.ctaSecondaire.route, locale, campaign.ctaSecondaire.prestation)}
+								class="link-arrow"
+							>
+								{tr(campaign.ctaSecondaire.label, locale)}
+							</a>
+						)}
+					</div>
+				</div>
+			</div>
+			</div>
+		</section>
+	)
+}
+
+<script>
+	// Le site est statique : si la page a été générée avant la fin de la campagne
+	// mais qu'elle est consultée après, on masque la section côté navigateur.
+	const el = document.querySelector<HTMLElement>('[data-campaign-end]');
+	if (el && Date.now() > Date.parse(el.dataset.campaignEnd ?? '')) el.remove();
+</script>
+
+<style>
+	.campaign__points {
+		list-style: none;
+		padding: 0;
+		margin: 0 0 var(--space-5);
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	.campaign__points li {
+		display: flex;
+		gap: var(--space-2);
+		align-items: flex-start;
+		line-height: 1.5;
+	}
+
+	.campaign__points :global(.icon) {
+		flex: none;
+		margin-top: 0.15rem;
+	}
+
+	.campaign {
+		padding: var(--section-pad) 0 0;
+	}
+
+	.campaign__card {
+		position: relative;
+		display: grid;
+		gap: var(--space-5);
+		padding: var(--space-5) var(--space-4) var(--space-7);
+		background:
+			radial-gradient(120% 80% at 100% 0%, rgba(197, 160, 112, 0.14), transparent 60%),
+			var(--color-sand);
+		border-radius: var(--radius-lg);
+		overflow: hidden;
+	}
+
+	.campaign__art img {
+		display: block;
+		width: min(100%, 520px);
+		height: auto;
+		margin-inline: auto;
+	}
+
+	.campaign__content {
+		text-align: center;
+		padding-inline: var(--space-2);
+	}
+
+	.campaign__title {
+		margin-bottom: var(--space-4);
+	}
+
+	.campaign__title-main {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: var(--text-2xl);
+		line-height: 1.2;
+		color: var(--color-ink);
+		text-wrap: balance;
+	}
+
+	.campaign__title-accent {
+		display: block;
+		font-family: var(--font-script);
+		font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem);
+		line-height: 1.25;
+		color: var(--color-gold-text);
+		margin-top: var(--space-2);
+	}
+
+	.campaign__text {
+		color: var(--color-ink-soft);
+		line-height: 1.75;
+		max-width: 34rem;
+		margin: 0 auto var(--space-5);
+	}
+
+	.campaign__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: var(--space-3) var(--space-5);
+	}
+
+	@media (min-width: 900px) {
+		.campaign__card {
+			grid-template-columns: 1.25fr 1fr;
+			align-items: center;
+			padding: var(--space-8) var(--space-8) var(--space-8) clamp(2rem, 5vw, 5rem);
+		}
+
+		.campaign__content {
+			text-align: left;
+			padding: 0;
+		}
+
+		.campaign__text {
+			margin-left: 0;
+		}
+
+		.campaign__actions {
+			justify-content: flex-start;
+		}
+
+		.campaign__art {
+			order: 2;
+		}
+
+		.campaign__art img {
+			width: auto;
+			max-height: 420px;
+			margin-inline: auto 0;
+		}
+	}
+</style>

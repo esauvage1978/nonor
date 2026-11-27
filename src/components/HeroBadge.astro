@@ -1,5 +1,8 @@
 ---
-import badgeImage from '../assets/hero-badge.png';
+import { getImage } from 'astro:assets';
+import badgeSource from '../assets/hero-badge.png';
+
+const badgeImage = await getImage({ src: badgeSource, format: 'webp', width: Math.min(304, badgeSource.width), quality: 82 });
 
 interface Props {
 	line1: string;
@@ -13,11 +16,11 @@ const { line1, line2, class: className } = Astro.props;
 <aside class:list={['hero-badge', className]} aria-label={`${line1} — ${line2}`}>
 	<img
 		src={badgeImage.src}
-		width={badgeImage.width}
-		height={badgeImage.height}
+		width={badgeImage.attributes.width}
+		height={badgeImage.attributes.height}
 		alt=""
 		class="hero-badge__image"
-		loading="eager"
+		loading="lazy"
 		decoding="async"
 	/>
 </aside>

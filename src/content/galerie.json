@@ -1,0 +1,14 @@
+[
+	{ "id": "buffet", "photo": "buffet-verrines.png", "grande": true, "categorie": "evenement",
+	  "alt": { "fr": "Buffet de verrines, mini-burgers et bouchées salées", "en": "Buffet of verrines, mini burgers and savoury bites" },
+	  "legende": { "fr": "Buffet de verrines et bouchées", "en": "Verrines and savoury bites buffet" } },
+	{ "id": "petit-dej", "photo": "petit-dejeuner.png", "categorie": "petit-dejeuner",
+	  "alt": { "fr": "Plateau petit déjeuner avec pains, viennoiseries et jus", "en": "Breakfast tray with bread, pastries and juice" },
+	  "legende": { "fr": "Plateau petit déjeuner", "en": "Breakfast tray" } },
+	{ "id": "planche", "photo": "planche-aperitive.png", "categorie": "aperitif",
+	  "alt": { "fr": "Planche de charcuteries, fromages et pain", "en": "Board of charcuterie, cheese and bread" },
+	  "legende": { "fr": "Planche apéritive", "en": "Aperitif board" } },
+	{ "id": "mariage", "photo": "mariage-pieces-montees.png", "categorie": "evenement",
+	  "alt": { "fr": "Pièces montées de mariage décorées", "en": "Decorated wedding cakes" },
+	  "legende": { "fr": "Pièces montées de mariage", "en": "Wedding cakes" } }
+]

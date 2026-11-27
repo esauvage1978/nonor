@@ -39,26 +39,71 @@
 }
 
 :root {
+	/* ——— Couleurs : ADN du logo (or, noir, crème) + tons chauds complémentaires ——— */
 	--color-black: #000000;
-	--color-gold: #c5a070;
+	--color-gold: #c5a070; /* or du logo : décor, filets, illustrations (jamais pour du texte) */
 	--color-gold-light: #d4b88a;
-	--color-gold-text: #5c3a1e;
+	--color-gold-soft: #e9dcc6; /* or très clair : fonds de pastilles, bordures douces */
+	--color-gold-text: #5c3a1e; /* or brûlé lisible : textes accentués, boutons (contraste AA) */
 	--color-gold-button: #5c3a1e;
 	--color-gold-button-hover: #4a2f18;
 	--color-gold-on-dark: #d4b88a;
 	--color-white: #ffffff;
-	--color-cream: #faf8f5;
+	--color-cream: #faf8f5; /* fond principal */
+	--color-sand: #f3ebdf; /* fond secondaire sable, accordé à l'or */
 	--color-header: #f9f7f2;
+	--color-ink: #2a2420; /* texte principal, noir chaud */
+	--color-ink-soft: #5b524b; /* texte secondaire (AA sur crème et sable) */
+	--color-sage: #5f6b4f; /* sauge : accent ponctuel (zone éligible, végétal) */
+	--color-sage-soft: #e6e9de;
+	--color-night: #211c18; /* section immersive finale */
 	--color-gray: #4a4a4a;
 	--color-gray-light: #e8e4df;
+	--color-line: rgba(92, 58, 30, 0.16);
 
-	--font-script: 'Parisienne', cursive;
-	--font-serif: 'Playfair Display', serif;
-	--font-sans: 'Nunito Sans', sans-serif;
+	/* ——— Typographies (polices du logo) ——— */
+	--font-script: 'Parisienne', cursive; /* titres de section, accents manuscrits */
+	--font-serif: 'Playfair Display', serif; /* sous-titres, cartes, citations */
+	--font-sans: 'Nunito Sans', sans-serif; /* texte, menu, boutons */
 
+	--text-xs: 0.8125rem;
+	--text-sm: 0.9375rem;
+	--text-base: 1.0625rem;
+	--text-lg: 1.1875rem;
+	--text-xl: clamp(1.35rem, 1.1rem + 0.9vw, 1.65rem);
+	--text-2xl: clamp(1.7rem, 1.3rem + 1.6vw, 2.3rem);
+	--text-script-lg: clamp(2.6rem, 1.8rem + 3.4vw, 4.4rem);
+	--text-script-xl: clamp(2.9rem, 1.9rem + 4.4vw, 5.2rem);
+
+	/* ——— Espacements ——— */
+	--space-1: 0.25rem;
+	--space-2: 0.5rem;
+	--space-3: 0.75rem;
+	--space-4: 1rem;
+	--space-5: 1.5rem;
+	--space-6: 2rem;
+	--space-7: 3rem;
+	--space-8: 4rem;
+	--space-9: 6rem;
+	--section-pad: clamp(4rem, 3rem + 4vw, 7rem);
+
+	/* ——— Formes, ombres, animations ——— */
+	--radius-sm: 6px;
+	--radius-md: 14px;
+	--radius-lg: 28px;
+	--radius-organic: 42% 58% 55% 45% / 48% 42% 58% 52%;
+	--shadow-soft: 0 18px 40px -24px rgba(42, 36, 32, 0.35);
+	--ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+	--dur: 0.35s;
+
+	/* ——— Mise en page ———
+	   Points de rupture utilisés dans les composants : 480px, 768px, 1024px, 1280px */
 	--max-width: 1200px;
+	--max-width-wide: 1320px;
 	--header-height: 112px;
+	--header-height-compact: 72px;
 	--mobile-bar-height: 64px;
+	--tap-min: 48px;
 }
 
 *,
@@ -69,6 +114,14 @@
 
 html {
 	scroll-behavior: smooth;
+	scroll-padding-top: calc(var(--header-height-compact) + 1rem);
+}
+
+@media (max-width: 1180px) {
+	:root {
+		--header-height: 76px;
+		--header-height-compact: 64px;
+	}
 }
 
 body {
@@ -254,4 +307,157 @@ p {
 
 .legal-link-btn:hover {
 	color: var(--color-gold-button-hover);
+}
+
+
+/* =========================================================================
+   Système éditorial (référence graphique de la page d'accueil)
+   ========================================================================= */
+
+body {
+	color: var(--color-ink);
+}
+
+.container--wide {
+	max-width: var(--max-width-wide);
+}
+
+.section--sand {
+	background-color: var(--color-sand);
+}
+
+.section--night {
+	background-color: var(--color-night);
+	color: var(--color-cream);
+}
+
+.kicker {
+	display: inline-block;
+	font-family: var(--font-sans);
+	font-size: var(--text-xs);
+	font-weight: 700;
+	letter-spacing: 0.22em;
+	text-transform: uppercase;
+	color: var(--color-gold-text);
+	margin: 0 0 var(--space-3);
+}
+
+.section--night .kicker {
+	color: var(--color-gold-on-dark);
+}
+
+.lead {
+	font-size: var(--text-lg);
+	line-height: 1.75;
+	color: var(--color-ink-soft);
+}
+
+/* Boutons : zone tactile minimale 48px */
+.btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: var(--space-2);
+	min-height: var(--tap-min);
+	border-radius: 999px;
+	text-align: center;
+	transition:
+		background-color var(--dur) var(--ease),
+		border-color var(--dur) var(--ease),
+		color var(--dur) var(--ease),
+		transform var(--dur) var(--ease);
+}
+
+.btn:active {
+	transform: translateY(1px);
+}
+
+.btn--light {
+	background-color: var(--color-cream);
+	border-color: var(--color-cream);
+	color: var(--color-ink);
+}
+
+.btn--light:hover {
+	background-color: var(--color-gold-light);
+	border-color: var(--color-gold-light);
+	color: var(--color-ink);
+}
+
+.btn--outline-light {
+	background-color: transparent;
+	border-color: rgba(250, 248, 245, 0.7);
+	color: var(--color-cream);
+}
+
+.btn--outline-light:hover {
+	background-color: var(--color-cream);
+	border-color: var(--color-cream);
+	color: var(--color-ink);
+}
+
+/* Lien texte avec flèche */
+.link-arrow {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	min-height: var(--tap-min);
+	font-weight: 700;
+	font-size: var(--text-sm);
+	letter-spacing: 0.04em;
+	color: var(--color-gold-text);
+	text-decoration: underline;
+	text-decoration-color: var(--color-gold);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.35em;
+	transition: text-underline-offset var(--dur) var(--ease), color var(--dur) var(--ease);
+}
+
+.link-arrow::after {
+	content: '→';
+	transition: transform var(--dur) var(--ease);
+}
+
+.link-arrow:hover {
+	color: var(--color-gold-button-hover);
+	text-underline-offset: 0.5em;
+}
+
+.link-arrow:hover::after {
+	transform: translateX(4px);
+}
+
+/* Apparition douce au défilement (sans JavaScript, ignorée si l'utilisateur réduit les animations) */
+@media (prefers-reduced-motion: no-preference) {
+	@supports (animation-timeline: view()) {
+		.reveal {
+			animation: reveal-up linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 35%;
+		}
+	}
+}
+
+@keyframes reveal-up {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition-duration: 0.01ms !important;
+		animation-duration: 0.01ms !important;
+	}
 }

@@ -5,6 +5,7 @@ export type RouteId =
 	| 'prestations'
 	| 'contact'
 	| 'zone'
+	| 'carte-fin-annee'
 	| 'prestation-petit-dejeuner'
 	| 'prestation-planches'
 	| 'prestation-menus'
@@ -20,6 +21,7 @@ export const routes: Record<RouteId, Record<Locale, string>> = {
 	prestations: { fr: '/prestations/', en: '/en/services/' },
 	contact: { fr: '/contact/', en: '/en/contact/' },
 	zone: { fr: '/zone-de-livraison/', en: '/en/delivery-area/' },
+	'carte-fin-annee': { fr: '/carte-fin-annee/', en: '/en/year-end-menu/' },
 	'prestation-petit-dejeuner': {
 		fr: '/prestations/petit-dejeuner/',
 		en: '/en/services/breakfast/',

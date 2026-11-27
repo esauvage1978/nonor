@@ -1,0 +1,13 @@
+[
+	{
+		"id": "modele-a-dupliquer",
+		"visible": false,
+		"auteur": "MODÈLE — Prénom N.",
+		"contexte": { "fr": "Mariage, juin 2026", "en": "Wedding, June 2026" },
+		"texte": {
+			"fr": "MODÈLE À DUPLIQUER : copier ce bloc, coller le vrai avis du client (avec son accord), puis passer \"visible\" à true. Ce modèle ne s'affiche jamais.",
+			"en": "TEMPLATE: copy this block, paste the real customer review (with consent), then set \"visible\" to true. This template is never displayed."
+		},
+		"source": "Google"
+	}
+]

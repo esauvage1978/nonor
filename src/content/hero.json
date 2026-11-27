@@ -1,0 +1,22 @@
+[
+	{
+		"id": "accueil",
+		"eyebrow": { "fr": "Traiteur fait maison près d'Armentières", "en": "Homemade catering near Armentières" },
+		"title": { "fr": "Les bons moments commencent autour d'une bonne table.", "en": "Good times start around a good table." },
+		"subtitle": {
+			"fr": "Des gourmandises faites maison, des moments à partager et une cuisine généreuse pour accompagner les petits et les grands événements de votre vie.",
+			"en": "Homemade treats, moments to share and generous cooking for the small and big occasions in your life."
+		},
+		"photo": "buffet-verrines.png",
+		"photoAlt": {
+			"fr": "Buffet de verrines, mini-burgers et bouchées salées préparé par Les P'tits Plats de Nonor",
+			"en": "Buffet of verrines, mini burgers and savoury bites prepared by Les P'tits Plats de Nonor"
+		},
+		"primaryCta": { "label": { "fr": "Découvrir nos gourmandises", "en": "See what we cook" }, "route": "#gourmandises" },
+		"secondaryCta": { "label": { "fr": "Organiser mon événement", "en": "Plan my event" }, "route": "contact" },
+		"location": {
+			"fr": "Livraison à 15 km autour de La Chapelle-d'Armentières · mariages et événements jusqu'à 65 km",
+			"en": "Delivery within 15 km of La Chapelle-d'Armentières · weddings and events up to 65 km"
+		}
+	}
+]

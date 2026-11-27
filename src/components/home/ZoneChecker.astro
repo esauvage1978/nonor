@@ -1,0 +1,290 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { zoneRadiusDeliveryKm, zoneRadiusWeddingKm } from '../../data/zone';
+import Icon from '../Icon.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const zoneHref = getRoutePath('zone', locale);
+const contactHref = getRoutePath('contact', locale);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const t =
+	locale === 'fr'
+		? {
+				label: 'Votre commune',
+				placeholder: 'Ex. : Armentières, Lille, Bailleul…',
+				submit: 'Vérifier',
+				deliveryTitle: `Livraison à domicile · ${zoneRadiusDeliveryKm} km`,
+				deliveryText: 'Petits déjeuners, planches apéritives et menus de fête livrés chez vous ou sur votre lieu de réception.',
+				eventTitle: `Mariages et événements · ${zoneRadiusWeddingKm} km`,
+				eventText: 'Service traiteur sur place pour vos mariages, fêtes et réceptions, dans le Nord et les départements voisins.',
+				map: 'Voir la carte et toutes les communes',
+				okDelivery: '{c} est dans ma zone de livraison : je peux vous livrer, et je me déplace aussi pour vos événements.',
+				okEvent: '{c} est dans ma zone mariages et événements (65 km). Pour une simple livraison, contactez-moi pour vérifier la faisabilité.',
+				ko: 'Je ne trouve pas « {c} » dans ma zone. Vérifiez l’orthographe, ou contactez-moi : les communes voisines sont étudiées sur demande.',
+				error: 'La vérification est momentanément indisponible. Consultez la carte des communes.',
+				contact: 'Me contacter',
+			}
+		: {
+				label: 'Your town',
+				placeholder: 'e.g. Armentières, Lille, Bailleul…',
+				submit: 'Check',
+				deliveryTitle: `Home delivery · ${zoneRadiusDeliveryKm} km`,
+				deliveryText: 'Breakfasts, aperitif boards and party menus delivered to your home or venue.',
+				eventTitle: `Weddings and events · ${zoneRadiusWeddingKm} km`,
+				eventText: 'On-site catering for weddings, parties and receptions across the Nord and neighbouring areas.',
+				map: 'See the map and every town',
+				okDelivery: '{c} is in my delivery area: I can deliver to you, and I also travel for events.',
+				okEvent: '{c} is in my weddings and events area (65 km). For a simple delivery, get in touch so I can check.',
+				ko: 'I can’t find “{c}” in my area. Check the spelling, or get in touch: neighbouring towns are considered on request.',
+				error: 'The checker is temporarily unavailable. Please see the map of towns.',
+				contact: 'Contact me',
+			};
+---
+
+<div class="zone">
+	<form class="zone__form reveal" data-zone-form data-src={`${base}/zone-communes.json`} data-messages={JSON.stringify(t)} novalidate>
+		<label for="zone-commune" class="zone__label">{t.label}</label>
+		<div class="zone__field">
+			<Icon name="search" size={20} inheritColor class="zone__icon" />
+			<input
+				id="zone-commune"
+				name="commune"
+				type="text"
+				list="zone-communes"
+				autocomplete="address-level2"
+				placeholder={t.placeholder}
+				required
+				aria-describedby="zone-result"
+			/>
+			<datalist id="zone-communes"></datalist>
+			<button type="submit" class="btn zone__submit">{t.submit}</button>
+		</div>
+		<div id="zone-result" class="zone__result" role="status" aria-live="polite"></div>
+		<a href={contactHref} class="link-arrow zone__contact" hidden>{t.contact}</a>
+	</form>
+
+	<div class="zone__facts">
+		<dl class="zone__list">
+		<div class="zone__fact">
+			<dt><Icon name="truck" size={22} />{t.deliveryTitle}</dt>
+			<dd>{t.deliveryText}</dd>
+		</div>
+		<div class="zone__fact">
+			<dt><Icon name="heart" size={22} />{t.eventTitle}</dt>
+			<dd>{t.eventText}</dd>
+		</div>
+		</dl>
+		<p class="zone__map"><a href={zoneHref} class="link-arrow">{t.map}</a></p>
+	</div>
+</div>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('[data-zone-form]');
+	if (form) {
+		const input = form.querySelector<HTMLInputElement>('input')!;
+		const list = form.querySelector<HTMLDataListElement>('datalist')!;
+		const result = form.querySelector<HTMLElement>('.zone__result')!;
+		const contact = form.querySelector<HTMLAnchorElement>('.zone__contact')!;
+		const msg = JSON.parse(form.dataset.messages ?? '{}');
+		let data: Promise<{ d: string[]; w: string[] }> | null = null;
+		const norm = (s: string) =>
+			s
+				.normalize('NFD')
+				.replace(/[\u0300-\u036f]/g, '')
+				.toLowerCase()
+				.replace(/œ/g, 'oe')
+				.replace(/[^a-z0-9]+/g, ' ')
+				.replace(/\b(st)\b/g, 'saint')
+				.trim();
+		const load = () => {
+			if (!data) {
+				data = fetch(form.dataset.src!).then((r) => {
+					if (!r.ok) throw new Error(String(r.status));
+					return r.json();
+				});
+				data
+					.then(({ d, w }) => {
+						const names = [...new Set([...d, ...w])];
+						list.innerHTML = names.map((n) => `<option value="${n.replace(/"/g, '&quot;')}"></option>`).join('');
+					})
+					.catch(() => {});
+			}
+			return data;
+		};
+		input.addEventListener('focus', load, { once: true });
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			const query = input.value.trim();
+			if (!query) {
+				input.focus();
+				return;
+			}
+			result.className = 'zone__result';
+			try {
+				const { d, w } = await load();
+				const q = norm(query);
+				const find = (arr: string[]) => arr.find((n) => norm(n) === q);
+				const inD = find(d);
+				const inW = inD ? undefined : find(w);
+				if (inD) {
+					result.textContent = msg.okDelivery.replace('{c}', inD);
+					result.classList.add('is-ok');
+				} else if (inW) {
+					result.textContent = msg.okEvent.replace('{c}', inW);
+					result.classList.add('is-partial');
+				} else {
+					result.textContent = msg.ko.replace('{c}', query);
+					result.classList.add('is-ko');
+				}
+				contact.hidden = false;
+			} catch {
+				result.textContent = msg.error;
+				result.classList.add('is-ko');
+			}
+		});
+	}
+</script>
+
+<style>
+	.zone {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: var(--space-7);
+		align-items: start;
+	}
+
+	.zone__form {
+		background-color: var(--color-white);
+		border-radius: var(--radius-lg);
+		padding: var(--space-6) var(--space-5);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.zone__label {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		margin-bottom: var(--space-4);
+	}
+
+	.zone__field {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+	}
+
+	.zone__field :global(.zone__icon) {
+		position: absolute;
+		left: 1rem;
+		top: 0.9rem;
+		color: var(--color-gold-text);
+		pointer-events: none;
+	}
+
+	.zone__field input {
+		flex: 1 1 12rem;
+		min-width: 0;
+		min-height: var(--tap-min);
+		padding: 0.75rem 1rem 0.75rem 2.75rem;
+		font: inherit;
+		font-size: 1rem;
+		color: var(--color-ink);
+		background-color: var(--color-cream);
+		border: 1px solid rgba(92, 58, 30, 0.35);
+		border-radius: 999px;
+	}
+
+	.zone__field input:focus-visible {
+		outline: 3px solid var(--color-gold-text);
+		outline-offset: 2px;
+	}
+
+	.zone__submit {
+		flex: 0 0 auto;
+	}
+
+	.zone__result {
+		margin-top: var(--space-4);
+		line-height: 1.6;
+	}
+
+	.zone__result:empty {
+		display: none;
+	}
+
+	.zone__result.is-ok,
+	.zone__result.is-partial,
+	.zone__result.is-ko {
+		padding: var(--space-4);
+		border-radius: var(--radius-md);
+	}
+
+	.zone__result.is-ok {
+		background-color: var(--color-sage-soft);
+		color: #2f3826;
+	}
+
+	.zone__result.is-partial {
+		background-color: var(--color-sand);
+		color: var(--color-gold-text);
+	}
+
+	.zone__result.is-ko {
+		background-color: #f6ece8;
+		color: #6d3524;
+	}
+
+	.zone__contact {
+		margin-top: var(--space-2);
+	}
+
+	.zone__facts,
+	.zone__list {
+		margin: 0;
+		display: grid;
+		gap: var(--space-5);
+	}
+
+	.zone__fact dt {
+		display: flex;
+		align-items: center;
+		gap: var(--space-3);
+		font-weight: 700;
+		margin-bottom: var(--space-2);
+	}
+
+	.zone__fact dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+		color: var(--color-ink-soft);
+		line-height: 1.7;
+		padding-left: calc(22px + var(--space-3));
+	}
+
+	.zone__map {
+		margin: 0;
+	}
+
+	@media (max-width: 479px) {
+		.zone__submit {
+			width: 100%;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.zone {
+			grid-template-columns: 1.1fr 1fr;
+			gap: var(--space-8);
+		}
+
+		.zone__form {
+			padding: var(--space-7);
+		}
+	}
+</style>

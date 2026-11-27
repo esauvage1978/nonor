@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import logoImage from '../assets/logo.png';
 
 interface Props {
@@ -8,24 +9,31 @@ interface Props {
 	class?: string;
 }
 
-const {
-	width = 180,
-	variant = 'header',
-	alt = "Les P'tits Plats de Nonor",
-	class: className = '',
-} = Astro.props;
+const { variant = 'header', alt = "Les P'tits Plats de Nonor", class: className = '' } = Astro.props;
 
-// Attributs intrinsèques pour conserver le ratio d'aspect
-const intrinsicWidth = logoImage.width;
-const intrinsicHeight = logoImage.height;
+// Le logo du header est décoratif : le lien parent porte déjà un aria-label.
 const isDecorative = variant === 'header';
+const widths: Record<string, number[]> = {
+	header: [160, 320, 480],
+	footer: [220, 440],
+	content: [280, 560],
+	hero: [260, 520],
+};
+const sizes: Record<string, string> = {
+	header: '156px',
+	footer: '200px',
+	content: '280px',
+	hero: '250px',
+};
 ---
 
-<img
-	src={logoImage.src}
-	width={intrinsicWidth}
-	height={intrinsicHeight}
+<Image
+	src={logoImage}
 	alt={isDecorative ? '' : alt}
+	widths={widths[variant]}
+	sizes={sizes[variant]}
+	format="webp"
+	quality={90}
 	class:list={['logo', `logo--${variant}`, className]}
 	loading={variant === 'header' ? 'eager' : 'lazy'}
 	decoding="async"
@@ -51,11 +59,13 @@ const isDecorative = variant === 'header';
 		margin-bottom: 1.5rem;
 	}
 
-	@media (max-width: 768px) {
+	@media (max-width: 1180px) {
 		.logo--header {
-			height: 72px;
+			height: 60px;
 		}
+	}
 
+	@media (max-width: 768px) {
 		.logo--hero {
 			height: 110px;
 			margin-inline: auto;
@@ -64,7 +74,7 @@ const isDecorative = variant === 'header';
 	}
 
 	.logo--footer {
-		width: 180px;
+		width: 200px;
 		height: auto;
 	}
 

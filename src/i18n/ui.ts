@@ -5,11 +5,18 @@ export interface UiStrings {
 	skipLink: string;
 	defaultTitle: string;
 	defaultDescription: string;
+	homeTitle: string;
+	homeDescription: string;
 	nav: {
 		home: string;
 		prestations: string;
+		events: string;
+		about: string;
+		realisations: string;
 		zone: string;
 		contact: string;
+		cta: string;
+		closeMenu: string;
 	};
 	header: {
 		logoAria: string;
@@ -189,11 +196,19 @@ const fr: UiStrings = {
 	defaultTitle: "Les P'tits Plats de Nonor — Traiteur Événementiel",
 	defaultDescription:
 		"Traiteur événementiel, plats livrés à domicile et organisation d'événements. Petit déjeuner, planches apéritives, menus de fête et mariages par Éléonore Lemaire.",
+	homeTitle: "Traiteur fait maison près d'Armentières | Les P'tits Plats de Nonor",
+	homeDescription:
+		"Petits déjeuners livrés, planches apéritives, menus de fête et mariages faits maison par Éléonore Lemaire. Livraison autour d'Armentières et de la métropole lilloise, devis gratuit.",
 	nav: {
 		home: 'Accueil',
-		prestations: 'Prestations',
-		zone: 'Zone',
+		prestations: 'Nos gourmandises',
+		events: 'Vos événements',
+		about: 'À propos',
+		realisations: 'Nos réalisations',
+		zone: 'Zone de livraison',
 		contact: 'Contact',
+		cta: 'Demander un devis',
+		closeMenu: 'Fermer le menu',
 	},
 	header: {
 		logoAria: "Les P'tits Plats de Nonor — Accueil",
@@ -224,7 +239,7 @@ const fr: UiStrings = {
 	cookies: {
 		title: 'Gestion des cookies',
 		desc: "Ce site utilise des cookies essentiels au fonctionnement et, avec votre accord, des cookies de mesure d'audience. Vous pouvez accepter, refuser ou personnaliser vos choix.",
-		learnMore: 'En savoir plus',
+		learnMore: 'Lire la politique de confidentialité',
 		acceptAll: 'Tout accepter',
 		rejectAll: 'Tout refuser',
 		customize: 'Personnaliser',
@@ -386,13 +401,21 @@ const fr: UiStrings = {
 const en: UiStrings = {
 	skipLink: 'Skip to main content',
 	defaultTitle: "Les P'tits Plats de Nonor — Event Catering",
+	homeTitle: "Homemade caterer near Armentières | Les P'tits Plats de Nonor",
+	homeDescription:
+		'Breakfast delivery, aperitif boards, party menus and weddings, all homemade by Éléonore Lemaire. Delivery around Armentières and the Lille area, free quotes.',
 	defaultDescription:
 		'Event catering, home delivery and bespoke menus. Breakfast delivery, cheese boards, party menus and weddings by Éléonore Lemaire.',
 	nav: {
 		home: 'Home',
-		prestations: 'Services',
-		zone: 'Area',
+		prestations: 'What we cook',
+		events: 'Your events',
+		about: 'About',
+		realisations: 'Our work',
+		zone: 'Delivery area',
 		contact: 'Contact',
+		cta: 'Get a quote',
+		closeMenu: 'Close menu',
 	},
 	header: {
 		logoAria: "Les P'tits Plats de Nonor — Home",
@@ -423,7 +446,7 @@ const en: UiStrings = {
 	cookies: {
 		title: 'Cookie settings',
 		desc: 'This site uses essential cookies and, with your consent, analytics cookies. You can accept, reject or customise your choices.',
-		learnMore: 'Learn more',
+		learnMore: 'Read our privacy policy',
 		acceptAll: 'Accept all',
 		rejectAll: 'Reject all',
 		customize: 'Customise',
@@ -584,11 +607,34 @@ export function getUi(locale: Locale): UiStrings {
 	return translations[locale];
 }
 
-export function getNavLinks(locale: Locale) {
+/**
+ * Navigation principale. Les entrées « Vos événements », « À propos » et
+ * « Nos réalisations » pointent vers les sections de la page d'accueil.
+ * `withRealisations` est faux tant que la galerie n'a pas assez de photos.
+ */
+export function getNavLinks(locale: Locale, options: { withRealisations?: boolean } = {}) {
+	const ui = getUi(locale);
+	const home = getRoutePath('home', locale);
+	const links = [
+		{ href: home, label: ui.nav.home },
+		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: `${home}#evenements`, label: ui.nav.events },
+		{ href: `${home}#nonor`, label: ui.nav.about },
+	];
+	if (options.withRealisations) {
+		links.push({ href: `${home}#realisations`, label: ui.nav.realisations });
+	}
+	links.push({ href: getRoutePath('contact', locale), label: ui.nav.contact });
+	return links;
+}
+
+/** Liens du pied de page (navigation complète, y compris la zone de livraison) */
+export function getFooterNavLinks(locale: Locale) {
 	const ui = getUi(locale);
 	return [
 		{ href: getRoutePath('home', locale), label: ui.nav.home },
 		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: getRoutePath('carte-fin-annee', locale), label: locale === 'fr' ? "Carte de fin d'année" : 'Year-end menu' },
 		{ href: getRoutePath('zone', locale), label: ui.nav.zone },
 		{ href: getRoutePath('contact', locale), label: ui.nav.contact },
 	];

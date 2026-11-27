@@ -1,9 +1,9 @@
 import type { ImageMetadata } from 'astro';
 import type { Locale } from '../i18n/config';
 import { getRoutePath } from '../i18n/routes';
-import petitDejeunerImage from '../assets/petit-dejeuner.png';
-import planchesImage from '../assets/planches-aperitives.png';
-import mariageImage from '../assets/mariage.png';
+import petitDejeunerImage from '../assets/photos/petit-dejeuner.png';
+import planchesImage from '../assets/photos/planche-aperitive.png';
+import mariageImage from '../assets/photos/mariage-pieces-montees.png';
 
 export type PrestationId = 'petit-dejeuner' | 'planches' | 'menus' | 'mariage';
 

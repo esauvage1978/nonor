@@ -1,0 +1,86 @@
+[
+	{ "id": "hero", "visible": true },
+	{ "id": "reassurance", "visible": true },
+	{ "id": "campagne", "visible": true },
+	{
+		"id": "gourmandises",
+		"visible": true,
+		"kicker": { "fr": "Nos gourmandises", "en": "What we cook" },
+		"title": { "fr": "De quoi vous mettre en appétit", "en": "Something to whet your appetite" },
+		"intro": {
+			"fr": "Quatre façons de passer à table, toutes préparées maison : du premier café du matin jusqu'au dessert d'un mariage.",
+			"en": "Four ways to gather round the table, all homemade: from the first coffee of the morning to the wedding dessert."
+		}
+	},
+	{
+		"id": "nonor",
+		"visible": true,
+		"kicker": { "fr": "Faisons connaissance", "en": "Nice to meet you" },
+		"title": { "fr": "Derrière les petits plats, il y a Nonor", "en": "Behind the little dishes, there's Nonor" },
+		"intro": {
+			"fr": "Nonor, c'est moi : Éléonore Lemaire. Depuis La Chapelle-d'Armentières, je prépare des plats faits maison, avec des produits frais et de saison, et le même soin que pour ma propre table.\n\nUn petit déjeuner livré au réveil, une planche à partager à l'apéro, un menu de fête ou le repas d'un mariage : chaque demande est différente. Alors on en parle ensemble, et je vous prépare une proposition qui vous ressemble, adaptée à vos envies et à votre budget.",
+			"en": "Nonor is me: Éléonore Lemaire. From La Chapelle-d'Armentières, I cook homemade dishes with fresh, seasonal produce and the same care I'd give my own table.\n\nA breakfast delivered as you wake up, a board to share over drinks, a festive menu or a wedding meal: every request is different. So we talk it through together, and I put together a proposal that suits you, your tastes and your budget."
+		}
+	},
+	{
+		"id": "occasions",
+		"visible": true,
+		"kicker": { "fr": "Pour chaque occasion", "en": "For every occasion" },
+		"title": { "fr": "Qu'est-ce qu'on fête ?", "en": "What are we celebrating?" },
+		"intro": {
+			"fr": "Choisissez votre moment, je vous oriente vers la formule qui lui va.",
+			"en": "Pick your moment and I'll point you to the right option."
+		}
+	},
+	{
+		"id": "realisations",
+		"visible": true,
+		"kicker": { "fr": "Nos réalisations", "en": "Our work" },
+		"title": { "fr": "Fait maison, et ça se voit", "en": "Homemade, and it shows" },
+		"intro": {
+			"fr": "Des buffets, plateaux et planches préparés par Nonor.",
+			"en": "Buffets, trays and boards prepared by Nonor."
+		}
+	},
+	{
+		"id": "avis",
+		"visible": true,
+		"kicker": { "fr": "Ils en parlent", "en": "Kind words" },
+		"title": { "fr": "Ils ont partagé un moment gourmand avec Nonor", "en": "They shared a tasty moment with Nonor" }
+	},
+	{
+		"id": "fonctionnement",
+		"visible": true,
+		"kicker": { "fr": "Comment ça marche ?", "en": "How it works" },
+		"title": { "fr": "Simple comme un coup de fil", "en": "As simple as a phone call" },
+		"intro": {
+			"fr": "Pas de panier en ligne : tout passe par un échange direct et un devis écrit, gratuit et sans engagement.",
+			"en": "No online basket: everything goes through a direct conversation and a free, no-obligation written quote."
+		}
+	},
+	{
+		"id": "zone",
+		"visible": true,
+		"kicker": { "fr": "Une cuisine de proximité", "en": "Cooking close to home" },
+		"title": { "fr": "Je viens jusqu'à vous", "en": "I come to you" },
+		"intro": {
+			"fr": "Basée à La Chapelle-d'Armentières, je livre dans un rayon de 15 km et je me déplace jusqu'à 65 km pour les mariages et les grands événements.",
+			"en": "Based in La Chapelle-d'Armentières, I deliver within 15 km and travel up to 65 km for weddings and large events."
+		}
+	},
+	{
+		"id": "faq",
+		"visible": true,
+		"kicker": { "fr": "Questions fréquentes", "en": "FAQ" },
+		"title": { "fr": "Vous vous demandez peut-être…", "en": "You may be wondering…" }
+	},
+	{
+		"id": "contact",
+		"visible": true,
+		"title": { "fr": "Et si on préparait quelque chose de gourmand ensemble ?", "en": "Shall we cook up something delicious together?" },
+		"intro": {
+			"fr": "Racontez-moi votre projet : je vous réponds avec une proposition sur mesure et un devis gratuit.",
+			"en": "Tell me about your plans: I'll get back to you with a tailored proposal and a free quote."
+		}
+	}
+]

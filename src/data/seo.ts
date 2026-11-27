@@ -1,0 +1,59 @@
+import type { Locale } from '../i18n/config';
+import { site } from './site';
+import { zoneCenter, zoneRadiusDeliveryKm, zoneRadiusWeddingKm } from './zone';
+import { getPrestations } from './prestations';
+
+/**
+ * Données structurées de l'entreprise (schema.org), uniquement à partir
+ * d'informations vérifiées dans src/data. L'adresse postale complète,
+ * le SIRET et les horaires seront ajoutés quand ils seront confirmés.
+ */
+export function businessJsonLd(locale: Locale) {
+	const url = locale === 'fr' ? `${site.url}/` : `${site.url}/en/`;
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'FoodEstablishment',
+		'@id': `${site.url}/#entreprise`,
+		name: site.name,
+		url,
+		image: `${site.url}/og/accueil.jpg`,
+		logo: `${site.url}/apple-touch-icon.png`,
+		telephone: '+33660593091',
+		email: site.email,
+		founder: { '@type': 'Person', name: site.owner },
+		description:
+			locale === 'fr'
+				? "Traiteur fait maison près d'Armentières : petits déjeuners livrés, planches apéritives, menus de fête et mariages."
+				: 'Homemade caterer near Armentières: breakfast delivery, aperitif boards, party menus and weddings.',
+		address: {
+			'@type': 'PostalAddress',
+			addressLocality: zoneCenter.name,
+			postalCode: '59930',
+			addressRegion: 'Hauts-de-France',
+			addressCountry: 'FR',
+		},
+		geo: { '@type': 'GeoCoordinates', latitude: zoneCenter.lat, longitude: zoneCenter.lng },
+		areaServed: [
+			{
+				'@type': 'GeoCircle',
+				geoMidpoint: { '@type': 'GeoCoordinates', latitude: zoneCenter.lat, longitude: zoneCenter.lng },
+				geoRadius: zoneRadiusDeliveryKm * 1000,
+				description: locale === 'fr' ? 'Livraison à domicile' : 'Home delivery',
+			},
+			{
+				'@type': 'GeoCircle',
+				geoMidpoint: { '@type': 'GeoCoordinates', latitude: zoneCenter.lat, longitude: zoneCenter.lng },
+				geoRadius: zoneRadiusWeddingKm * 1000,
+				description: locale === 'fr' ? 'Mariages et événements' : 'Weddings and events',
+			},
+		],
+		hasOfferCatalog: {
+			'@type': 'OfferCatalog',
+			name: locale === 'fr' ? 'Prestations traiteur' : 'Catering services',
+			itemListElement: getPrestations(locale).map((p) => ({
+				'@type': 'Offer',
+				itemOffered: { '@type': 'Service', name: p.title, url: `${site.url}${p.href}` },
+			})),
+		},
+	};
+}

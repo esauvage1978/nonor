@@ -1,23 +1,39 @@
 @font-face {
-	font-family: 'Great Vibes';
-	src: url('../assets/fonts/great-vibes-regular.woff2') format('woff2');
+	font-family: 'Parisienne';
+	src: url('../assets/fonts/parisienne-regular.woff2') format('woff2');
 	font-weight: 400;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Allison';
-	src: url('../assets/fonts/allison-regular.woff2') format('woff2');
-	font-weight: 400;
+	font-family: 'Playfair Display';
+	src: url('../assets/fonts/playfair-display-regular.woff2') format('woff2');
+	font-weight: 400 700;
 	font-style: normal;
 	font-display: swap;
 }
 
 @font-face {
-	font-family: 'Montserrat';
-	src: url('../assets/fonts/montserrat-variable.woff2') format('woff2');
-	font-weight: 100 900;
+	font-family: 'Nunito Sans';
+	src: url('../assets/fonts/nunito-sans-regular.woff2') format('woff2');
+	font-weight: 400 500;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Nunito Sans';
+	src: url('../assets/fonts/nunito-sans-bold.woff2') format('woff2');
+	font-weight: 600 700;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Nunito Sans';
+	src: url('../assets/fonts/nunito-sans-black.woff2') format('woff2');
+	font-weight: 800 900;
 	font-style: normal;
 	font-display: swap;
 }
@@ -36,9 +52,9 @@
 	--color-gray: #4a4a4a;
 	--color-gray-light: #e8e4df;
 
-	--font-script: 'Great Vibes', cursive;
-	--font-slogan: 'Allison', cursive;
-	--font-sans: 'Montserrat', sans-serif;
+	--font-script: 'Parisienne', cursive;
+	--font-serif: 'Playfair Display', serif;
+	--font-sans: 'Nunito Sans', sans-serif;
 
 	--max-width: 1200px;
 	--header-height: 112px;
@@ -95,14 +111,20 @@ h1, h2, h3 {
 	margin: 0;
 }
 
-/* Great Vibes is a formal script: apply it to main titles only.
-   h3 stays on the sans family by default (legal headings are 0.875rem).
-   Components that need a script h3 already set font-family: var(--font-script). */
+/* Parisienne: titres script (h1, h2, titres de section).
+   Playfair Display: h3 et titres de cartes.
+   Nunito Sans: texte courant, menu et boutons. */
 h1, h2 {
 	font-family: var(--font-script);
 	font-weight: 400;
-	line-height: 1.2;
+	line-height: 1.35;
 	letter-spacing: 0.01em;
+}
+
+h3 {
+	font-family: var(--font-serif);
+	font-weight: 400;
+	line-height: 1.35;
 }
 
 p {
@@ -155,7 +177,8 @@ p {
 
 .section-title {
 	font-family: var(--font-script);
-	font-size: clamp(2.5rem, 5vw, 3.5rem);
+	font-size: clamp(2.75rem, 5.5vw, 3.75rem);
+	line-height: 1.35;
 	color: var(--color-black);
 	text-align: center;
 	margin-bottom: 0.5rem;

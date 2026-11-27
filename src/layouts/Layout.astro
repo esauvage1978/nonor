@@ -2,7 +2,8 @@
 import CookieBanner from '../components/CookieBanner.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import logoImage from '../assets/logo.png';
-import greatVibesWoff2 from '../assets/fonts/great-vibes-regular.woff2?url';
+import parisienneWoff2 from '../assets/fonts/parisienne-regular.woff2?url';
+import nunitoSansWoff2 from '../assets/fonts/nunito-sans-regular.woff2?url';
 import type { Locale } from '../i18n/config';
 import { htmlLang } from '../i18n/config';
 import { getUi } from '../i18n/ui';
@@ -31,7 +32,8 @@ const pageDescription = description ?? ui.defaultDescription;
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={pageDescription} />
 		<link rel="icon" type="image/png" href={logoImage.src} />
-		<link rel="preload" href={greatVibesWoff2} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={parisienneWoff2} as="font" type="font/woff2" crossorigin />
+		<link rel="preload" href={nunitoSansWoff2} as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>

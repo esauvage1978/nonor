@@ -8,6 +8,7 @@ import Logo from '../Logo.astro';
 import TrustBar from '../TrustBar.astro';
 import HeroBadge from '../HeroBadge.astro';
 import BotanicalSeparator from '../BotanicalSeparator.astro';
+import EngagementIcon from '../EngagementIcon.astro';
 import heroImage from '../../assets/hero-buffet.png';
 
 interface Props {
@@ -118,22 +119,22 @@ const contactHref = getRoutePath('contact', locale);
 
 		<div class="values-grid">
 			<div class="value">
-				<span class="value__icon">🌿</span>
+				<EngagementIcon name="fresh" />
 				<h3 class="value__title">{ui.home.valueFresh}</h3>
 				<p>{ui.home.valueFreshDesc}</p>
 			</div>
 			<div class="value">
-				<span class="value__icon">✨</span>
+				<EngagementIcon name="homemade" />
 				<h3 class="value__title">{ui.home.valueHomemade}</h3>
 				<p>{ui.home.valueHomemadeDesc}</p>
 			</div>
 			<div class="value">
-				<span class="value__icon">🚚</span>
+				<EngagementIcon name="delivery" />
 				<h3 class="value__title">{ui.home.valueDelivery}</h3>
 				<p>{ui.home.valueDeliveryDesc}</p>
 			</div>
 			<div class="value">
-				<span class="value__icon">🎉</span>
+				<EngagementIcon name="custom" />
 				<h3 class="value__title">{ui.home.valueCustom}</h3>
 				<p>{ui.home.valueCustomDesc}</p>
 			</div>
@@ -457,12 +458,6 @@ const contactHref = getRoutePath('contact', locale);
 
 	.value {
 		text-align: center;
-	}
-
-	.value__icon {
-		font-size: 2rem;
-		display: block;
-		margin-bottom: 1rem;
 	}
 
 	.value__title {

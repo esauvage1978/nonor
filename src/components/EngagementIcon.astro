@@ -1,0 +1,65 @@
+---
+/**
+ * Icônes de la section engagements (line art).
+ * Tracés adaptés de Lucide Icons (https://lucide.dev), licence MIT.
+ */
+interface Props {
+	name: 'fresh' | 'homemade' | 'delivery' | 'custom';
+}
+
+const { name } = Astro.props;
+---
+
+<span class="engagement-icon" aria-hidden="true">
+	{name === 'fresh' && (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M11 20a10 10 0 0010-10 25.9 25.9 0 00-1.04-7.281 1 1 0 00-1.755-.325C15.833 5.5 13 5.5 9.8 6.1A7 7 0 0011 20" />
+			<path d="M2 21a5 5 0 012.911-4.544C7.613 15.212 8.351 15.24 11 13" />
+		</svg>
+	)}
+	{name === 'homemade' && (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M10 11v5" />
+			<path d="M14 11v5" />
+			<path d="M6 12.65c0-.457-.316-.844-.727-1.041A4 4 0 017.52 4.034a1.53 1.53 0 001.367-.547 4 4 0 016.225 0 1.53 1.53 0 001.367.547 4 4 0 012.248 7.575c-.411.197-.727.584-.727 1.04V19a2 2 0 01-2 2H8a2 2 0 01-2-2z" />
+			<path d="M6 16h12" />
+		</svg>
+	)}
+	{name === 'delivery' && (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+			<path d="M15 18H9" />
+			<path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+			<circle cx="17" cy="18" r="2" />
+			<circle cx="7" cy="18" r="2" />
+		</svg>
+	)}
+	{name === 'custom' && (
+		<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+			<path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+			<path d="m12 18 2.57-3.5" />
+			<path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+			<path d="M9.35 14.53 12 11.22" />
+			<path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+		</svg>
+	)}
+</span>
+
+<style>
+	.engagement-icon {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 3rem;
+		height: 3rem;
+		margin: 0 auto 1rem;
+		color: var(--color-gold);
+		border: 1px solid currentColor;
+		border-radius: 50%;
+	}
+
+	.engagement-icon svg {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+</style>

@@ -1,73 +1,116 @@
 ---
 import type { Locale } from '../i18n/config';
 import { getAlternateLocalePath } from '../i18n/routes';
-import { localeLabels, type Locale as LocaleType } from '../i18n/config';
+import { localeLabels } from '../i18n/config';
+import { getUi } from '../i18n/ui';
 
 interface Props {
 	locale: Locale;
 }
 
 const { locale } = Astro.props;
+const ui = getUi(locale);
 
 const currentPath = Astro.url.pathname;
-const otherLocale: LocaleType = locale === 'fr' ? 'en' : 'fr';
 const frHref = locale === 'fr' ? currentPath : getAlternateLocalePath(currentPath, 'fr');
 const enHref = locale === 'en' ? currentPath : getAlternateLocalePath(currentPath, 'en');
 ---
 
-<div class="lang-switcher" role="group" aria-label="Language">
-	<a
-		href={frHref}
-		class:list={['lang-switcher__btn', { 'lang-switcher__btn--active': locale === 'fr' }]}
-		aria-current={locale === 'fr' ? 'true' : undefined}
-		lang="fr"
-		hreflang="fr"
-	>
-		{localeLabels.fr}
-	</a>
-	<a
-		href={enHref}
-		class:list={['lang-switcher__btn', { 'lang-switcher__btn--active': locale === 'en' }]}
-		aria-current={locale === 'en' ? 'true' : undefined}
-		lang="en"
-		hreflang="en"
-	>
-		{localeLabels.en}
-	</a>
+<div class="lang-switcher" role="group" aria-label={ui.header.switchLanguage}>
+	{
+		locale === 'fr' ? (
+			<span class="lang-switcher__item lang-switcher__item--active" aria-current="page" lang="fr">
+				{localeLabels.fr}
+			</span>
+		) : (
+			<a href={frHref} class="lang-switcher__item" lang="fr" hreflang="fr">
+				{localeLabels.fr}
+			</a>
+		)
+	}
+	<span class="lang-switcher__sep" aria-hidden="true"></span>
+	{
+		locale === 'en' ? (
+			<span class="lang-switcher__item lang-switcher__item--active" aria-current="page" lang="en">
+				{localeLabels.en}
+			</span>
+		) : (
+			<a href={enHref} class="lang-switcher__item" lang="en" hreflang="en">
+				{localeLabels.en}
+			</a>
+		)
+	}
 </div>
 
 <style>
 	.lang-switcher {
 		display: inline-flex;
 		align-items: center;
-		border: 1px solid #e3ddd6;
-		border-radius: 999px;
-		padding: 3px;
-		background-color: #f0ebe4;
+		gap: 0.55rem;
+		flex-shrink: 0;
+		margin-left: 2rem;
+		padding-left: 2rem;
+		border-left: 1px solid rgba(197, 160, 112, 0.45);
+	}
+
+	.lang-switcher__item {
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		font-weight: 500;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--color-black);
+		transition: color 0.3s ease;
+		position: relative;
+		line-height: 1;
+	}
+
+	.lang-switcher__item::after {
+		content: '';
+		position: absolute;
+		bottom: -4px;
+		left: 0;
+		width: 0;
+		height: 1px;
+		background-color: var(--color-gold);
+		transition: width 0.3s ease;
+	}
+
+	.lang-switcher__item:hover {
+		color: var(--color-gold);
+	}
+
+	.lang-switcher__item--active {
+		color: var(--color-gold);
+		font-weight: 500;
+	}
+
+	.lang-switcher__item:hover::after,
+	.lang-switcher__item--active::after {
+		width: 100%;
+	}
+
+	.lang-switcher__item:focus-visible {
+		outline: 1px solid var(--color-gold);
+		outline-offset: 3px;
+	}
+
+	.lang-switcher__sep {
+		display: block;
+		width: 1px;
+		height: 0.75em;
+		background-color: rgba(197, 160, 112, 0.55);
 		flex-shrink: 0;
 	}
 
-	.lang-switcher__btn {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		min-width: 2.5rem;
-		padding: 0.35rem 0.65rem;
-		font-size: 0.6875rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		color: var(--color-gray);
-		border-radius: 999px;
-		transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-	}
-
-	.lang-switcher__btn:hover {
-		color: var(--color-black);
-	}
-
-	.lang-switcher__btn--active {
-		background-color: var(--color-white);
-		color: var(--color-black);
-		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+	@media (max-width: 768px) {
+		.lang-switcher {
+			margin-left: 0;
+			padding-left: 0;
+			border-left: none;
+			margin-top: 0.25rem;
+			padding-top: 1.5rem;
+			border-top: 1px solid var(--color-gray-light);
+		}
 	}
 </style>

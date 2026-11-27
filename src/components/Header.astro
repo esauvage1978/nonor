@@ -52,10 +52,10 @@ function isActive(href: string) {
 					})
 				}
 			</ul>
+			<LanguageSwitcher locale={locale} />
 		</nav>
 
 		<div class="header__actions">
-			<LanguageSwitcher locale={locale} />
 			<button
 				class="header__burger"
 				type="button"
@@ -87,7 +87,8 @@ function isActive(href: string) {
 		align-items: center;
 		justify-content: space-between;
 		min-height: var(--header-height);
-		padding: 0.25rem 0;
+		padding-top: 0.25rem;
+		padding-bottom: 0.25rem;
 		gap: 1rem;
 	}
 
@@ -102,6 +103,7 @@ function isActive(href: string) {
 		flex: 1;
 		display: flex;
 		justify-content: center;
+		align-items: center;
 	}
 
 	.header__list {
@@ -188,7 +190,8 @@ function isActive(href: string) {
 		}
 
 		.header__inner {
-			padding: 0.35rem 0;
+			padding-top: 0.35rem;
+			padding-bottom: 0.35rem;
 		}
 
 		.header__nav {
@@ -201,13 +204,17 @@ function isActive(href: string) {
 			padding: 1.5rem;
 			transform: translateY(-120%);
 			opacity: 0;
+			visibility: hidden;
 			transition: all 0.3s ease;
 			pointer-events: none;
+			flex-direction: column;
+			justify-content: flex-start;
 		}
 
 		.header__nav.is-open {
 			transform: translateY(0);
 			opacity: 1;
+			visibility: visible;
 			pointer-events: all;
 		}
 

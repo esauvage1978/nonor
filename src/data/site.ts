@@ -1,6 +1,6 @@
 export const site = {
 	name: "Les P'tits Plats de Nonor",
-	url: 'https://www.ptitsplatsdenonor.fr',
+	url: 'https://lesptitsplatsdenonor.fr',
 	owner: 'Éléonore Lemaire',
 	legalForm: 'Entreprise individuelle',
 	siret: '[SIRET à compléter]',

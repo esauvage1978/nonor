@@ -2,7 +2,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = 'https://www.ptitsplatsdenonor.fr';
+const siteUrl = 'https://lesptitsplatsdenonor.fr';
 
 // Pour un déploiement en sous-dossier (ex. WAMP : /site_vitrine/nonor/dist/)
 // définir la variable d'environnement ASTRO_BASE avant le build.

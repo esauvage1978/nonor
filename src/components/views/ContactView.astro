@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
 import { site } from '../../data/site';
+import BotanicalSeparator from '../BotanicalSeparator.astro';
 
 interface Props {
 	locale: Locale;
@@ -17,7 +18,7 @@ const cp = ui.contactPage;
 	<div class="container">
 		<p class="section-subtitle">{cp.subtitle}</p>
 		<h1 class="section-title">{cp.title}</h1>
-		<div class="gold-divider"></div>
+		<BotanicalSeparator size="small" />
 		<p class="page-hero__intro">{cp.intro}</p>
 	</div>
 </section>
@@ -27,7 +28,7 @@ const cp = ui.contactPage;
 		<div class="contact-info">
 			<h2 class="contact-info__title">{site.owner}</h2>
 			<p class="contact-info__role">{cp.role}</p>
-			<div class="gold-divider" style="margin-left: 0;"></div>
+			<BotanicalSeparator size="small" align="left" />
 			<p class="contact-info__text">{cp.desc}</p>
 
 			<div class="contact-info__items">

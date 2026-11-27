@@ -4,25 +4,43 @@ import emblem from '../assets/separator-emblem.png';
 
 interface Props {
 	class?: string;
+	size?: 'default' | 'small';
+	align?: 'center' | 'left';
 }
 
-const { class: className } = Astro.props;
+const { class: className, size = 'default', align = 'center' } = Astro.props;
+const isSmall = size === 'small';
 ---
 
-<div class:list={['botanical-separator', className]} aria-hidden="true">
-	<span class="botanical-separator__line botanical-separator__line--left"></span>
+<div
+	class:list={[
+		'botanical-separator',
+		{ 'botanical-separator--small': isSmall, 'botanical-separator--left': align === 'left' },
+		className,
+	]}
+	aria-hidden="true"
+>
+	{
+		!(isSmall && align === 'left') && (
+			<span class="botanical-separator__line botanical-separator__line--left"></span>
+		)
+	}
 	<Image
 		src={emblem}
 		alt=""
 		class="botanical-separator__image"
-		widths={[200, 400, 800]}
-		sizes="200px"
+		widths={isSmall ? [130, 260, 390] : [200, 400, 800]}
+		sizes={isSmall ? '130px' : '200px'}
 		format="webp"
 		quality={85}
 		loading="lazy"
 		decoding="async"
 	/>
-	<span class="botanical-separator__line botanical-separator__line--right"></span>
+	{
+		!(isSmall && align === 'left') && (
+			<span class="botanical-separator__line botanical-separator__line--right"></span>
+		)
+	}
 </div>
 
 <style>
@@ -61,6 +79,28 @@ const { class: className } = Astro.props;
 		background: transparent;
 	}
 
+	.botanical-separator--small {
+		gap: 0.5rem;
+		margin: 1.25rem auto 1.5rem;
+	}
+
+	.botanical-separator--small .botanical-separator__image {
+		width: 7.5rem;
+	}
+
+	.botanical-separator--small .botanical-separator__line {
+		flex: 0 1 2.5rem;
+		max-width: 2.5rem;
+	}
+
+	.botanical-separator--left {
+		justify-content: flex-start;
+		width: auto;
+		max-width: 100%;
+		margin-left: 0;
+		margin-right: auto;
+	}
+
 	@media (max-width: 520px) {
 		.botanical-separator {
 			gap: 0.5rem;
@@ -68,6 +108,10 @@ const { class: className } = Astro.props;
 
 		.botanical-separator__image {
 			width: 10rem;
+		}
+
+		.botanical-separator--small .botanical-separator__image {
+			width: 6.875rem;
 		}
 	}
 </style>

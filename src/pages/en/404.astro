@@ -4,6 +4,7 @@ import Header from '../../components/Header.astro';
 import Footer from '../../components/Footer.astro';
 import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
+import BotanicalSeparator from '../../components/BotanicalSeparator.astro';
 
 const locale = 'en';
 const ui = getUi(locale);
@@ -18,7 +19,7 @@ const homeHref = getRoutePath('home', locale);
 			<div class="container not-found__inner">
 				<p class="not-found__code">404</p>
 				<h1 class="not-found__title">{ui.notFound.title}</h1>
-				<div class="gold-divider"></div>
+				<BotanicalSeparator size="small" />
 				<p class="not-found__text">{ui.notFound.text}</p>
 				<a href={homeHref} class="btn">{ui.notFound.backHome}</a>
 			</div>

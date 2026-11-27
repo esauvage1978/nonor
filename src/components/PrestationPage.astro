@@ -8,6 +8,7 @@ import { getUi } from '../i18n/ui';
 import type { Prestation } from '../data/prestations';
 import { getPrestations } from '../data/prestations';
 import Icon from './Icon.astro';
+import BotanicalSeparator from './BotanicalSeparator.astro';
 
 interface Props {
 	locale: Locale;
@@ -33,7 +34,7 @@ const zoneHref = getRoutePath('zone', locale);
 			<div class="container">
 				<p class="section-subtitle">{prestation.tagline}</p>
 				<h1 class="section-title">{prestation.title}</h1>
-				<div class="gold-divider"></div>
+				<BotanicalSeparator size="small" />
 				<p class="page-hero__intro">{prestation.shortDescription}</p>
 			</div>
 		</section>
@@ -79,7 +80,7 @@ const zoneHref = getRoutePath('zone', locale);
 			<div class="container">
 				<p class="section-subtitle">{ui.common.discoverAlso}</p>
 				<h2 class="section-title">{ui.common.otherPrestations}</h2>
-				<div class="gold-divider"></div>
+				<BotanicalSeparator size="small" />
 				<div class="prestation-links">
 					{
 						others.map((p) => (

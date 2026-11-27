@@ -10,6 +10,7 @@ import {
 	zoneWeddingCities,
 } from '../../data/zone';
 import ZoneMap from '../ZoneMap.astro';
+import BotanicalSeparator from '../BotanicalSeparator.astro';
 
 interface Props {
 	locale: Locale;
@@ -33,7 +34,7 @@ const weddingCountLabel = zp.citiesCount
 	<div class="container">
 		<p class="section-subtitle">{zp.subtitle}</p>
 		<h1 class="section-title">{zp.title}</h1>
-		<div class="gold-divider"></div>
+		<BotanicalSeparator size="small" />
 		<p class="page-hero__intro">{zp.intro.replace("La Chapelle-d'Armentières", centerName)}</p>
 	</div>
 </section>

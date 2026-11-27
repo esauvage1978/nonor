@@ -227,18 +227,41 @@ const privacyHref = getRoutePath('politique-de-confidentialite', locale);
 	}
 
 	@media (max-width: 768px) {
+		.cookie-banner__bar {
+			padding: 0.65rem 0 0.7rem;
+		}
+
 		.cookie-banner__inner {
 			flex-direction: column;
 			align-items: stretch;
+			gap: 0.6rem;
+		}
+
+		.cookie-banner__title {
+			margin-bottom: 0.15rem;
+			font-size: 0.6875rem;
+		}
+
+		.cookie-banner__desc {
+			font-size: 0.75rem;
+			line-height: 1.4;
 		}
 
 		.cookie-banner__actions {
 			justify-content: stretch;
+			flex-wrap: nowrap;
+			gap: 0.35rem;
 		}
 
 		.cookie-banner__actions .btn {
-			flex: 1;
+			flex: 1 1 0;
+			min-width: 0;
 			text-align: center;
+			min-height: 2.75rem;
+			padding: 0.4rem 0.35rem;
+			font-size: 0.625rem;
+			letter-spacing: 0.06em;
+			white-space: nowrap;
 		}
 	}
 </style>

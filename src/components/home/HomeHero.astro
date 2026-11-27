@@ -99,10 +99,11 @@ const sprig = getIllustration('thym');
 		inset: 0;
 		background: linear-gradient(
 			180deg,
-			rgba(33, 28, 24, 0.1) 0%,
-			rgba(33, 28, 24, 0.45) 32%,
-			rgba(33, 28, 24, 0.86) 60%,
-			rgba(33, 28, 24, 0.94) 100%
+			rgba(33, 28, 24, 0.42) 0%,
+			rgba(33, 28, 24, 0.78) 14%,
+			rgba(33, 28, 24, 0.93) 30%,
+			rgba(33, 28, 24, 0.96) 48%,
+			rgba(33, 28, 24, 0.98) 100%
 		);
 	}
 
@@ -117,6 +118,21 @@ const sprig = getIllustration('thym');
 		position: relative;
 		max-width: 36rem;
 		color: var(--color-cream);
+	}
+
+	.hero__content::before {
+		content: '';
+		position: absolute;
+		inset: -3rem -1.25rem -1.5rem;
+		background: linear-gradient(
+			180deg,
+			rgba(33, 28, 24, 0.55) 0%,
+			rgba(33, 28, 24, 0.82) 22%,
+			rgba(33, 28, 24, 0.9) 100%
+		);
+		border-radius: 1.5rem;
+		z-index: -1;
+		pointer-events: none;
 	}
 
 	.hero__sprig {
@@ -141,7 +157,7 @@ const sprig = getIllustration('thym');
 	.hero__subtitle {
 		font-size: var(--text-base);
 		line-height: 1.7;
-		color: rgba(250, 248, 245, 0.92);
+		color: rgba(250, 248, 245, 0.96);
 		margin-bottom: var(--space-5);
 		max-width: 32rem;
 	}
@@ -168,8 +184,8 @@ const sprig = getIllustration('thym');
 	}
 
 	.hero__btn--secondary {
-		background-color: transparent;
-		border-color: rgba(250, 248, 245, 0.75);
+		background-color: rgba(33, 28, 24, 0.82);
+		border-color: var(--color-cream);
 		color: var(--color-cream);
 	}
 
@@ -186,7 +202,7 @@ const sprig = getIllustration('thym');
 		margin: var(--space-5) 0 0;
 		font-size: var(--text-xs);
 		line-height: 1.5;
-		color: rgba(250, 248, 245, 0.88);
+		color: rgba(250, 248, 245, 0.96);
 	}
 
 	.hero__location :global(.icon) {
@@ -209,19 +225,43 @@ const sprig = getIllustration('thym');
 		}
 	}
 
-	/* ——— Desktop : composition éditoriale, texte sur crème, photo cadrée à droite ——— */
+	@media (max-width: 768px) {
+		.hero__grid {
+			padding-bottom: calc(var(--space-6) + var(--mobile-bar-height, 4rem) + 0.5rem);
+		}
+
+		:global(body:has(#cookie-banner:not([hidden]))) .hero {
+			max-height: calc(100svh - var(--header-height));
+		}
+
+		:global(body:has(#cookie-banner:not([hidden]))) .hero__grid {
+			padding-bottom: calc(var(--space-6) + 11.5rem);
+		}
+	}
+
+	/* ——— Desktop : colonnes distinctes, texte sur crème, photo à droite ——— */
 	@media (min-width: 1024px) {
 		.hero {
 			min-height: clamp(560px, calc(100svh - var(--header-height)), 720px);
 			background-color: var(--color-cream);
+			overflow: visible;
+			grid-template-columns:
+				minmax(1.5rem, calc((100% - var(--max-width-wide)) / 2 + 1.5rem))
+				minmax(0, 1fr)
+				minmax(0, 54%);
+			grid-template-rows: 1fr;
+			align-items: stretch;
 		}
 
 		.hero__media {
-			left: auto;
-			width: 54%;
-			top: var(--space-6);
-			bottom: var(--space-6);
-			right: 0;
+			position: relative;
+			grid-column: 3;
+			grid-row: 1;
+			inset: auto;
+			z-index: 0;
+			width: auto;
+			height: auto;
+			margin: var(--space-6) 0;
 			border-radius: 220px 0 0 220px;
 			overflow: hidden;
 		}
@@ -235,13 +275,27 @@ const sprig = getIllustration('thym');
 		}
 
 		.hero__grid {
+			grid-column: 2;
+			grid-row: 1;
+			display: flex;
 			align-items: center;
-			padding-block: var(--space-8);
+			width: 100%;
+			max-width: none;
+			margin: 0;
+			padding: var(--space-8) clamp(4.25rem, 6vw, 6.5rem) var(--space-8) 0;
+			position: relative;
+			z-index: 1;
 		}
 
 		.hero__content {
 			color: var(--color-ink);
-			max-width: min(40%, 34rem);
+			max-width: 34rem;
+			width: 100%;
+			min-width: 0;
+		}
+
+		.hero__content::before {
+			content: none;
 		}
 
 		.hero__sprig {
@@ -268,6 +322,7 @@ const sprig = getIllustration('thym');
 		.hero__subtitle {
 			color: var(--color-ink-soft);
 			font-size: var(--text-lg);
+			max-width: 100%;
 		}
 
 		.hero__btn:not(.hero__btn--secondary) {
@@ -283,6 +338,7 @@ const sprig = getIllustration('thym');
 		}
 
 		.hero__btn--secondary {
+			background-color: transparent;
 			border-color: var(--color-gold-text);
 			color: var(--color-gold-text);
 		}
@@ -304,22 +360,31 @@ const sprig = getIllustration('thym');
 		.hero__frame {
 			display: block;
 			position: absolute;
-			left: 46%;
+			left: 100%;
 			bottom: clamp(2.5rem, 7vh, 4.5rem);
 			transform: translateX(-50%);
 			z-index: 2;
+			width: clamp(7.5rem, 9vw, 9.5rem);
 		}
 
 		.hero__frame :global(.hero-badge__image) {
-			width: clamp(7.5rem, 9vw, 9.5rem);
+			width: 100%;
+			max-width: none;
+			height: auto;
 			filter: drop-shadow(0 10px 18px rgba(40, 24, 12, 0.3));
 		}
 	}
 
 	@media (min-width: 1600px) {
+		.hero {
+			grid-template-columns:
+				minmax(1.5rem, calc((100% - var(--max-width-wide)) / 2 + 1.5rem))
+				minmax(0, 1fr)
+				minmax(0, 50%)
+				minmax(0, calc((100% - var(--max-width-wide)) / 2 - 4rem));
+		}
+
 		.hero__media {
-			width: 52%;
-			right: calc((100vw - var(--max-width-wide)) / 2 - 4rem);
 			border-radius: 220px;
 		}
 	}

@@ -127,6 +127,15 @@ const cta = locale === 'fr' ? 'Parler de mon projet avec Éléonore' : 'Talk to 
 		margin: var(--space-4) 0 var(--space-6);
 	}
 
+	@media (max-width: 899px) {
+		.story__text > .btn {
+			display: flex;
+			width: fit-content;
+			max-width: 100%;
+			margin-inline: auto;
+		}
+	}
+
 	@media (min-width: 900px) {
 		.story {
 			grid-template-columns: 0.9fr 1.1fr;

@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
 import { getPrestations } from '../../data/prestations';
+import Icon from '../Icon.astro';
 
 interface Props {
 	locale: Locale;
@@ -44,7 +45,9 @@ const contactHref = getRoutePath('contact', locale);
 							/>
 						</div>
 					) : (
-						<div class="prestation__icon" aria-hidden="true">{prestation.icon}</div>
+						<div class="prestation__icon">
+							<Icon name={prestation.icon} size={48} circle />
+						</div>
 					)
 				}
 				<div class="prestation__content">
@@ -106,9 +109,14 @@ const contactHref = getRoutePath('contact', locale);
 	}
 
 	.prestation__icon {
-		font-size: 4rem;
-		line-height: 1;
-		padding-top: 0.5rem;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 280px;
+		min-height: 12rem;
+		padding: 2rem;
+		background-color: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
 	}
 
 	.prestation__visual {
@@ -207,7 +215,8 @@ const contactHref = getRoutePath('contact', locale);
 			gap: 1rem;
 		}
 
-		.prestation__visual {
+		.prestation__visual,
+		.prestation__icon {
 			width: 100%;
 			max-width: 320px;
 			margin-inline: auto;

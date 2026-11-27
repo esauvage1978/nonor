@@ -7,10 +7,16 @@ import mariageImage from '../assets/mariage.png';
 
 export type PrestationId = 'petit-dejeuner' | 'planches' | 'menus' | 'mariage';
 
+export type PrestationIcon =
+	| 'coffee'
+	| 'hand-platter'
+	| 'utensils-crossed'
+	| 'heart';
+
 export interface Prestation {
 	id: PrestationId;
 	slug: string;
-	icon: string;
+	icon: PrestationIcon;
 	cardTitle: string;
 	image?: ImageMetadata;
 	imageAlt?: string;
@@ -42,14 +48,14 @@ const content: Record<
 	Record<
 		PrestationId,
 		Omit<Prestation, 'id' | 'slug' | 'href' | 'icon' | 'image'> & {
-			icon: string;
+			icon: PrestationIcon;
 			image?: ImageMetadata;
 		}
 	>
 > = {
 	fr: {
 		'petit-dejeuner': {
-			icon: '☕',
+			icon: 'coffee',
 			image: petitDejeunerImage,
 			imageAlt: 'Plateau petit déjeuner gourmand avec viennoiseries, fruits et jus',
 			cardTitle: 'Petit déjeuner',
@@ -70,7 +76,7 @@ const content: Record<
 				"Petit déjeuner traiteur en livraison — Les P'tits Plats de Nonor. Viennoiseries, boissons chaudes et formules sur mesure.",
 		},
 		planches: {
-			icon: '🧀',
+			icon: 'hand-platter',
 			image: planchesImage,
 			imageAlt: 'Planche apéritive avec charcuteries, fromages et baguette',
 			cardTitle: 'Planches apéritives',
@@ -91,7 +97,7 @@ const content: Record<
 				"Planches apéritives traiteur — fromages, charcuteries et crudités livrés à domicile par Les P'tits Plats de Nonor.",
 		},
 		menus: {
-			icon: '🎄',
+			icon: 'utensils-crossed',
 			cardTitle: 'Menus de fête',
 			title: 'Menus complets pour vos soirées',
 			tagline: 'Fêtes & célébrations',
@@ -110,7 +116,7 @@ const content: Record<
 				"Menus traiteur complets pour fêtes et soirées — formules clé en main par Les P'tits Plats de Nonor.",
 		},
 		mariage: {
-			icon: '💍',
+			icon: 'heart',
 			image: mariageImage,
 			imageAlt: 'Pièces montées de mariage décorées avec gâteau époux et épouse',
 			cardTitle: 'Mariages',
@@ -133,7 +139,7 @@ const content: Record<
 	},
 	en: {
 		'petit-dejeuner': {
-			icon: '☕',
+			icon: 'coffee',
 			image: petitDejeunerImage,
 			imageAlt: 'Gourmet breakfast tray with pastries, fruit and juice',
 			cardTitle: 'Breakfast',
@@ -154,7 +160,7 @@ const content: Record<
 				"Breakfast catering delivery — Les P'tits Plats de Nonor. Pastries, hot drinks and bespoke packages.",
 		},
 		planches: {
-			icon: '🧀',
+			icon: 'hand-platter',
 			image: planchesImage,
 			imageAlt: 'Cheese board with charcuterie, cheeses and baguette',
 			cardTitle: 'Cheese boards',
@@ -175,7 +181,7 @@ const content: Record<
 				"Catering cheese boards — cheeses, charcuterie and crudités delivered by Les P'tits Plats de Nonor.",
 		},
 		menus: {
-			icon: '🎄',
+			icon: 'utensils-crossed',
 			cardTitle: 'Party menus',
 			title: 'Full menus for your celebrations',
 			tagline: 'Festive occasions',
@@ -194,7 +200,7 @@ const content: Record<
 				"Full catering menus for parties and celebrations — turnkey packages by Les P'tits Plats de Nonor.",
 		},
 		mariage: {
-			icon: '💍',
+			icon: 'heart',
 			image: mariageImage,
 			imageAlt: 'Wedding tiered cakes decorated with bride and groom figures',
 			cardTitle: 'Weddings',

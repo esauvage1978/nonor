@@ -7,6 +7,7 @@ import { getRoutePath } from '../i18n/routes';
 import { getUi } from '../i18n/ui';
 import type { Prestation } from '../data/prestations';
 import { getPrestations } from '../data/prestations';
+import Icon from './Icon.astro';
 
 interface Props {
 	locale: Locale;
@@ -53,7 +54,9 @@ const zoneHref = getRoutePath('zone', locale);
 							/>
 						</div>
 					) : (
-						<div class="prestation-detail__icon" aria-hidden="true">{prestation.icon}</div>
+						<div class="prestation-detail__icon">
+							<Icon name={prestation.icon} size={48} circle />
+						</div>
 					)
 				}
 				<div class="prestation-detail__content">
@@ -81,7 +84,9 @@ const zoneHref = getRoutePath('zone', locale);
 					{
 						others.map((p) => (
 							<a href={p.href} class="prestation-link">
-								<span class="prestation-link__icon" aria-hidden="true">{p.icon}</span>
+								<span class="prestation-link__icon">
+									<Icon name={p.icon} size={28} circle />
+								</span>
 								<span class="prestation-link__title">{p.title}</span>
 							</a>
 						))
@@ -134,8 +139,10 @@ const zoneHref = getRoutePath('zone', locale);
 	}
 
 	.prestation-detail__icon {
-		font-size: 5rem;
-		text-align: center;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		min-height: 12rem;
 		padding: 2rem;
 		background-color: var(--color-cream);
 		border: 1px solid var(--color-gray-light);
@@ -207,7 +214,8 @@ const zoneHref = getRoutePath('zone', locale);
 	}
 
 	.prestation-link__icon {
-		font-size: 1.75rem;
+		display: flex;
+		flex-shrink: 0;
 	}
 
 	.prestation-link__title {

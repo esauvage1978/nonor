@@ -1,10 +1,7 @@
 ---
 import type { Locale } from '../i18n/config';
 import { getUi } from '../i18n/ui';
-import iconExperience from '../assets/trust-icons/experience.png';
-import iconHomemade from '../assets/trust-icons/homemade.png';
-import iconFresh from '../assets/trust-icons/fresh.png';
-import iconZone from '../assets/trust-icons/zone.png';
+import Icon, { type IconName } from './Icon.astro';
 
 interface Props {
 	locale: Locale;
@@ -15,11 +12,11 @@ const { locale, embedded = false } = Astro.props;
 const ui = getUi(locale);
 const items = ui.home.trustBar;
 
-const trustItems = [
-	{ icon: iconExperience, title: items.experienceTitle, desc: items.experienceDesc },
-	{ icon: iconHomemade, title: items.homemadeTitle, desc: items.homemadeDesc },
-	{ icon: iconFresh, title: items.freshTitle, desc: items.freshDesc },
-	{ icon: iconZone, title: items.zoneTitle, desc: items.zoneDesc },
+const trustItems: { icon: IconName; title: string; desc: string }[] = [
+	{ icon: 'award', title: items.experienceTitle, desc: items.experienceDesc },
+	{ icon: 'chef-hat', title: items.homemadeTitle, desc: items.homemadeDesc },
+	{ icon: 'leaf', title: items.freshTitle, desc: items.freshDesc },
+	{ icon: 'map-pin', title: items.zoneTitle, desc: items.zoneDesc },
 ];
 ---
 
@@ -31,16 +28,8 @@ const trustItems = [
 		{
 			trustItems.map((item) => (
 				<div class="trust-bar__item">
-					<span class="trust-bar__icon" aria-hidden="true">
-						<img
-							src={item.icon.src}
-							width={item.icon.width}
-							height={item.icon.height}
-							alt=""
-							class="trust-bar__icon-img"
-							loading="lazy"
-							decoding="async"
-						/>
+					<span class="trust-bar__icon">
+						<Icon name={item.icon} size={24} circle />
 					</span>
 					<div class="trust-bar__text">
 						<strong>{item.title}</strong>
@@ -89,12 +78,6 @@ const trustItems = [
 		justify-content: center;
 		width: 3rem;
 		height: 3rem;
-	}
-
-	.trust-bar__icon-img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
 	}
 
 	.trust-bar__text {

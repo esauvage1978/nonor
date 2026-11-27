@@ -1,3 +1,27 @@
+@font-face {
+	font-family: 'Great Vibes';
+	src: url('../assets/fonts/great-vibes-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Allison';
+	src: url('../assets/fonts/allison-regular.woff2') format('woff2');
+	font-weight: 400;
+	font-style: normal;
+	font-display: swap;
+}
+
+@font-face {
+	font-family: 'Montserrat';
+	src: url('../assets/fonts/montserrat-variable.woff2') format('woff2');
+	font-weight: 100 900;
+	font-style: normal;
+	font-display: swap;
+}
+
 :root {
 	--color-black: #000000;
 	--color-gold: #c5a070;
@@ -69,6 +93,16 @@ textarea:focus-visible {
 
 h1, h2, h3 {
 	margin: 0;
+}
+
+/* Great Vibes is a formal script: apply it to main titles only.
+   h3 stays on the sans family by default (legal headings are 0.875rem).
+   Components that need a script h3 already set font-family: var(--font-script). */
+h1, h2 {
+	font-family: var(--font-script);
+	font-weight: 400;
+	line-height: 1.2;
+	letter-spacing: 0.01em;
 }
 
 p {

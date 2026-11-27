@@ -2,6 +2,7 @@
 import CookieBanner from '../components/CookieBanner.astro';
 import MobileActionBar from '../components/MobileActionBar.astro';
 import logoImage from '../assets/logo.png';
+import greatVibesWoff2 from '../assets/fonts/great-vibes-regular.woff2?url';
 import type { Locale } from '../i18n/config';
 import { htmlLang } from '../i18n/config';
 import { getUi } from '../i18n/ui';
@@ -30,12 +31,7 @@ const pageDescription = description ?? ui.defaultDescription;
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<meta name="description" content={pageDescription} />
 		<link rel="icon" type="image/png" href={logoImage.src} />
-		<link rel="preconnect" href="https://fonts.googleapis.com" />
-		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-		<link
-			href="https://fonts.googleapis.com/css2?family=Allison&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap"
-			rel="stylesheet"
-		/>
+		<link rel="preload" href={greatVibesWoff2} as="font" type="font/woff2" crossorigin />
 		<meta name="generator" content={Astro.generator} />
 		<title>{pageTitle}</title>
 	</head>

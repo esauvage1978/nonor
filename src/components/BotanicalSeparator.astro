@@ -1,5 +1,6 @@
 ---
-import separatorImage from '../assets/separator-botanical.png';
+import { Image } from 'astro:assets';
+import emblem from '../assets/separator-emblem.png';
 
 interface Props {
 	class?: string;
@@ -9,15 +10,19 @@ const { class: className } = Astro.props;
 ---
 
 <div class:list={['botanical-separator', className]} aria-hidden="true">
-	<img
-		src={separatorImage.src}
-		width={separatorImage.width}
-		height={separatorImage.height}
+	<span class="botanical-separator__line botanical-separator__line--left"></span>
+	<Image
+		src={emblem}
 		alt=""
 		class="botanical-separator__image"
+		widths={[200, 400, 800]}
+		sizes="200px"
+		format="webp"
+		quality={85}
 		loading="lazy"
 		decoding="async"
 	/>
+	<span class="botanical-separator__line botanical-separator__line--right"></span>
 </div>
 
 <style>
@@ -25,16 +30,44 @@ const { class: className } = Astro.props;
 		display: flex;
 		align-items: center;
 		justify-content: center;
+		gap: 0.75rem;
 		width: 100%;
 		background: transparent;
 	}
 
+	.botanical-separator__line {
+		flex: 1 1 3rem;
+		height: 1px;
+		max-width: 14rem;
+		border: 0;
+		background-color: var(--color-gold);
+	}
+
+	.botanical-separator__line--left {
+		background: linear-gradient(90deg, transparent, var(--color-gold));
+	}
+
+	.botanical-separator__line--right {
+		background: linear-gradient(90deg, var(--color-gold), transparent);
+	}
+
 	.botanical-separator__image {
 		display: block;
-		width: min(100%, 28rem);
+		width: 12.5rem;
 		height: auto;
+		flex: 0 0 auto;
 		object-fit: contain;
 		object-position: center;
 		background: transparent;
+	}
+
+	@media (max-width: 520px) {
+		.botanical-separator {
+			gap: 0.5rem;
+		}
+
+		.botanical-separator__image {
+			width: 10rem;
+		}
 	}
 </style>

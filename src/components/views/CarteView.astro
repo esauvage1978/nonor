@@ -133,6 +133,16 @@ const t = fr
 							);
 						})}
 					</ul>
+					{section.options.length > 0 && (
+						<div class="carte-options">
+							{section.options.map((opt) => (
+								<div class="carte-option">
+									<h4 class="carte-option__title">{opt.titre[locale]}</h4>
+									<p class="carte-option__list">{opt.valeurs.map((v) => v[locale]).join(' · ')}</p>
+								</div>
+							))}
+						</div>
+					)}
 				</section>
 			))
 		}
@@ -145,7 +155,7 @@ const t = fr
 			<div class="container carte-flyer__inner">
 				<h2 id="carte-flyer-title" class="carte-flyer__title">{t.flyerTitle}</h2>
 				<a href={flyerDownload.src} download={`nonor-${carte.id}.webp`} class="carte-flyer__thumb">
-					<Image src={flyerSrc} alt={carte.flyerAlt?.[locale] ?? ''} widths={[360, 560]} sizes="(max-width: 640px) 90vw, 360px" format="webp" />
+					<Image src={flyerSrc} alt={carte.flyerAlt?.[locale] ?? ''} widths={[480, 800, 1067]} sizes="(max-width: 711px) 90vw, 640px" format="webp" />
 				</a>
 				<a href={flyerDownload.src} download={`nonor-${carte.id}.webp`} class="btn btn--outline">
 					{t.flyer}
@@ -295,6 +305,7 @@ const t = fr
 	}
 
 	.carte-item__name {
+		flex: 1 1 22rem;
 		display: flex;
 		flex-direction: column;
 		font-family: var(--font-serif);
@@ -303,6 +314,9 @@ const t = fr
 	}
 
 	.carte-item__detail {
+		max-width: 38rem;
+		margin-top: 0.25rem;
+		line-height: 1.6;
 		font-family: var(--font-sans);
 		font-size: var(--text-sm, 0.9rem);
 		color: var(--color-ink-soft);
@@ -336,6 +350,36 @@ const t = fr
 		font-size: var(--text-lg);
 	}
 
+	.carte-options {
+		display: grid;
+		gap: var(--space-4);
+		margin-top: var(--space-5);
+		padding: var(--space-5);
+		border: 1px solid rgba(176, 138, 85, 0.45);
+		border-radius: var(--radius-md, 16px);
+		background: rgba(255, 255, 255, 0.6);
+	}
+
+	.carte-option__title {
+		margin: 0 0 var(--space-2);
+		font-family: var(--font-serif);
+		font-weight: 400;
+		font-size: var(--text-lg);
+		color: var(--color-ink);
+	}
+
+	.carte-option__list {
+		margin: 0;
+		line-height: 1.8;
+		color: var(--color-ink-soft);
+	}
+
+	@media (min-width: 768px) {
+		.carte-options {
+			grid-template-columns: 2fr 1fr;
+		}
+	}
+
 	.carte-flyer__inner {
 		display: grid;
 		justify-items: center;
@@ -351,7 +395,7 @@ const t = fr
 	}
 
 	.carte-flyer__thumb img {
-		width: min(360px, 90vw);
+		width: min(640px, 90vw);
 		height: auto;
 		border-radius: var(--radius-md, 16px);
 		box-shadow: 0 18px 40px rgba(42, 36, 32, 0.18);

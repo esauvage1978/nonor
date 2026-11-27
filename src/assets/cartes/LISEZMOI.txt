@@ -1,1 +1,0 @@
-Déposer ici l'image du flyer de la carte (jpg/png/webp) et renseigner son nom dans src/content/cartes.json (champ "flyer").

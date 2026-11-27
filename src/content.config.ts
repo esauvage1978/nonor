@@ -199,6 +199,8 @@ const cartes = defineCollection({
 				id: z.string(),
 				titre: t,
 				note: tOpt,
+				/** Listes de choix (ex. accompagnements, sauces) */
+				options: z.array(z.object({ titre: t, valeurs: z.array(t) })).default([]),
 				items: z.array(
 					z.object({
 						nom: t,

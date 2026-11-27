@@ -1,0 +1,513 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import { getPrestations } from '../../data/prestations';
+import ServiceCard from '../ServiceCard.astro';
+import Logo from '../Logo.astro';
+import TrustBar from '../TrustBar.astro';
+import HeroBadge from '../HeroBadge.astro';
+import BotanicalSeparator from '../BotanicalSeparator.astro';
+import heroImage from '../../assets/hero-buffet.png';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const prestations = getPrestations(locale);
+const services = prestations.map((p) => ({
+	title: p.cardTitle,
+	description: p.shortDescription,
+	icon: p.icon,
+	image: p.image,
+	imageAlt: p.imageAlt,
+	href: p.href,
+}));
+const prestationsHref = getRoutePath('prestations', locale);
+const contactHref = getRoutePath('contact', locale);
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+	<div class="container hero__wrap">
+		<div class="hero__panel">
+			<p class="visually-hidden">{ui.home.heroImageAlt}</p>
+			<div class="hero__media" aria-hidden="true">
+				<img
+					src={heroImage.src}
+					width={heroImage.width}
+					height={heroImage.height}
+					alt=""
+					class="hero__image"
+					loading="eager"
+					decoding="async"
+				/>
+				<div class="hero__scrim"></div>
+			</div>
+
+			<div class="hero__content">
+				<p class="hero__eyebrow">{ui.home.heroEyebrow}</p>
+				<h1 id="hero-heading" class="hero__title">
+					<span class="hero__title-line">{ui.home.heroTitleLine1}</span>
+					<span class="hero__title-line">{ui.home.heroTitleLine2}</span>
+				</h1>
+				<div class="gold-divider hero__divider"></div>
+				<p class="hero__subtitle">{ui.home.heroSubtitle}</p>
+				<div class="hero__actions">
+					<a href={prestationsHref} class="btn">{ui.home.discoverPrestations}</a>
+					<a href={contactHref} class="btn btn--outline">{ui.common.requestQuote}</a>
+				</div>
+			</div>
+
+			<HeroBadge
+				line1={ui.home.heroBadgeLine1}
+				line2={ui.home.heroBadgeLine2}
+				class="hero__badge"
+			/>
+
+			<div class="hero__slogan">
+				<p class="hero__slogan-text">{ui.home.heroSlogan}</p>
+				<BotanicalSeparator class="hero__slogan-separator" />
+			</div>
+		</div>
+	</div>
+
+	<TrustBar locale={locale} embedded />
+</section>
+
+<section class="section">
+	<div class="container about">
+		<div class="about__text">
+			<p class="section-subtitle" style="text-align: left; margin-bottom: 1rem;">{ui.home.aboutSubtitle}</p>
+			<h2 class="section-title" style="text-align: left; margin-bottom: 1.5rem;">{ui.home.aboutTitle}</h2>
+			<p set:html={ui.home.aboutP1} />
+			<p>{ui.home.aboutP2}</p>
+			<a href={contactHref} class="btn" style="margin-top: 1rem;">{ui.common.contactUs}</a>
+		</div>
+		<div class="about__visual">
+			<Logo variant="content" class="about__logo" />
+			<p class="about__signature">Éléonore Lemaire</p>
+		</div>
+	</div>
+</section>
+
+<section class="section section--cream">
+	<div class="container">
+		<p class="section-subtitle">{ui.home.prestationsSubtitle}</p>
+		<h2 class="section-title">{ui.home.prestationsTitle}</h2>
+		<BotanicalSeparator class="section-ornament" />
+
+		<div class="services-grid">
+			{services.map((service) => (
+				<ServiceCard {...service} learnMoreLabel={ui.common.learnMore} />
+			))}
+		</div>
+
+		<div style="text-align: center; margin-top: 3rem;">
+			<a href={prestationsHref} class="btn btn--outline">{ui.home.viewAllPrestations}</a>
+		</div>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container">
+		<p class="section-subtitle">{ui.home.valuesSubtitle}</p>
+		<h2 class="section-title">{ui.home.valuesTitle}</h2>
+		<BotanicalSeparator class="section-ornament" />
+
+		<div class="values-grid">
+			<div class="value">
+				<span class="value__icon">🌿</span>
+				<h3 class="value__title">{ui.home.valueFresh}</h3>
+				<p>{ui.home.valueFreshDesc}</p>
+			</div>
+			<div class="value">
+				<span class="value__icon">✨</span>
+				<h3 class="value__title">{ui.home.valueHomemade}</h3>
+				<p>{ui.home.valueHomemadeDesc}</p>
+			</div>
+			<div class="value">
+				<span class="value__icon">🚚</span>
+				<h3 class="value__title">{ui.home.valueDelivery}</h3>
+				<p>{ui.home.valueDeliveryDesc}</p>
+			</div>
+			<div class="value">
+				<span class="value__icon">🎉</span>
+				<h3 class="value__title">{ui.home.valueCustom}</h3>
+				<p>{ui.home.valueCustomDesc}</p>
+			</div>
+		</div>
+	</div>
+</section>
+
+<section class="cta">
+	<div class="container cta__inner">
+		<h2 class="cta__title">{ui.home.ctaTitle}</h2>
+		<p class="cta__text">{ui.home.ctaText}</p>
+		<a href={contactHref} class="btn">{ui.common.requestQuote}</a>
+	</div>
+</section>
+
+<style>
+	.hero {
+		position: relative;
+		display: flex;
+		flex-direction: column;
+		background-color: var(--color-header);
+		overflow: visible;
+	}
+
+	.hero__wrap {
+		padding-top: 0;
+		padding-bottom: 0;
+	}
+
+	.hero__panel {
+		position: relative;
+		min-height: clamp(420px, 46vw, 540px);
+		overflow: visible;
+	}
+
+	@media (min-width: 901px) {
+		.hero__panel {
+			min-height: clamp(460px, 48vw, 560px);
+		}
+
+		.hero__content {
+			padding-top: clamp(1.5rem, 2.5vw, 2rem);
+		}
+
+		.hero__media {
+			background-color: var(--color-header);
+		}
+
+		.hero__image {
+			object-position: 62% 32%;
+			transform: scale(0.92);
+			transform-origin: 65% 0;
+		}
+	}
+
+	.hero__media {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+	}
+
+	.hero__image {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		object-position: 78% 40%;
+	}
+
+	.hero__scrim {
+		position: absolute;
+		inset: 0;
+		background:
+			linear-gradient(
+				98deg,
+				var(--color-header) 0%,
+				var(--color-header) 10%,
+				rgba(249, 247, 242, 0.98) 20%,
+				rgba(249, 247, 242, 0.92) 30%,
+				rgba(249, 247, 242, 0.72) 40%,
+				rgba(249, 247, 242, 0.42) 48%,
+				rgba(249, 247, 242, 0.12) 58%,
+				transparent 72%
+			),
+			linear-gradient(
+				0deg,
+				var(--color-header) 0%,
+				rgba(249, 247, 242, 0.92) 14%,
+				rgba(249, 247, 242, 0.45) 28%,
+				transparent 42%
+			);
+	}
+
+	.hero__content {
+		position: relative;
+		z-index: 2;
+		max-width: min(520px, 52%);
+		padding: clamp(2.5rem, 5vw, 3.75rem) 0 clamp(5rem, 12vw, 6.5rem);
+	}
+
+	.hero__eyebrow {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.28em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+		margin-bottom: 1.25rem;
+	}
+
+	.hero__title {
+		font-family: var(--font-script);
+		font-size: clamp(2.75rem, 5vw, 4.25rem);
+		color: var(--color-black);
+		line-height: 1.05;
+		margin-bottom: 0;
+		padding-inline: 0.35em;
+		overflow: visible;
+	}
+
+	.hero__title-line {
+		display: block;
+		overflow: visible;
+	}
+
+	.hero__divider {
+		margin: 1.25rem 0 1.5rem;
+		margin-left: 0;
+	}
+
+	.hero__subtitle {
+		font-size: 1.0625rem;
+		font-weight: 400;
+		color: var(--color-gray);
+		margin: 0 0 2rem;
+		line-height: 1.85;
+		max-width: 420px;
+	}
+
+	.hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.875rem;
+	}
+
+	:global(.hero__badge) {
+		position: absolute;
+		z-index: 6;
+		top: 6%;
+		right: clamp(1.5rem, 8vw, 4.5rem);
+		filter: drop-shadow(0 8px 20px rgba(40, 24, 12, 0.35));
+	}
+
+	:global(.hero__badge .hero-badge__image) {
+		width: clamp(8.5rem, 11vw, 10.5rem);
+	}
+
+	.hero__slogan {
+		position: absolute;
+		z-index: 5;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		text-align: center;
+		padding: 0 1rem 1.25rem;
+		pointer-events: none;
+		background: transparent;
+	}
+
+	.hero__slogan-text {
+		font-family: var(--font-slogan);
+		font-size: clamp(1.85rem, 3.8vw, 2.5rem);
+		color: var(--color-gold-text);
+		margin: 0 0 0.65rem;
+		line-height: 1.15;
+		white-space: nowrap;
+	}
+
+	:global(.hero__slogan-separator) {
+		margin: 0 auto;
+	}
+
+	:global(.hero__slogan-separator .botanical-separator__image) {
+		width: min(88%, 22rem);
+	}
+
+	:global(.section-ornament) {
+		margin: 1.25rem auto 2.5rem;
+	}
+
+	@media (max-width: 900px) {
+		.hero__panel {
+			min-height: auto;
+		}
+
+		.hero__content {
+			max-width: none;
+			padding-top: 2rem;
+			padding-bottom: clamp(5.5rem, 14vw, 7rem);
+			text-align: center;
+		}
+
+		.hero__title {
+			max-width: none;
+			margin-inline: auto;
+		}
+
+		.hero__divider {
+			margin-inline: auto;
+		}
+
+		.hero__subtitle {
+			margin-inline: auto;
+		}
+
+		.hero__actions {
+			justify-content: center;
+		}
+
+		.hero__scrim {
+			background:
+				linear-gradient(
+					180deg,
+					var(--color-header) 0%,
+					rgba(249, 247, 242, 0.98) 22%,
+					rgba(249, 247, 242, 0.94) 42%,
+					rgba(249, 247, 242, 0.9) 62%,
+					rgba(249, 247, 242, 0.96) 82%,
+					var(--color-header) 100%
+				);
+		}
+
+		.hero__image {
+			object-position: center 38%;
+			transform: none;
+		}
+
+		:global(.hero__badge) {
+			display: none;
+		}
+
+		.hero__slogan {
+			position: relative;
+			padding: 1.25rem 1rem 1.5rem;
+			background: linear-gradient(
+				180deg,
+				rgba(249, 247, 242, 0.72) 0%,
+				var(--color-header) 28%
+			);
+		}
+
+		.hero__slogan-text {
+			white-space: normal;
+			color: var(--color-gold-button);
+			text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+		}
+
+		:global(.hero__slogan-separator .botanical-separator__image) {
+			filter: brightness(0.45) sepia(0.35) saturate(2.5);
+			opacity: 0.95;
+		}
+	}
+
+	@media (max-width: 520px) {
+		.hero__actions {
+			flex-direction: column;
+			width: 100%;
+		}
+
+		.hero__actions .btn {
+			width: 100%;
+			text-align: center;
+		}
+	}
+
+	.about {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 4rem;
+		align-items: center;
+	}
+
+	.about__text p {
+		color: var(--color-gray);
+		line-height: 1.8;
+	}
+
+	.about__visual {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 3rem;
+		background-color: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+	}
+
+	.about__logo {
+		max-width: 280px;
+		margin-bottom: 1.5rem;
+	}
+
+	.about__signature {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.2em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.services-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.values-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 2.5rem;
+	}
+
+	.value {
+		text-align: center;
+	}
+
+	.value__icon {
+		font-size: 2rem;
+		display: block;
+		margin-bottom: 1rem;
+	}
+
+	.value__title {
+		font-family: var(--font-script);
+		font-size: 1.5rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.value p {
+		font-size: 0.9rem;
+		color: var(--color-gray);
+		line-height: 1.7;
+	}
+
+	.cta {
+		background-color: var(--color-black);
+		padding: 5rem 0;
+	}
+
+	.cta__inner {
+		text-align: center;
+	}
+
+	.cta__title {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 5vw, 3rem);
+		color: var(--color-white);
+		margin-bottom: 1rem;
+	}
+
+	.cta__text {
+		color: rgba(255, 255, 255, 0.85);
+		margin-bottom: 2rem;
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 768px) {
+		.about {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.about__visual {
+			order: -1;
+			padding: 2rem;
+		}
+	}
+</style>

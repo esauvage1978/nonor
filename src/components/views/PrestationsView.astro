@@ -1,0 +1,216 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import { getPrestations } from '../../data/prestations';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const prestations = getPrestations(locale);
+const contactHref = getRoutePath('contact', locale);
+---
+
+<section class="page-hero">
+	<div class="container">
+		<p class="section-subtitle">{ui.prestationsPage.subtitle}</p>
+		<h1 class="section-title">{ui.prestationsPage.title}</h1>
+		<div class="gold-divider"></div>
+		<p class="page-hero__intro">{ui.prestationsPage.intro}</p>
+	</div>
+</section>
+
+{
+	prestations.map((prestation, index) => (
+		<section
+			id={prestation.slug}
+			class:list={['prestation', { 'prestation--alt': index % 2 !== 0 }]}
+		>
+			<div class="container prestation__inner">
+				{
+					prestation.image ? (
+						<div class="prestation__visual">
+							<img
+								src={prestation.image.src}
+								width={prestation.image.width}
+								height={prestation.image.height}
+								alt={prestation.imageAlt ?? ''}
+								class="prestation__image"
+								loading="lazy"
+								decoding="async"
+							/>
+						</div>
+					) : (
+						<div class="prestation__icon" aria-hidden="true">{prestation.icon}</div>
+					)
+				}
+				<div class="prestation__content">
+					<p class="prestation__tagline">{prestation.tagline}</p>
+					<h2 class="prestation__title">{prestation.title}</h2>
+					<div class="gold-divider" style="margin-left: 0;"></div>
+					<p class="prestation__desc">{prestation.description}</p>
+					<ul class="prestation__list">
+						{prestation.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+					<div class="prestation__actions">
+						<a href={prestation.href} class="btn">{ui.prestationsPage.learnMore}</a>
+						<a href={contactHref} class="btn btn--outline">{ui.common.requestQuote}</a>
+					</div>
+				</div>
+			</div>
+		</section>
+	))
+}
+
+<section class="cta">
+	<div class="container cta__inner">
+		<h2 class="cta__title">{ui.prestationsPage.ctaTitle}</h2>
+		<p class="cta__text">{ui.prestationsPage.ctaText}</p>
+		<a href={contactHref} class="btn">{ui.common.contactUs}</a>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 600px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.prestation {
+		padding: 5rem 0;
+	}
+
+	.prestation--alt {
+		background-color: var(--color-cream);
+	}
+
+	.prestation__inner {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.prestation__icon {
+		font-size: 4rem;
+		line-height: 1;
+		padding-top: 0.5rem;
+	}
+
+	.prestation__visual {
+		width: 280px;
+		flex-shrink: 0;
+	}
+
+	.prestation__image {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		border: 3px solid var(--color-gold);
+		box-shadow: 0 16px 32px rgba(92, 58, 30, 0.12);
+	}
+
+	.prestation__tagline {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+		margin-bottom: 0.5rem;
+	}
+
+	.prestation__title {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 4vw, 2.75rem);
+		margin-bottom: 0.5rem;
+	}
+
+	.prestation__desc {
+		color: var(--color-gray);
+		line-height: 1.8;
+		margin-bottom: 1.5rem;
+		max-width: 640px;
+	}
+
+	.prestation__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 0.5rem 1.5rem;
+	}
+
+	.prestation__list li {
+		font-size: 0.9rem;
+		color: var(--color-black);
+		padding-left: 1.25rem;
+		position: relative;
+	}
+
+	.prestation__list li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--color-gold-text);
+		font-size: 0.6rem;
+		top: 0.35rem;
+	}
+
+	.prestation__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.875rem;
+		margin-top: 1.5rem;
+	}
+
+	.cta {
+		background-color: var(--color-black);
+		padding: 5rem 0;
+	}
+
+	.cta__inner {
+		text-align: center;
+	}
+
+	.cta__title {
+		font-family: var(--font-script);
+		font-size: clamp(2rem, 5vw, 3rem);
+		color: var(--color-white);
+		margin-bottom: 1rem;
+	}
+
+	.cta__text {
+		color: rgba(255, 255, 255, 0.85);
+		margin-bottom: 2rem;
+		font-size: 0.95rem;
+	}
+
+	@media (max-width: 600px) {
+		.prestation__inner {
+			grid-template-columns: 1fr;
+			gap: 1rem;
+		}
+
+		.prestation__visual {
+			width: 100%;
+			max-width: 320px;
+			margin-inline: auto;
+		}
+	}
+</style>

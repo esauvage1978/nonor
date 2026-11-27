@@ -1,0 +1,230 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../i18n/config';
+import { getRoutePath } from '../i18n/routes';
+import { getUi } from '../i18n/ui';
+import type { Prestation } from '../data/prestations';
+import { getPrestations } from '../data/prestations';
+
+interface Props {
+	locale: Locale;
+	prestation: Prestation;
+}
+
+const { locale, prestation } = Astro.props;
+const ui = getUi(locale);
+const others = getPrestations(locale).filter((p) => p.id !== prestation.id);
+const contactHref = getRoutePath('contact', locale);
+const zoneHref = getRoutePath('zone', locale);
+---
+
+<Layout
+	locale={locale}
+	title={`${prestation.title} — Les P'tits Plats de Nonor`}
+	description={prestation.metaDescription}
+>
+	<Header locale={locale} />
+
+	<main id="main-content">
+		<section class="page-hero">
+			<div class="container">
+				<p class="section-subtitle">{prestation.tagline}</p>
+				<h1 class="section-title">{prestation.title}</h1>
+				<div class="gold-divider"></div>
+				<p class="page-hero__intro">{prestation.shortDescription}</p>
+			</div>
+		</section>
+
+		<section class="prestation-detail">
+			<div class="container prestation-detail__inner">
+				{
+					prestation.image ? (
+						<div class="prestation-detail__visual">
+							<img
+								src={prestation.image.src}
+								width={prestation.image.width}
+								height={prestation.image.height}
+								alt={prestation.imageAlt ?? ''}
+								class="prestation-detail__image"
+								loading="eager"
+								decoding="async"
+							/>
+						</div>
+					) : (
+						<div class="prestation-detail__icon" aria-hidden="true">{prestation.icon}</div>
+					)
+				}
+				<div class="prestation-detail__content">
+					<p class="prestation-detail__desc">{prestation.description}</p>
+					<h2 class="prestation-detail__heading">{ui.prestationDetail.whatWeOffer}</h2>
+					<ul class="prestation-detail__list">
+						{prestation.items.map((item) => (
+							<li>{item}</li>
+						))}
+					</ul>
+					<div class="prestation-detail__actions">
+						<a href={contactHref} class="btn">{ui.common.requestQuote}</a>
+						<a href={zoneHref} class="btn btn--outline">{ui.common.deliveryZone}</a>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<section class="section section--cream">
+			<div class="container">
+				<p class="section-subtitle">{ui.common.discoverAlso}</p>
+				<h2 class="section-title">{ui.common.otherPrestations}</h2>
+				<div class="gold-divider"></div>
+				<div class="prestation-links">
+					{
+						others.map((p) => (
+							<a href={p.href} class="prestation-link">
+								<span class="prestation-link__icon" aria-hidden="true">{p.icon}</span>
+								<span class="prestation-link__title">{p.title}</span>
+							</a>
+						))
+					}
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<Footer locale={locale} />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 640px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.prestation-detail {
+		padding: 4rem 0 5rem;
+	}
+
+	.prestation-detail__inner {
+		display: grid;
+		grid-template-columns: 320px 1fr;
+		gap: 3.5rem;
+		align-items: start;
+	}
+
+	.prestation-detail__visual {
+		width: 100%;
+	}
+
+	.prestation-detail__image {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 4;
+		object-fit: cover;
+		border: 3px solid var(--color-gold);
+		box-shadow: 0 16px 32px rgba(92, 58, 30, 0.12);
+	}
+
+	.prestation-detail__icon {
+		font-size: 5rem;
+		text-align: center;
+		padding: 2rem;
+		background-color: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+	}
+
+	.prestation-detail__desc {
+		color: var(--color-gray);
+		line-height: 1.85;
+		margin-bottom: 2rem;
+		font-size: 1.05rem;
+	}
+
+	.prestation-detail__heading {
+		font-family: var(--font-script);
+		font-size: 1.75rem;
+		margin-bottom: 1rem;
+	}
+
+	.prestation-detail__list {
+		list-style: none;
+		margin: 0 0 2rem;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 0.5rem 1.5rem;
+	}
+
+	.prestation-detail__list li {
+		font-size: 0.9rem;
+		padding-left: 1.25rem;
+		position: relative;
+	}
+
+	.prestation-detail__list li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--color-gold-text);
+		font-size: 0.6rem;
+		top: 0.35rem;
+	}
+
+	.prestation-detail__actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.875rem;
+	}
+
+	.prestation-links {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+		gap: 1rem;
+		margin-top: 1rem;
+	}
+
+	.prestation-link {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+		padding: 1.25rem 1.5rem;
+		background-color: var(--color-white);
+		border: 1px solid var(--color-gray-light);
+		transition: border-color 0.3s ease, box-shadow 0.3s ease;
+	}
+
+	.prestation-link:hover {
+		border-color: var(--color-gold);
+		box-shadow: 0 8px 24px rgba(197, 160, 112, 0.12);
+	}
+
+	.prestation-link__icon {
+		font-size: 1.75rem;
+	}
+
+	.prestation-link__title {
+		font-family: var(--font-script);
+		font-size: 1.25rem;
+		color: var(--color-black);
+	}
+
+	@media (max-width: 768px) {
+		.prestation-detail__inner {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.prestation-detail__visual {
+			max-width: 320px;
+			margin-inline: auto;
+		}
+	}
+</style>

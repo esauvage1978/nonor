@@ -1,0 +1,73 @@
+---
+import type { Locale } from '../i18n/config';
+import { getAlternateLocalePath } from '../i18n/routes';
+import { localeLabels, type Locale as LocaleType } from '../i18n/config';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+
+const currentPath = Astro.url.pathname;
+const otherLocale: LocaleType = locale === 'fr' ? 'en' : 'fr';
+const frHref = locale === 'fr' ? currentPath : getAlternateLocalePath(currentPath, 'fr');
+const enHref = locale === 'en' ? currentPath : getAlternateLocalePath(currentPath, 'en');
+---
+
+<div class="lang-switcher" role="group" aria-label="Language">
+	<a
+		href={frHref}
+		class:list={['lang-switcher__btn', { 'lang-switcher__btn--active': locale === 'fr' }]}
+		aria-current={locale === 'fr' ? 'true' : undefined}
+		lang="fr"
+		hreflang="fr"
+	>
+		{localeLabels.fr}
+	</a>
+	<a
+		href={enHref}
+		class:list={['lang-switcher__btn', { 'lang-switcher__btn--active': locale === 'en' }]}
+		aria-current={locale === 'en' ? 'true' : undefined}
+		lang="en"
+		hreflang="en"
+	>
+		{localeLabels.en}
+	</a>
+</div>
+
+<style>
+	.lang-switcher {
+		display: inline-flex;
+		align-items: center;
+		border: 1px solid #e3ddd6;
+		border-radius: 999px;
+		padding: 3px;
+		background-color: #f0ebe4;
+		flex-shrink: 0;
+	}
+
+	.lang-switcher__btn {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.5rem;
+		padding: 0.35rem 0.65rem;
+		font-size: 0.6875rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: var(--color-gray);
+		border-radius: 999px;
+		transition: background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+	}
+
+	.lang-switcher__btn:hover {
+		color: var(--color-black);
+	}
+
+	.lang-switcher__btn--active {
+		background-color: var(--color-white);
+		color: var(--color-black);
+		box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+	}
+</style>

@@ -1,0 +1,126 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+
+<LegalPage
+	locale="fr"
+	title="Conditions Générales d'Utilisation"
+	description="Conditions Générales d'Utilisation du site internet — Les P'tits Plats de Nonor."
+>
+	<h2>Article 1 — Objet</h2>
+	<p>
+		Les présentes Conditions Générales d'Utilisation (CGU) ont pour objet de définir les modalités
+		d'accès et d'utilisation du site internet édité par <strong>{site.owner}</strong>,
+		exploitant l'activité <strong>{site.name}</strong> (ci-après « le Site »).
+	</p>
+	<p>
+		L'utilisation du Site implique l'acceptation pleine et entière des présentes CGU. Si vous n'acceptez
+		pas ces conditions, nous vous invitons à ne pas utiliser le Site.
+	</p>
+
+	<h2>Article 2 — Accès au site</h2>
+	<p>
+		Le Site est accessible gratuitement à tout utilisateur disposant d'un accès à Internet. Le Prestataire
+		s'efforce de maintenir le Site accessible en permanence, mais ne saurait être tenu responsable en
+		cas d'interruption, de suspension ou de modification sans préavis, notamment pour des raisons de
+		maintenance, de mise à jour ou de force majeure.
+	</p>
+	<p>
+		Le Prestataire se réserve le droit de modifier, suspendre ou interrompre tout ou partie du Site
+		sans préavis ni indemnité.
+	</p>
+
+	<h2>Article 3 — Utilisation du site</h2>
+	<p>L'utilisateur s'engage à utiliser le Site de manière loyale et conforme à sa destination. Il est notamment interdit de :</p>
+	<ul>
+		<li>Porter atteinte à l'intégrité ou au bon fonctionnement du Site</li>
+		<li>Tenter d'accéder de manière non autorisée aux systèmes informatiques du Site</li>
+		<li>Collecter ou extraire des données du Site par des moyens automatisés sans autorisation</li>
+		<li>Utiliser le Site à des fins illicites, frauduleuses ou portant atteinte aux droits de tiers</li>
+		<li>Transmettre via le formulaire de contact des contenus illicites, diffamatoires ou contraires à l'ordre public</li>
+	</ul>
+
+	<h2>Article 4 — Formulaire de contact</h2>
+	<p>
+		Le formulaire de contact permet aux utilisateurs de transmettre une demande d'information ou de devis.
+		Les informations communiquées doivent être exactes et sincères. Le Prestataire s'engage à traiter
+		ces demandes dans les meilleurs délais.
+	</p>
+	<p>
+		L'utilisation du formulaire ne constitue pas une commande ferme. Toute prestation est soumise à
+		l'établissement et à l'acceptation d'un devis conformément aux
+		<a href="/cgv">Conditions Générales de Vente</a>.
+	</p>
+
+	<h2>Article 5 — Propriété intellectuelle</h2>
+	<p>
+		L'ensemble des éléments du Site (structure, textes, images, photographies, logo, charte graphique,
+		code source) est protégé par le droit de la propriété intellectuelle et appartient à {site.owner}
+		ou à ses ayants droit.
+	</p>
+	<p>
+		Toute reproduction, représentation, diffusion ou exploitation, totale ou partielle, sans
+		autorisation préalable écrite, est interdite et constitue une contrefaçon.
+	</p>
+
+	<h2>Article 6 — Liens hypertextes</h2>
+	<p>
+		Le Site peut contenir des liens vers des sites tiers. Ces liens sont fournis à titre informatif.
+		Le Prestataire n'exerce aucun contrôle sur le contenu de ces sites et décline toute responsabilité
+		quant à leur contenu ou aux pratiques de confidentialité qu'ils appliquent.
+	</p>
+	<p>
+		La création de liens hypertextes vers le Site est autorisée sous réserve qu'ils ne portent pas
+		atteinte à l'image du Prestataire et qu'ils ouvrent le Site dans une nouvelle fenêtre.
+	</p>
+
+	<h2>Article 7 — Données personnelles et cookies</h2>
+	<p>
+		Le traitement des données personnelles collectées via le Site est décrit dans notre
+		<a href="/politique-de-confidentialite">politique de confidentialité</a>.
+	</p>
+	<p>
+		L'utilisation de cookies est régie par la même politique. Vous pouvez gérer vos préférences via
+		<button type="button" class="legal-link-btn" data-open-cookies>Gérer mes cookies</button>.
+	</p>
+
+	<h2>Article 8 — Limitation de responsabilité</h2>
+	<p>
+		Le Prestataire met tout en œuvre pour fournir des informations exactes et à jour sur le Site.
+		Toutefois, il ne garantit pas l'absence d'erreurs ou d'omissions. Les informations présentes sur
+		le Site (descriptions de prestations, tarifs indicatifs) ne constituent pas une offre contractuelle
+		et sont données à titre informatif.
+	</p>
+	<p>
+		Le Prestataire décline toute responsabilité pour les dommages résultant de l'utilisation du Site
+		ou de l'impossibilité d'y accéder, notamment en cas de virus ou d'éléments nuisibles transmis via Internet.
+	</p>
+
+	<h2>Article 9 — Crédits</h2>
+	<p>
+		Site conçu et développé par
+		<a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.name}</a>
+		— <a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.url.replace('https://', '')}</a>.
+	</p>
+
+	<h2>Article 10 — Modification des CGU</h2>
+	<p>
+		Le Prestataire se réserve le droit de modifier les présentes CGU à tout moment. Les CGU applicables
+		sont celles en vigueur à la date de consultation du Site. Nous vous invitons à les consulter régulièrement.
+	</p>
+
+	<h2>Article 11 — Droit applicable</h2>
+	<p>
+		Les présentes CGU sont régies par le droit français. Tout litige relatif à l'utilisation du Site
+		sera soumis à la compétence exclusive des tribunaux français.
+	</p>
+</LegalPage>
+
+<script>
+	document.querySelectorAll('[data-open-cookies]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			window.dispatchEvent(new CustomEvent('open-cookie-settings'));
+		});
+	});
+</script>

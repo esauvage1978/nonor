@@ -1,0 +1,204 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import {
+	zoneCenter,
+	zoneDeliveryCities,
+	zoneRadiusDeliveryKm,
+	zoneRadiusWeddingKm,
+	zoneWeddingCities,
+} from '../../data/zone';
+import ZoneMap from '../ZoneMap.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const zp = ui.zonePage;
+const contactHref = getRoutePath('contact', locale);
+const centerName = locale === 'fr' ? zoneCenter.name : zoneCenter.nameEn;
+
+const deliveryCountLabel = zp.citiesCount
+	.replace('{count}', String(zoneDeliveryCities.length))
+	.replace('{radius}', String(zoneRadiusDeliveryKm));
+const weddingCountLabel = zp.citiesCount
+	.replace('{count}', String(zoneWeddingCities.length))
+	.replace('{radius}', String(zoneRadiusWeddingKm));
+---
+
+<section class="page-hero">
+	<div class="container">
+		<p class="section-subtitle">{zp.subtitle}</p>
+		<h1 class="section-title">{zp.title}</h1>
+		<div class="gold-divider"></div>
+		<p class="page-hero__intro">{zp.intro.replace("La Chapelle-d'Armentières", centerName)}</p>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container zone-layout">
+		<div class="zone-map-col">
+			<ZoneMap locale={locale} />
+			<p class="zone-map-note">{zp.mapNote}</p>
+		</div>
+
+		<div class="zone-info">
+			<div class="zone-block">
+				<h2 class="zone-block__title">{zp.deliveryTitle}</h2>
+				<p>{zp.deliveryDesc.replace('{radius}', String(zoneRadiusDeliveryKm))}</p>
+			</div>
+
+			<div class="zone-block">
+				<h2 class="zone-block__title">{zp.weddingTitle}</h2>
+				<p>{zp.weddingDesc.replace('{radius}', String(zoneRadiusWeddingKm))}</p>
+			</div>
+
+			<div class="zone-block">
+				<h2 class="zone-block__title">{zp.deliveryCitiesTitle}</h2>
+				<p class="zone-cities-count">{deliveryCountLabel}</p>
+				<ul class="zone-cities zone-cities--delivery">
+					{
+						zoneDeliveryCities.map((city) => (
+							<li class:list={[{ 'zone-cities__center': city.isCenter }]}>
+								{city.name}
+								{city.isCenter && ` ${zp.baseSuffix}`}
+							</li>
+						))
+					}
+				</ul>
+			</div>
+
+			<div class="zone-block">
+				<h2 class="zone-block__title">{zp.weddingCitiesTitle}</h2>
+				<p class="zone-cities-count">{weddingCountLabel}</p>
+				<ul class="zone-cities zone-cities--wedding">
+					{
+						zoneWeddingCities.map((city) => (
+							<li class:list={[{ 'zone-cities__center': city.isCenter }]}>
+								{city.name}
+								{city.isCenter && ` ${zp.baseSuffix}`}
+							</li>
+						))
+					}
+				</ul>
+				<p class="zone-cities-note">{zp.citiesNote}</p>
+			</div>
+
+			<a href={contactHref} class="btn">{ui.common.requestQuote}</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 640px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.zone-layout {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.zone-map-note {
+		font-size: 0.75rem;
+		color: var(--color-gray);
+		margin: 0.75rem 0 0;
+		text-align: center;
+	}
+
+	.zone-block {
+		margin-bottom: 2rem;
+	}
+
+	.zone-block__title {
+		font-family: var(--font-script);
+		font-size: 1.5rem;
+		margin-bottom: 0.75rem;
+	}
+
+	.zone-block p {
+		color: var(--color-gray);
+		line-height: 1.8;
+		font-size: 0.95rem;
+		margin: 0;
+	}
+
+	.zone-cities-count {
+		font-size: 0.8rem;
+		font-weight: 600;
+		color: var(--color-gold-text);
+		margin: 0 0 0.75rem;
+		letter-spacing: 0.02em;
+	}
+
+	.zone-cities {
+		list-style: none;
+		margin: 0 0 1rem;
+		padding: 0;
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 0.35rem 1rem;
+	}
+
+	.zone-cities--wedding {
+		max-height: 20rem;
+		overflow-y: auto;
+		padding-right: 0.5rem;
+		border: 1px solid var(--color-gray-light);
+		background: var(--color-cream);
+		padding: 0.75rem;
+	}
+
+	.zone-cities li {
+		font-size: 0.875rem;
+		color: var(--color-gray);
+		padding-left: 1rem;
+		position: relative;
+	}
+
+	.zone-cities li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--color-gold-text);
+		font-size: 0.55rem;
+		top: 0.4rem;
+	}
+
+	.zone-cities__center {
+		font-weight: 600;
+		color: var(--color-gold-text);
+	}
+
+	.zone-cities-note {
+		font-size: 0.8rem;
+		color: var(--color-gray);
+		font-style: italic;
+		margin-bottom: 1.5rem;
+	}
+
+	@media (max-width: 900px) {
+		.zone-layout {
+			grid-template-columns: 1fr;
+		}
+
+		.zone-cities {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

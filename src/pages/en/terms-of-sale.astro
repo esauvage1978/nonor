@@ -1,0 +1,45 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { site } from '../../data/site';
+---
+
+<LegalPage
+	locale="en"
+	title="Terms of sale"
+	description="Terms of sale for catering services by Les P'tits Plats de Nonor."
+>
+	<h2>1. Scope</h2>
+	<p>
+		These terms of sale apply to all catering services offered by <strong>{site.name}</strong>,
+		operated by {site.owner}, including home delivery and on-site event catering.
+	</p>
+
+	<h2>2. Quotes and orders</h2>
+	<p>
+		Any quote is valid for the period stated on the document. An order is confirmed upon acceptance
+		of the quote and, where applicable, payment of a deposit. Menu details, guest numbers and event
+		date must be confirmed in writing.
+	</p>
+
+	<h2>3. Prices and payment</h2>
+	<p>
+		Prices are quoted in euros and include applicable taxes unless otherwise stated. Delivery fees,
+		if any, are specified in the quote. Payment terms are agreed on a case-by-case basis.
+	</p>
+
+	<h2>4. Cancellation</h2>
+	<p>
+		Any cancellation must be notified in writing. Cancellation fees may apply depending on the notice
+		period and costs already incurred (ingredient orders, staffing, etc.).
+	</p>
+
+	<h2>5. Liability</h2>
+	<p>
+		{site.owner} is committed to providing quality products and services. The client must inform us
+		of any allergies or dietary requirements when placing an order. Our liability is limited to the
+		amount of the order, subject to applicable law.
+	</p>
+
+	<h2>6. Applicable law</h2>
+	<p>These terms are governed by French law. Any dispute shall be submitted to the competent French courts.</p>
+</LegalPage>

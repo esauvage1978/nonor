@@ -1,0 +1,94 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { site } from '../../data/site';
+import { getRoutePath } from '../../i18n/routes';
+
+const privacyHref = getRoutePath('politique-de-confidentialite', 'en');
+---
+
+<LegalPage
+	locale="en"
+	title="Legal notice"
+	description="Legal notice for Les P'tits Plats de Nonor — publisher, hosting and developer information."
+>
+	<h2>1. Website publisher</h2>
+	<p>The website <strong>{site.name}</strong> is published by:</p>
+	<ul>
+		<li><strong>{site.owner}</strong></li>
+		<li>Legal form: Sole proprietorship</li>
+		<li>Activity: Event catering, home-delivered meals, event planning</li>
+		<li>SIRET: {site.siret}</li>
+		<li>RCS: {site.rcs}</li>
+		<li>VAT number: {site.tva}</li>
+		<li>Address: {site.address}</li>
+		<li>Email: <a href={site.emailHref}>{site.email}</a></li>
+		<li>Phone: <a href={site.phoneHref}>{site.phone}</a></li>
+	</ul>
+	<p>Publication director: {site.owner}</p>
+
+	<h2>2. Website development</h2>
+	<p>
+		Website design and development by
+		<a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.name}</a>
+		— <a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.url.replace('https://', '')}</a>.
+	</p>
+
+	<h2>3. Hosting</h2>
+	<p>The website is hosted by:</p>
+	<ul>
+		<li><strong>{site.hosting.name}</strong></li>
+		<li>Address: {site.hosting.address}</li>
+		<li>Website: <a href={site.hosting.website} target="_blank" rel="noopener noreferrer">{site.hosting.website}</a></li>
+	</ul>
+
+	<h2>4. Intellectual property</h2>
+	<p>
+		All elements of this website (text, images, graphics, logo, structure, etc.) are the exclusive
+		property of {site.owner} or its partners, unless otherwise stated. Any reproduction, representation,
+		modification or use, in whole or in part, without prior written authorisation is strictly prohibited.
+	</p>
+
+	<h2>5. Limitation of liability</h2>
+	<p>
+		{site.owner} endeavours to ensure the accuracy and updating of information published on this website.
+		However, no guarantee is given as to the accuracy, precision or completeness of the information provided.
+	</p>
+
+	<h2>6. Personal data</h2>
+	<p>
+		For information on how your personal data is processed, please see our
+		<a href={privacyHref}>privacy policy</a>.
+	</p>
+
+	<h2>7. Cookies</h2>
+	<p>
+		This website uses cookies. For more information and to manage your preferences, see our
+		<a href={`${privacyHref}#cookies`}>privacy policy</a> or
+		<button type="button" class="legal-link-btn" data-open-cookies>manage cookies</button>.
+	</p>
+
+	<h2>8. Applicable law</h2>
+	<p>
+		This legal notice is governed by French law. In the event of a dispute, French courts shall have exclusive jurisdiction.
+	</p>
+</LegalPage>
+
+<script>
+	document.querySelectorAll('[data-open-cookies]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			window.dispatchEvent(new CustomEvent('open-cookie-settings'));
+		});
+	});
+</script>
+
+<style>
+	:global(.legal-link-btn) {
+		background: none;
+		border: none;
+		padding: 0;
+		font: inherit;
+		color: var(--color-gold-text);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+</style>

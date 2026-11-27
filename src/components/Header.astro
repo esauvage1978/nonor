@@ -1,41 +1,73 @@
 ---
-const navLinks = [
-	{ href: '/', label: 'Accueil' },
-	{ href: '/prestations', label: 'Prestations' },
-	{ href: '/contact', label: 'Contact' },
-];
+import type { Locale } from '../i18n/config';
+import { getNavLinks, getUi } from '../i18n/ui';
+import { getRoutePath } from '../i18n/routes';
+import Logo from './Logo.astro';
+import LanguageSwitcher from './LanguageSwitcher.astro';
 
-const currentPath = Astro.url.pathname;
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const ui = getUi(locale);
+const navLinks = getNavLinks(locale);
+const homeHref = getRoutePath('home', locale);
+
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+function isActive(href: string) {
+	const normalizedHref = href.replace(/\/$/, '') || '/';
+	if (normalizedHref === '/' || normalizedHref === '/en') {
+		return currentPath === normalizedHref;
+	}
+	return currentPath.startsWith(normalizedHref);
+}
 ---
 
 <header class="header">
 	<div class="container header__inner">
-		<a href="/" class="header__logo">
-			<img src="/images/logo.png" alt="Les P'tits Plats de Nonor" width="180" height="auto" />
+		<a href={homeHref} class="header__logo" aria-label={ui.header.logoAria}>
+			<Logo variant="header" />
 		</a>
 
-		<nav class="header__nav" aria-label="Navigation principale">
+		<nav class="header__nav" id="main-nav" aria-label={ui.header.navAria}>
 			<ul class="header__list">
 				{
-					navLinks.map((link) => (
-						<li>
-							<a
-								href={link.href}
-								class:list={['header__link', { 'header__link--active': currentPath === link.href || (link.href !== '/' && currentPath.startsWith(link.href)) }]}
-							>
-								{link.label}
-							</a>
-						</li>
-					))
+					navLinks.map((link) => {
+						const active = isActive(link.href);
+						return (
+							<li>
+								{active ? (
+									<span class="header__link header__link--active" aria-current="page">
+										{link.label}
+									</span>
+								) : (
+									<a href={link.href} class="header__link">
+										{link.label}
+									</a>
+								)}
+							</li>
+						);
+					})
 				}
 			</ul>
 		</nav>
 
-		<button class="header__burger" aria-label="Ouvrir le menu" aria-expanded="false">
-			<span></span>
-			<span></span>
-			<span></span>
-		</button>
+		<div class="header__actions">
+			<LanguageSwitcher locale={locale} />
+			<button
+				class="header__burger"
+				type="button"
+				aria-label={ui.header.openMenu}
+				aria-expanded="false"
+				aria-controls="main-nav"
+			>
+				<span></span>
+				<span></span>
+				<span></span>
+			</button>
+		</div>
 	</div>
 </header>
 
@@ -46,29 +78,45 @@ const currentPath = Astro.url.pathname;
 		left: 0;
 		right: 0;
 		z-index: 100;
-		background-color: rgba(255, 255, 255, 0.97);
-		border-bottom: 1px solid var(--color-gray-light);
-		backdrop-filter: blur(8px);
+		background-color: var(--color-header);
+		border-bottom: 1px solid rgba(232, 228, 223, 0.85);
 	}
 
 	.header__inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		height: var(--header-height);
+		min-height: var(--header-height);
+		padding: 0.5rem 0;
+		gap: 1rem;
 	}
 
-	.header__logo img {
-		height: 60px;
-		width: auto;
+	.header__logo {
+		display: flex;
+		align-items: center;
+		flex-shrink: 0;
+		line-height: 0;
+	}
+
+	.header__nav {
+		flex: 1;
+		display: flex;
+		justify-content: center;
 	}
 
 	.header__list {
 		display: flex;
-		gap: 2.5rem;
+		gap: 2rem;
 		list-style: none;
 		margin: 0;
 		padding: 0;
+	}
+
+	.header__actions {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		flex-shrink: 0;
 	}
 
 	.header__link {
@@ -88,13 +136,17 @@ const currentPath = Astro.url.pathname;
 		left: 0;
 		width: 0;
 		height: 1px;
-		background-color: var(--color-gold);
+		background-color: var(--color-gold-text);
 		transition: width 0.3s ease;
 	}
 
-	.header__link:hover,
+	.header__link:hover {
+		color: var(--color-gold-text);
+	}
+
 	.header__link--active {
-		color: var(--color-gold);
+		color: var(--color-gold-text);
+		font-weight: 500;
 	}
 
 	.header__link:hover::after,
@@ -120,9 +172,23 @@ const currentPath = Astro.url.pathname;
 		transition: all 0.3s ease;
 	}
 
+	@media (max-width: 900px) {
+		.header__nav {
+			justify-content: flex-start;
+		}
+
+		.header__list {
+			gap: 1.5rem;
+		}
+	}
+
 	@media (max-width: 768px) {
 		.header__burger {
 			display: flex;
+		}
+
+		.header__inner {
+			padding: 0.35rem 0;
 		}
 
 		.header__nav {
@@ -130,7 +196,7 @@ const currentPath = Astro.url.pathname;
 			top: var(--header-height);
 			left: 0;
 			right: 0;
-			background-color: var(--color-white);
+			background-color: var(--color-header);
 			border-bottom: 1px solid var(--color-gray-light);
 			padding: 1.5rem;
 			transform: translateY(-120%);

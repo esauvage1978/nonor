@@ -1,0 +1,44 @@
+---
+import badgeImage from '../assets/hero-badge.png';
+
+interface Props {
+	line1: string;
+	line2: string;
+	class?: string;
+}
+
+const { line1, line2, class: className } = Astro.props;
+---
+
+<aside class:list={['hero-badge', className]} aria-label={`${line1} — ${line2}`}>
+	<img
+		src={badgeImage.src}
+		width={badgeImage.width}
+		height={badgeImage.height}
+		alt=""
+		class="hero-badge__image"
+		loading="eager"
+		decoding="async"
+	/>
+</aside>
+
+<style>
+	.hero-badge {
+		display: block;
+		flex-shrink: 0;
+		pointer-events: none;
+	}
+
+	.hero-badge__image {
+		display: block;
+		width: clamp(7rem, 15vw, 9.5rem);
+		height: auto;
+		image-rendering: -webkit-optimize-contrast;
+	}
+
+	@media (max-width: 900px) {
+		.hero-badge {
+			display: none;
+		}
+	}
+</style>

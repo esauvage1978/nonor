@@ -1,46 +1,93 @@
 ---
+import { site } from '../data/site';
+import type { Locale } from '../i18n/config';
+import { getRoutePath } from '../i18n/routes';
+import { getFooterPrestationLinks, getLegalLinks, getNavLinks, getUi } from '../i18n/ui';
+import Logo from './Logo.astro';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const ui = getUi(locale);
+const navLinks = getNavLinks(locale);
+const prestationLinks = getFooterPrestationLinks(locale);
+const legalLinks = getLegalLinks(locale);
+const contactHref = getRoutePath('contact', locale);
 const year = new Date().getFullYear();
 ---
 
 <footer class="footer">
 	<div class="container footer__inner">
 		<div class="footer__brand">
-			<img src="/images/logo.png" alt="Les P'tits Plats de Nonor" width="160" />
-			<p class="footer__tagline">Traiteur événementiel &amp; plats livrés à domicile</p>
+			<div class="footer__logo-wrap">
+				<Logo variant="footer" width={220} />
+			</div>
+			<p class="footer__tagline">{ui.footer.tagline}</p>
 		</div>
 
 		<div class="footer__links">
-			<h3 class="footer__heading">Navigation</h3>
+			<h3 class="footer__heading">{ui.footer.navigation}</h3>
 			<ul>
-				<li><a href="/">Accueil</a></li>
-				<li><a href="/prestations">Prestations</a></li>
-				<li><a href="/contact">Contact</a></li>
+				{
+					navLinks.map((link) => (
+						<li><a href={link.href}>{link.label}</a></li>
+					))
+				}
 			</ul>
 		</div>
 
 		<div class="footer__links">
-			<h3 class="footer__heading">Prestations</h3>
+			<h3 class="footer__heading">{ui.footer.prestations}</h3>
 			<ul>
-				<li><a href="/prestations#petit-dejeuner">Petit déjeuner</a></li>
-				<li><a href="/prestations#planches">Planches apéritives</a></li>
-				<li><a href="/prestations#menus">Menus de fête</a></li>
-				<li><a href="/prestations#mariage">Mariages</a></li>
+				{
+					prestationLinks.map((link) => (
+						<li><a href={link.href}>{link.label}</a></li>
+					))
+				}
 			</ul>
 		</div>
 
 		<div class="footer__contact">
-			<h3 class="footer__heading">Contact</h3>
-			<p>Éléonore Lemaire</p>
-			<a href="/contact" class="footer__cta">Demander un devis</a>
+			<h3 class="footer__heading">{ui.footer.contact}</h3>
+			<p>{site.owner}</p>
+			<p>
+				<a href={site.phoneHref} class="footer__phone">{site.phone}</a>
+			</p>
+			<p>
+				<a href={site.emailHref} class="footer__phone">{site.email}</a>
+			</p>
+			<a href={contactHref} class="footer__cta">{ui.footer.requestQuote}</a>
 		</div>
 	</div>
 
 	<div class="footer__bottom">
 		<div class="container">
-			<p>&copy; {year} Les P'tits Plats de Nonor — Tous droits réservés</p>
+			<nav class="footer__legal" aria-label={ui.footer.legalAria}>
+				{
+					legalLinks.map((link) => (
+						<a href={link.href}>{link.label}</a>
+					))
+				}
+				<button type="button" class="footer__legal-btn" data-open-cookies>{ui.footer.manageCookies}</button>
+			</nav>
+			<p>&copy; {year} {site.name} — {ui.footer.rights}</p>
+			<p class="footer__credit">
+				{ui.footer.developedBy}
+				<a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.name}</a>
+			</p>
 		</div>
 	</div>
 </footer>
+
+<script>
+	document.querySelectorAll('[data-open-cookies]').forEach((btn) => {
+		btn.addEventListener('click', () => {
+			window.dispatchEvent(new CustomEvent('open-cookie-settings'));
+		});
+	});
+</script>
 
 <style>
 	.footer {
@@ -56,24 +103,26 @@ const year = new Date().getFullYear();
 		padding-bottom: 3rem;
 	}
 
-	.footer__brand img {
-		filter: brightness(0) invert(1);
-		opacity: 0.9;
+	.footer__logo-wrap {
+		display: inline-block;
+		background-color: var(--color-white);
+		padding: 0.75rem 1rem;
+		border-radius: 4px;
 		margin-bottom: 1rem;
 	}
 
 	.footer__tagline {
-		font-size: 0.85rem;
-		color: var(--color-gold);
+		font-size: 0.875rem;
+		color: var(--color-gold-on-dark);
 		letter-spacing: 0.05em;
 	}
 
 	.footer__heading {
-		font-size: 0.7rem;
+		font-size: 0.75rem;
 		font-weight: 600;
-		letter-spacing: 0.2em;
+		letter-spacing: 0.15em;
 		text-transform: uppercase;
-		color: var(--color-gold);
+		color: var(--color-gold-on-dark);
 		margin-bottom: 1.25rem;
 	}
 
@@ -88,35 +137,48 @@ const year = new Date().getFullYear();
 	}
 
 	.footer__links a {
-		font-size: 0.85rem;
-		color: rgba(255, 255, 255, 0.75);
+		font-size: 0.875rem;
+		color: #d9d9d9;
 		transition: color 0.3s ease;
 	}
 
 	.footer__links a:hover {
-		color: var(--color-gold);
+		color: var(--color-gold-on-dark);
 	}
 
 	.footer__contact p {
-		font-size: 0.85rem;
-		color: rgba(255, 255, 255, 0.75);
+		font-size: 0.875rem;
+		color: #d9d9d9;
+		margin-bottom: 0.75rem;
+	}
+
+	.footer__phone {
+		color: #d9d9d9;
+		transition: color 0.3s ease;
+	}
+
+	.footer__phone:hover {
+		color: var(--color-gold-on-dark);
+	}
+
+	.footer__contact p:last-of-type {
 		margin-bottom: 1rem;
 	}
 
 	.footer__cta {
 		display: inline-block;
-		font-size: 0.7rem;
+		font-size: 0.75rem;
 		font-weight: 600;
-		letter-spacing: 0.15em;
+		letter-spacing: 0.12em;
 		text-transform: uppercase;
-		color: var(--color-gold);
-		border: 1px solid var(--color-gold);
+		color: var(--color-gold-on-dark);
+		border: 2px solid var(--color-gold-on-dark);
 		padding: 0.6rem 1.25rem;
 		transition: all 0.3s ease;
 	}
 
 	.footer__cta:hover {
-		background-color: var(--color-gold);
+		background-color: var(--color-gold-on-dark);
 		color: var(--color-black);
 	}
 
@@ -125,11 +187,51 @@ const year = new Date().getFullYear();
 		padding: 1.5rem 0;
 	}
 
-	.footer__bottom p {
+	.footer__legal {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0.5rem 1.5rem;
+		margin-bottom: 1rem;
+	}
+
+	.footer__legal a,
+	.footer__legal-btn {
 		font-size: 0.75rem;
-		color: rgba(255, 255, 255, 0.4);
+		color: #c2c2c2;
+		transition: color 0.3s ease;
+		background: none;
+		border: none;
+		padding: 0;
+		font-family: inherit;
+		cursor: pointer;
+	}
+
+	.footer__legal a:hover,
+	.footer__legal-btn:hover {
+		color: var(--color-gold-on-dark);
+	}
+
+	.footer__bottom p {
+		font-size: 0.8125rem;
+		color: #b3b3b3;
 		text-align: center;
 		margin: 0;
+	}
+
+	.footer__credit {
+		margin-top: 0.5rem !important;
+		font-size: 0.75rem !important;
+		color: #a3a3a3 !important;
+	}
+
+	.footer__credit a {
+		color: #c2c2c2;
+		transition: color 0.3s ease;
+	}
+
+	.footer__credit a:hover {
+		color: var(--color-gold-on-dark);
 	}
 
 	@media (max-width: 900px) {

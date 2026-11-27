@@ -1,0 +1,116 @@
+---
+import 'leaflet/dist/leaflet.css';
+import type { Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
+import {
+	zoneCenter,
+	zoneRadiusDeliveryKm,
+	zoneRadiusWeddingKm,
+} from '../data/zone';
+
+interface Props {
+	locale?: Locale;
+}
+
+const { locale = 'fr' } = Astro.props;
+const ui = getUi(locale);
+const mapCenterLabel = ui.zonePage.mapCenterLabel;
+const mapAria = ui.zonePage.mapAria;
+---
+
+<div class="zone-map-wrapper">
+	<div
+		class="zone-map js-zone-map"
+		aria-label={mapAria}
+		data-center-lat={zoneCenter.lat}
+		data-center-lng={zoneCenter.lng}
+		data-radius-delivery={zoneRadiusDeliveryKm}
+		data-radius-wedding={zoneRadiusWeddingKm}
+		data-center-label={mapCenterLabel}
+		data-legend-delivery={ui.zonePage.mapLegendDelivery}
+		data-legend-wedding={ui.zonePage.mapLegendWedding}
+		data-locale={locale}
+	></div>
+</div>
+
+<script>
+	import { initZoneMap } from '../scripts/zone-map';
+
+	document.querySelectorAll<HTMLElement>('.js-zone-map').forEach((mapEl) => {
+		initZoneMap(mapEl);
+	});
+</script>
+
+<style>
+	.zone-map-wrapper {
+		border: 1px solid var(--color-gray-light);
+		box-shadow: 0 12px 32px rgba(92, 58, 30, 0.1);
+	}
+
+	.zone-map {
+		width: 100%;
+		height: 480px;
+		background-color: var(--color-cream);
+		z-index: 0;
+	}
+
+	.zone-map :global(.leaflet-container) {
+		width: 100%;
+		height: 100%;
+		font-family: var(--font-sans);
+	}
+
+	:global(.zone-map-legend) {
+		background: rgba(255, 255, 255, 0.95);
+		border: 1px solid var(--color-gray-light);
+		border-radius: 2px;
+		padding: 0.65rem 0.75rem;
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		color: var(--color-gray);
+		line-height: 1.4;
+		box-shadow: 0 4px 12px rgba(92, 58, 30, 0.12);
+	}
+
+	:global(.zone-map-legend__item) {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	:global(.zone-map-legend__item + .zone-map-legend__item) {
+		margin-top: 0.35rem;
+	}
+
+	:global(.zone-map-legend__swatch) {
+		flex-shrink: 0;
+		width: 0.875rem;
+		height: 0.875rem;
+		border-radius: 50%;
+		border: 2px solid #5c3a1e;
+	}
+
+	:global(.zone-map-legend__swatch--delivery) {
+		background: rgba(92, 58, 30, 0.35);
+	}
+
+	:global(.zone-map-legend__swatch--wedding) {
+		background: rgba(197, 160, 112, 0.35);
+	}
+
+	:global(.leaflet-popup-content-wrapper) {
+		font-family: var(--font-sans);
+		font-size: 0.875rem;
+		border-radius: 2px;
+	}
+
+	:global(.leaflet-popup-content strong) {
+		color: var(--color-gold-text);
+	}
+
+	@media (max-width: 768px) {
+		.zone-map {
+			height: 360px;
+		}
+	}
+</style>

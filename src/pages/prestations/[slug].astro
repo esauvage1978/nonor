@@ -1,0 +1,15 @@
+---
+import { getPrestations } from '../../data/prestations';
+import PrestationPageLayout from '../../components/PrestationPage.astro';
+
+export function getStaticPaths() {
+	return getPrestations('fr').map((prestation) => ({
+		params: { slug: prestation.slug },
+		props: { prestation },
+	}));
+}
+
+const { prestation } = Astro.props;
+---
+
+<PrestationPageLayout locale="fr" prestation={prestation} />

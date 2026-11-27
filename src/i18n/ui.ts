@@ -1,0 +1,619 @@
+import type { Locale } from './config';
+import { getRoutePath } from './routes';
+
+export interface UiStrings {
+	skipLink: string;
+	defaultTitle: string;
+	defaultDescription: string;
+	nav: {
+		home: string;
+		prestations: string;
+		zone: string;
+		contact: string;
+	};
+	header: {
+		logoAria: string;
+		navAria: string;
+		openMenu: string;
+		switchLanguage: string;
+	};
+	footer: {
+		tagline: string;
+		navigation: string;
+		prestations: string;
+		contact: string;
+		requestQuote: string;
+		legalAria: string;
+		manageCookies: string;
+		rights: string;
+		developedBy: string;
+	};
+	legal: {
+		lastUpdated: string;
+		links: {
+			mentions: string;
+			privacy: string;
+			cgv: string;
+			cgu: string;
+		};
+	};
+	cookies: {
+		title: string;
+		desc: string;
+		learnMore: string;
+		acceptAll: string;
+		rejectAll: string;
+		customize: string;
+		preferencesTitle: string;
+		preferencesIntro: string;
+		essentialTitle: string;
+		essentialBadge: string;
+		essentialDesc: string;
+		analyticsTitle: string;
+		analyticsToggle: string;
+		analyticsDesc: string;
+		save: string;
+	};
+	common: {
+		requestQuote: string;
+		learnMore: string;
+		contactUs: string;
+		deliveryZone: string;
+		whatWeOffer: string;
+		otherPrestations: string;
+		discoverAlso: string;
+	};
+	home: {
+		heroEyebrow: string;
+		heroTitle: string;
+		heroTitleLine1: string;
+		heroTitleLine2: string;
+		heroByline: string;
+		heroSubtitle: string;
+		heroSlogan: string;
+		heroBadgeLine1: string;
+		heroBadgeLine2: string;
+		discoverPrestations: string;
+		aboutSubtitle: string;
+		aboutTitle: string;
+		aboutP1: string;
+		aboutP2: string;
+		prestationsSubtitle: string;
+		prestationsTitle: string;
+		viewAllPrestations: string;
+		valuesSubtitle: string;
+		valuesTitle: string;
+		valueFresh: string;
+		valueFreshDesc: string;
+		valueHomemade: string;
+		valueHomemadeDesc: string;
+		valueDelivery: string;
+		valueDeliveryDesc: string;
+		valueCustom: string;
+		valueCustomDesc: string;
+		ctaTitle: string;
+		ctaText: string;
+		heroImageAlt: string;
+		trustBarAria: string;
+		trustBar: {
+			experienceTitle: string;
+			experienceDesc: string;
+			homemadeTitle: string;
+			homemadeDesc: string;
+			freshTitle: string;
+			freshDesc: string;
+			zoneTitle: string;
+			zoneDesc: string;
+		};
+	};
+	prestationsPage: {
+		subtitle: string;
+		title: string;
+		intro: string;
+		learnMore: string;
+		ctaTitle: string;
+		ctaText: string;
+	};
+	prestationDetail: {
+		whatWeOffer: string;
+	};
+	zonePage: {
+		subtitle: string;
+		title: string;
+		intro: string;
+		mapNote: string;
+		deliveryTitle: string;
+		deliveryDesc: string;
+		weddingTitle: string;
+		weddingDesc: string;
+		deliveryCitiesTitle: string;
+		weddingCitiesTitle: string;
+		citiesCount: string;
+		citiesNote: string;
+		baseSuffix: string;
+		mapAria: string;
+		mapCenterLabel: string;
+		mapLegendDelivery: string;
+		mapLegendWedding: string;
+	};
+	contactPage: {
+		subtitle: string;
+		title: string;
+		intro: string;
+		role: string;
+		desc: string;
+		phone: string;
+		email: string;
+		prestationsLabel: string;
+		prestationsList: string;
+		zoneLabel: string;
+		zoneValue: string;
+		formName: string;
+		formEmail: string;
+		formPhone: string;
+		formPrestation: string;
+		formPrestationPlaceholder: string;
+		formDate: string;
+		formGuests: string;
+		formMessage: string;
+		formSubmit: string;
+		formNamePlaceholder: string;
+		formEmailPlaceholder: string;
+		formPhonePlaceholder: string;
+		formGuestsPlaceholder: string;
+		formMessagePlaceholder: string;
+		formOptions: {
+			breakfast: string;
+			cheeseBoards: string;
+			partyMenus: string;
+			wedding: string;
+			other: string;
+		};
+	};
+	notFound: {
+		title: string;
+		text: string;
+		backHome: string;
+	};
+	mobileBar: {
+		call: string;
+		contact: string;
+		callAria: string;
+		contactAria: string;
+		navAria: string;
+	};
+}
+
+const fr: UiStrings = {
+	skipLink: 'Aller au contenu principal',
+	defaultTitle: "Les P'tits Plats de Nonor — Traiteur Événementiel",
+	defaultDescription:
+		"Traiteur événementiel, plats livrés à domicile et organisation d'événements. Petit déjeuner, planches apéritives, menus de fête et mariages par Éléonore Lemaire.",
+	nav: {
+		home: 'Accueil',
+		prestations: 'Prestations',
+		zone: 'Zone',
+		contact: 'Contact',
+	},
+	header: {
+		logoAria: "Les P'tits Plats de Nonor — Accueil",
+		navAria: 'Navigation principale',
+		openMenu: 'Ouvrir le menu',
+		switchLanguage: 'Changer de langue',
+	},
+	footer: {
+		tagline: 'Traiteur événementiel & plats livrés à domicile',
+		navigation: 'Navigation',
+		prestations: 'Prestations',
+		contact: 'Contact',
+		requestQuote: 'Demander un devis',
+		legalAria: 'Informations légales',
+		manageCookies: 'Gérer les cookies',
+		rights: 'Tous droits réservés',
+		developedBy: 'Site réalisé par',
+	},
+	legal: {
+		lastUpdated: 'Dernière mise à jour :',
+		links: {
+			mentions: 'Mentions légales',
+			privacy: 'Politique de confidentialité',
+			cgv: 'CGV',
+			cgu: 'CGU',
+		},
+	},
+	cookies: {
+		title: 'Gestion des cookies',
+		desc: "Ce site utilise des cookies essentiels au fonctionnement et, avec votre accord, des cookies de mesure d'audience. Vous pouvez accepter, refuser ou personnaliser vos choix.",
+		learnMore: 'En savoir plus',
+		acceptAll: 'Tout accepter',
+		rejectAll: 'Tout refuser',
+		customize: 'Personnaliser',
+		preferencesTitle: 'Préférences cookies',
+		preferencesIntro:
+			'Choisissez les catégories de cookies que vous autorisez. Les cookies essentiels sont indispensables au bon fonctionnement du site.',
+		essentialTitle: 'Cookies essentiels',
+		essentialBadge: 'Toujours actifs',
+		essentialDesc:
+			'Nécessaires au fonctionnement du site (mémorisation de vos préférences cookies, sécurité). Ils ne peuvent pas être désactivés.',
+		analyticsTitle: "Cookies de mesure d'audience",
+		analyticsToggle: "Activer les cookies de mesure d'audience",
+		analyticsDesc:
+			"Permettent de mesurer la fréquentation du site et d'améliorer son contenu (ex. : Google Analytics). Déposés uniquement avec votre consentement.",
+		save: 'Enregistrer mes choix',
+	},
+	common: {
+		requestQuote: 'Demander un devis',
+		learnMore: 'En savoir plus',
+		contactUs: 'Nous contacter',
+		deliveryZone: 'Zone de livraison',
+		whatWeOffer: 'Ce que nous proposons',
+		otherPrestations: 'Nos autres prestations',
+		discoverAlso: 'Découvrir aussi',
+	},
+	home: {
+		heroEyebrow: 'Traiteur événementiel',
+		heroTitle: "Les P'tits Plats de Nonor",
+		heroTitleLine1: "Les P'tits Plats",
+		heroTitleLine2: 'de Nonor',
+		heroByline: 'By Eléonore LEMAIRE',
+		heroSubtitle:
+			'Cuisine artisanale, produits de qualité et service attentionné pour sublimer vos moments les plus précieux.',
+		heroSlogan: 'Votre événement, notre passion',
+		heroBadgeLine1: 'Fait maison',
+			heroBadgeLine2: '100% artisanal',
+		discoverPrestations: 'Découvrir nos prestations',
+		aboutSubtitle: 'À propos',
+		aboutTitle: "L'art de recevoir",
+		aboutP1:
+			"Bienvenue chez <strong>Les P'tits Plats de Nonor</strong>, votre traiteur événementiel animé par la passion d'<strong>Éléonore Lemaire</strong>. Chaque plat est préparé avec amour, à partir de produits frais et de saison.",
+		aboutP2:
+			"Que ce soit pour un petit déjeuner en livraison, une planche apéritive entre amis, un menu complet pour les fêtes de fin d'année ou un mariage inoubliable, nous mettons notre savoir-faire au service de vos événements.",
+		prestationsSubtitle: 'Ce que nous proposons',
+		prestationsTitle: 'Nos prestations',
+		viewAllPrestations: 'Voir toutes nos prestations',
+		valuesSubtitle: 'Nos engagements',
+		valuesTitle: 'Pourquoi nous choisir ?',
+		valueFresh: 'Produits frais',
+		valueFreshDesc:
+			'Des ingrédients sélectionnés avec soin, privilégiant les producteurs locaux et de saison.',
+		valueHomemade: 'Fait maison',
+		valueHomemadeDesc:
+			'Chaque recette est préparée artisanalement, avec le même soin que pour sa propre table.',
+		valueDelivery: 'Livraison à domicile',
+		valueDeliveryDesc:
+			'Vos plats livrés directement chez vous, prêts à déguster pour un moment sans stress.',
+		valueCustom: 'Sur mesure',
+		valueCustomDesc:
+			'Chaque événement est unique : nous adaptons nos menus à vos envies et à votre budget.',
+		trustBarAria: 'Nos atouts',
+		trustBar: {
+			experienceTitle: 'Plus de 10 ans',
+			experienceDesc: "d'expérience",
+			homemadeTitle: 'Fait maison',
+			homemadeDesc: '100 % artisanal',
+			freshTitle: 'Produits frais',
+			freshDesc: 'locaux & de saison',
+			zoneTitle: 'Intervention',
+			zoneDesc: 'Armentières & alentours',
+		},
+		ctaTitle: 'Un événement à organiser ?',
+		ctaText: 'Contactez-nous pour un devis personnalisé et gratuit.',
+		heroImageAlt: "Buffet traiteur avec verrines, mini-burgers et canapés préparés par Les P'tits Plats de Nonor",
+	},
+	prestationsPage: {
+		subtitle: 'Traiteur événementiel',
+		title: 'Nos prestations',
+		intro:
+			'Des formules adaptées à chaque occasion, préparées avec soin et livrées directement chez vous ou sur votre lieu de réception.',
+		learnMore: 'En savoir plus',
+		ctaTitle: 'Une idée en tête ?',
+		ctaText: 'Parlons de votre projet — chaque demande est étudiée avec attention.',
+	},
+	prestationDetail: {
+		whatWeOffer: 'Ce que nous proposons',
+	},
+	zonePage: {
+		subtitle: 'Où intervenons-nous ?',
+		title: 'Zone de livraison & intervention',
+		intro:
+			"Basés à La Chapelle-d'Armentières, nous livrons petits déjeuners, planches et repas dans un rayon de 15 km, et intervenons pour vos mariages et grands événements dans un rayon de 65 km.",
+		mapNote: 'Cliquez sur la carte pour activer le zoom à la molette.',
+		deliveryTitle: 'Livraison à domicile',
+		deliveryDesc:
+			'Petit déjeuner, planches apéritives et menus complets livrés chez vous ou sur votre lieu de réception, dans un rayon de {radius} km autour de notre base.',
+		weddingTitle: 'Intervention mariages & événements',
+		weddingDesc:
+			'Service traiteur sur place pour vos mariages, fêtes et célébrations dans un rayon de {radius} km autour de La Chapelle-d\'Armentières.',
+		deliveryCitiesTitle: 'Communes livrées (15 km)',
+		weddingCitiesTitle: 'Communes desservies — mariages (65 km)',
+		citiesCount: '{count} communes dans un rayon de {radius} km',
+		citiesNote: 'Communes limitrophes sur demande — contactez-nous pour vérifier la faisabilité.',
+		baseSuffix: '(base)',
+		mapAria: "Carte des zones de livraison et d'intervention",
+		mapCenterLabel: "Base — Les P'tits Plats de Nonor",
+		mapLegendDelivery: '15 km — petits déjeuners & repas',
+		mapLegendWedding: '65 km — mariages & événements',
+	},
+	contactPage: {
+		subtitle: 'Parlons de votre projet',
+		title: 'Contact',
+		intro:
+			'Vous avez un événement à organiser ? Remplissez le formulaire ci-dessous et nous vous recontacterons dans les plus brefs délais.',
+		role: "Les P'tits Plats de Nonor",
+		desc: "Traiteur événementiel, plats livrés à domicile et organisation d'événements. Chaque demande est étudiée avec soin pour vous proposer une offre sur mesure.",
+		phone: 'Téléphone',
+		email: 'Email',
+		prestationsLabel: 'Prestations',
+		prestationsList: 'Petit déjeuner · Planches apéritives · Menus de fête · Mariages',
+		zoneLabel: 'Zone',
+		zoneValue: 'Livraison à domicile & événements sur place',
+		formName: 'Nom complet *',
+		formEmail: 'Email *',
+		formPhone: 'Téléphone',
+		formPrestation: 'Type de prestation *',
+		formPrestationPlaceholder: 'Sélectionnez une prestation',
+		formDate: "Date de l'événement",
+		formGuests: 'Nombre de convives',
+		formMessage: 'Votre message *',
+		formSubmit: 'Envoyer ma demande',
+		formNamePlaceholder: 'Votre nom',
+		formEmailPlaceholder: 'votre@email.fr',
+		formPhonePlaceholder: '06 00 00 00 00',
+		formGuestsPlaceholder: 'Ex : 20',
+		formMessagePlaceholder: 'Décrivez votre projet, vos envies, vos contraintes alimentaires...',
+		formOptions: {
+			breakfast: 'Petit déjeuner en livraison',
+			cheeseBoards: 'Planches apéritives',
+			partyMenus: 'Menus de fête / soirée',
+			wedding: 'Mariage',
+			other: 'Autre',
+		},
+	},
+	notFound: {
+		title: 'Page introuvable',
+		text: "La page que vous recherchez n'existe pas ou a été déplacée.",
+		backHome: "Retour à l'accueil",
+	},
+	mobileBar: {
+		call: 'Appeler',
+		contact: 'Contact',
+		callAria: 'Appeler Les P\'tits Plats de Nonor',
+		contactAria: 'Aller à la page contact',
+		navAria: 'Actions rapides',
+	},
+};
+
+const en: UiStrings = {
+	skipLink: 'Skip to main content',
+	defaultTitle: "Les P'tits Plats de Nonor — Event Catering",
+	defaultDescription:
+		'Event catering, home delivery and bespoke menus. Breakfast delivery, cheese boards, party menus and weddings by Éléonore Lemaire.',
+	nav: {
+		home: 'Home',
+		prestations: 'Services',
+		zone: 'Area',
+		contact: 'Contact',
+	},
+	header: {
+		logoAria: "Les P'tits Plats de Nonor — Home",
+		navAria: 'Main navigation',
+		openMenu: 'Open menu',
+		switchLanguage: 'Switch language',
+	},
+	footer: {
+		tagline: 'Event catering & home-delivered meals',
+		navigation: 'Navigation',
+		prestations: 'Services',
+		contact: 'Contact',
+		requestQuote: 'Request a quote',
+		legalAria: 'Legal information',
+		manageCookies: 'Manage cookies',
+		rights: 'All rights reserved',
+		developedBy: 'Website by',
+	},
+	legal: {
+		lastUpdated: 'Last updated:',
+		links: {
+			mentions: 'Legal notice',
+			privacy: 'Privacy policy',
+			cgv: 'Terms of sale',
+			cgu: 'Terms of use',
+		},
+	},
+	cookies: {
+		title: 'Cookie settings',
+		desc: 'This site uses essential cookies and, with your consent, analytics cookies. You can accept, reject or customise your choices.',
+		learnMore: 'Learn more',
+		acceptAll: 'Accept all',
+		rejectAll: 'Reject all',
+		customize: 'Customise',
+		preferencesTitle: 'Cookie preferences',
+		preferencesIntro:
+			'Choose which cookie categories you allow. Essential cookies are required for the site to work properly.',
+		essentialTitle: 'Essential cookies',
+		essentialBadge: 'Always active',
+		essentialDesc:
+			'Required for the site to function (cookie preferences, security). They cannot be disabled.',
+		analyticsTitle: 'Analytics cookies',
+		analyticsToggle: 'Enable analytics cookies',
+		analyticsDesc:
+			'Help us measure site traffic and improve content (e.g. Google Analytics). Only set with your consent.',
+		save: 'Save my choices',
+	},
+	common: {
+		requestQuote: 'Request a quote',
+		learnMore: 'Learn more',
+		contactUs: 'Contact us',
+		deliveryZone: 'Delivery area',
+		whatWeOffer: 'What we offer',
+		otherPrestations: 'Our other services',
+		discoverAlso: 'Discover also',
+	},
+	home: {
+		heroEyebrow: 'Event catering',
+		heroTitle: "Les P'tits Plats de Nonor",
+		heroTitleLine1: "Les P'tits Plats",
+		heroTitleLine2: 'de Nonor',
+		heroByline: 'By Eléonore LEMAIRE',
+		heroSubtitle:
+			'Artisan cuisine, quality ingredients and attentive service to make your most precious moments unforgettable.',
+		heroSlogan: 'Your event, our passion',
+		heroBadgeLine1: 'Homemade',
+		heroBadgeLine2: '100% artisanal',
+		discoverPrestations: 'Discover our services',
+		aboutSubtitle: 'About us',
+		aboutTitle: 'The art of hospitality',
+		aboutP1:
+			"Welcome to <strong>Les P'tits Plats de Nonor</strong>, your event caterer driven by <strong>Éléonore Lemaire</strong>'s passion. Every dish is prepared with care, using fresh, seasonal ingredients.",
+		aboutP2:
+			'Whether you need breakfast delivery, a cheese board for friends, a full party menu or an unforgettable wedding, we bring our expertise to your events.',
+		prestationsSubtitle: 'What we offer',
+		prestationsTitle: 'Our services',
+		viewAllPrestations: 'View all our services',
+		valuesSubtitle: 'Our commitments',
+		valuesTitle: 'Why choose us?',
+		valueFresh: 'Fresh ingredients',
+		valueFreshDesc: 'Carefully selected produce, favouring local and seasonal suppliers.',
+		valueHomemade: 'Homemade',
+		valueHomemadeDesc: 'Every recipe is crafted by hand, with the same care as for our own table.',
+		valueDelivery: 'Home delivery',
+		valueDeliveryDesc: 'Your dishes delivered to your door, ready to enjoy — stress-free.',
+		valueCustom: 'Tailor-made',
+		valueCustomDesc: 'Every event is unique: we adapt our menus to your tastes and budget.',
+		trustBarAria: 'Our strengths',
+		trustBar: {
+			experienceTitle: 'Over 10 years',
+			experienceDesc: 'of experience',
+			homemadeTitle: 'Homemade',
+			homemadeDesc: '100% artisanal',
+			freshTitle: 'Fresh produce',
+			freshDesc: 'local & seasonal',
+			zoneTitle: 'Service area',
+			zoneDesc: 'Armentières & surrounds',
+		},
+		ctaTitle: 'Planning an event?',
+		ctaText: 'Contact us for a free, personalised quote.',
+		heroImageAlt: "Catering buffet with verrines, mini burgers and canapés by Les P'tits Plats de Nonor",
+	},
+	prestationsPage: {
+		subtitle: 'Event catering',
+		title: 'Our services',
+		intro:
+			'Menus tailored to every occasion, carefully prepared and delivered to your home or event venue.',
+		learnMore: 'Learn more',
+		ctaTitle: 'Got an idea in mind?',
+		ctaText: "Let's talk about your project — every request is handled with care.",
+	},
+	prestationDetail: {
+		whatWeOffer: 'What we offer',
+	},
+	zonePage: {
+		subtitle: 'Where do we operate?',
+		title: 'Delivery & service area',
+		intro:
+			'Based in La Chapelle-d\'Armentières, we deliver breakfasts, cheese boards and meals within a 15 km radius, and cater weddings and large events within 65 km.',
+		mapNote: 'Click on the map to enable scroll zoom.',
+		deliveryTitle: 'Home delivery',
+		deliveryDesc:
+			'Breakfast, cheese boards and full menus delivered to your home or venue within a {radius} km radius of our base.',
+		weddingTitle: 'Weddings & events on-site',
+		weddingDesc:
+			'Full catering service for weddings, celebrations and events within a {radius} km radius of La Chapelle-d\'Armentières.',
+		deliveryCitiesTitle: 'Delivery towns (15 km)',
+		weddingCitiesTitle: 'Wedding service towns (65 km)',
+		citiesCount: '{count} towns within a {radius} km radius',
+		citiesNote: 'Neighbouring towns on request — contact us to check availability.',
+		baseSuffix: '(base)',
+		mapAria: 'Delivery and service area map',
+		mapCenterLabel: "Base — Les P'tits Plats de Nonor",
+		mapLegendDelivery: '15 km — breakfasts & meals',
+		mapLegendWedding: '65 km — weddings & events',
+	},
+	contactPage: {
+		subtitle: "Let's talk about your project",
+		title: 'Contact',
+		intro:
+			'Planning an event? Fill in the form below and we will get back to you as soon as possible.',
+		role: "Les P'tits Plats de Nonor",
+		desc: 'Event catering, home delivery and event planning. Every request is carefully reviewed to offer you a bespoke proposal.',
+		phone: 'Phone',
+		email: 'Email',
+		prestationsLabel: 'Services',
+		prestationsList: 'Breakfast · Cheese boards · Party menus · Weddings',
+		zoneLabel: 'Area',
+		zoneValue: 'Home delivery & on-site events',
+		formName: 'Full name *',
+		formEmail: 'Email *',
+		formPhone: 'Phone',
+		formPrestation: 'Type of service *',
+		formPrestationPlaceholder: 'Select a service',
+		formDate: 'Event date',
+		formGuests: 'Number of guests',
+		formMessage: 'Your message *',
+		formSubmit: 'Send my request',
+		formNamePlaceholder: 'Your name',
+		formEmailPlaceholder: 'your@email.com',
+		formPhonePlaceholder: '+33 6 00 00 00 00',
+		formGuestsPlaceholder: 'E.g. 20',
+		formMessagePlaceholder: 'Describe your project, preferences, dietary requirements...',
+		formOptions: {
+			breakfast: 'Breakfast delivery',
+			cheeseBoards: 'Cheese boards',
+			partyMenus: 'Party / festive menus',
+			wedding: 'Wedding',
+			other: 'Other',
+		},
+	},
+	notFound: {
+		title: 'Page not found',
+		text: 'The page you are looking for does not exist or has been moved.',
+		backHome: 'Back to home',
+	},
+	mobileBar: {
+		call: 'Call',
+		contact: 'Contact',
+		callAria: 'Call Les P\'tits Plats de Nonor',
+		contactAria: 'Go to contact page',
+		navAria: 'Quick actions',
+	},
+};
+
+const translations: Record<Locale, UiStrings> = { fr, en };
+
+export function getUi(locale: Locale): UiStrings {
+	return translations[locale];
+}
+
+export function getNavLinks(locale: Locale) {
+	const ui = getUi(locale);
+	return [
+		{ href: getRoutePath('home', locale), label: ui.nav.home },
+		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: getRoutePath('zone', locale), label: ui.nav.zone },
+		{ href: getRoutePath('contact', locale), label: ui.nav.contact },
+	];
+}
+
+export function getLegalLinks(locale: Locale) {
+	const ui = getUi(locale);
+	return [
+		{ href: getRoutePath('mentions-legales', locale), label: ui.legal.links.mentions },
+		{ href: getRoutePath('politique-de-confidentialite', locale), label: ui.legal.links.privacy },
+		{ href: getRoutePath('cgv', locale), label: ui.legal.links.cgv },
+		{ href: getRoutePath('cgu', locale), label: ui.legal.links.cgu },
+	];
+}
+
+export function getFooterPrestationLinks(locale: Locale) {
+	const ui = getUi(locale);
+	const slugs = [
+		{ route: 'prestation-petit-dejeuner' as const, label: locale === 'fr' ? 'Petit déjeuner' : 'Breakfast' },
+		{ route: 'prestation-planches' as const, label: locale === 'fr' ? 'Planches apéritives' : 'Cheese boards' },
+		{ route: 'prestation-menus' as const, label: locale === 'fr' ? 'Menus de fête' : 'Party menus' },
+		{ route: 'prestation-mariage' as const, label: locale === 'fr' ? 'Mariages' : 'Weddings' },
+	];
+	return slugs.map(({ route, label }) => ({
+		href: getRoutePath(route, locale),
+		label,
+	}));
+}

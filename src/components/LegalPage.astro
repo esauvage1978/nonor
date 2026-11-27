@@ -1,0 +1,101 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import type { Locale } from '../i18n/config';
+import { getUi } from '../i18n/ui';
+
+interface Props {
+	locale?: Locale;
+	title: string;
+	description: string;
+	lastUpdated?: string;
+}
+
+const { locale = 'fr', title, description, lastUpdated = '22 juin 2025' } = Astro.props;
+const ui = getUi(locale);
+---
+
+<Layout locale={locale} title={`${title} — Les P'tits Plats de Nonor`} description={description}>
+	<Header locale={locale} />
+
+	<main id="main-content">
+		<section class="page-hero">
+			<div class="container">
+				<h1 class="section-title">{title}</h1>
+				<div class="gold-divider"></div>
+				{lastUpdated && <p class="legal-updated">{ui.legal.lastUpdated} {lastUpdated}</p>}
+			</div>
+		</section>
+
+		<section class="section legal-content">
+			<div class="container legal-container">
+				<slot />
+			</div>
+		</section>
+	</main>
+
+	<Footer locale={locale} />
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 2rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.legal-updated {
+		font-size: 0.75rem;
+		color: var(--color-gray);
+		letter-spacing: 0.05em;
+		margin: 0;
+	}
+
+	.legal-container {
+		max-width: 800px;
+	}
+
+	.legal-content :global(h2) {
+		font-family: var(--font-script);
+		font-size: 1.75rem;
+		color: var(--color-black);
+		margin: 2.5rem 0 1rem;
+	}
+
+	.legal-content :global(h2:first-child) {
+		margin-top: 0;
+	}
+
+	.legal-content :global(h3) {
+		font-size: 0.875rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+		margin: 1.5rem 0 0.75rem;
+	}
+
+	.legal-content :global(p),
+	.legal-content :global(li) {
+		font-size: 0.9rem;
+		color: var(--color-gray);
+		line-height: 1.8;
+	}
+
+	.legal-content :global(ul),
+	.legal-content :global(ol) {
+		margin: 0 0 1rem;
+		padding-left: 1.5rem;
+	}
+
+	.legal-content :global(a) {
+		color: var(--color-gold-text);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+	}
+
+	.legal-content :global(a:hover) {
+		color: var(--color-gold-button-hover);
+	}
+</style>

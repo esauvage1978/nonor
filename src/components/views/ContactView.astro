@@ -1,0 +1,255 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import { site } from '../../data/site';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const cp = ui.contactPage;
+---
+
+<section class="page-hero">
+	<div class="container">
+		<p class="section-subtitle">{cp.subtitle}</p>
+		<h1 class="section-title">{cp.title}</h1>
+		<div class="gold-divider"></div>
+		<p class="page-hero__intro">{cp.intro}</p>
+	</div>
+</section>
+
+<section class="section">
+	<div class="container contact-grid">
+		<div class="contact-info">
+			<h2 class="contact-info__title">{site.owner}</h2>
+			<p class="contact-info__role">{cp.role}</p>
+			<div class="gold-divider" style="margin-left: 0;"></div>
+			<p class="contact-info__text">{cp.desc}</p>
+
+			<div class="contact-info__items">
+				<div class="contact-info__item">
+					<span class="contact-info__label">{cp.phone}</span>
+					<a href={site.phoneHref} class="contact-info__link">{site.phone}</a>
+				</div>
+				<div class="contact-info__item">
+					<span class="contact-info__label">{cp.email}</span>
+					<a href={site.emailHref} class="contact-info__link">{site.email}</a>
+				</div>
+				<div class="contact-info__item">
+					<span class="contact-info__label">{cp.prestationsLabel}</span>
+					<span>{cp.prestationsList}</span>
+				</div>
+				<div class="contact-info__item">
+					<span class="contact-info__label">{cp.zoneLabel}</span>
+					<span>{cp.zoneValue}</span>
+				</div>
+			</div>
+		</div>
+
+		<form class="contact-form" name="contact" method="POST">
+			<div class="form-group">
+				<label for="name">{cp.formName}</label>
+				<input type="text" id="name" name="name" required placeholder={cp.formNamePlaceholder} />
+			</div>
+
+			<div class="form-row">
+				<div class="form-group">
+					<label for="email">{cp.formEmail}</label>
+					<input type="email" id="email" name="email" required placeholder={cp.formEmailPlaceholder} />
+				</div>
+				<div class="form-group">
+					<label for="phone">{cp.formPhone}</label>
+					<input type="tel" id="phone" name="phone" placeholder={cp.formPhonePlaceholder} />
+				</div>
+			</div>
+
+			<div class="form-group">
+				<label for="prestation">{cp.formPrestation}</label>
+				<select id="prestation" name="prestation" required>
+					<option value="">{cp.formPrestationPlaceholder}</option>
+					<option value="petit-dejeuner">{cp.formOptions.breakfast}</option>
+					<option value="planches">{cp.formOptions.cheeseBoards}</option>
+					<option value="menus">{cp.formOptions.partyMenus}</option>
+					<option value="mariage">{cp.formOptions.wedding}</option>
+					<option value="autre">{cp.formOptions.other}</option>
+				</select>
+			</div>
+
+			<div class="form-row">
+				<div class="form-group">
+					<label for="date">{cp.formDate}</label>
+					<input type="date" id="date" name="date" />
+				</div>
+				<div class="form-group">
+					<label for="guests">{cp.formGuests}</label>
+					<input type="number" id="guests" name="guests" min="1" placeholder={cp.formGuestsPlaceholder} />
+				</div>
+			</div>
+
+			<div class="form-group">
+				<label for="message">{cp.formMessage}</label>
+				<textarea
+					id="message"
+					name="message"
+					rows="5"
+					required
+					placeholder={cp.formMessagePlaceholder}
+				></textarea>
+			</div>
+
+			<button type="submit" class="btn">{cp.formSubmit}</button>
+		</form>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 560px;
+		margin: 0 auto;
+		color: var(--color-gray);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.contact-grid {
+		display: grid;
+		grid-template-columns: 1fr 1.4fr;
+		gap: 4rem;
+		align-items: start;
+	}
+
+	.contact-info__title {
+		font-family: var(--font-script);
+		font-size: 2.5rem;
+		margin-bottom: 0.25rem;
+	}
+
+	.contact-info__role {
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.15em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+		margin-bottom: 0.5rem;
+	}
+
+	.contact-info__text {
+		color: var(--color-gray);
+		line-height: 1.8;
+		margin-bottom: 2rem;
+	}
+
+	.contact-info__items {
+		display: flex;
+		flex-direction: column;
+		gap: 1.25rem;
+	}
+
+	.contact-info__item {
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+	}
+
+	.contact-info__label {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.contact-info__item span:last-child,
+	.contact-info__link {
+		font-size: 0.9rem;
+		color: var(--color-gray);
+	}
+
+	.contact-info__link {
+		color: var(--color-gold-text);
+		text-decoration: underline;
+		text-underline-offset: 2px;
+		transition: color 0.3s ease;
+	}
+
+	.contact-info__link:hover {
+		color: var(--color-gold-button-hover);
+	}
+
+	.contact-form {
+		background-color: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+		padding: 2.5rem;
+	}
+
+	.form-group {
+		margin-bottom: 1.25rem;
+	}
+
+	.form-row {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+	}
+
+	.form-group label {
+		display: block;
+		font-size: 0.8125rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-black);
+		margin-bottom: 0.5rem;
+	}
+
+	.form-group input,
+	.form-group select,
+	.form-group textarea {
+		width: 100%;
+		padding: 0.75rem 1rem;
+		font-family: var(--font-sans);
+		font-size: 0.9rem;
+		color: var(--color-black);
+		background-color: var(--color-white);
+		border: 1px solid var(--color-gray-light);
+		transition: border-color 0.3s ease;
+	}
+
+	.form-group input:focus,
+	.form-group select:focus,
+	.form-group textarea:focus {
+		outline: 3px solid var(--color-gold-text);
+		outline-offset: 0;
+		border-color: var(--color-gold-text);
+	}
+
+	.form-group textarea {
+		resize: vertical;
+		min-height: 120px;
+	}
+
+	@media (max-width: 768px) {
+		.contact-grid {
+			grid-template-columns: 1fr;
+			gap: 2.5rem;
+		}
+
+		.form-row {
+			grid-template-columns: 1fr;
+		}
+
+		.contact-form {
+			padding: 1.5rem;
+		}
+	}
+</style>

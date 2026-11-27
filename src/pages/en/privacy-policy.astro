@@ -1,0 +1,56 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { site } from '../../data/site';
+---
+
+<LegalPage
+	locale="en"
+	title="Privacy policy"
+	description="Privacy policy for Les P'tits Plats de Nonor — personal data processing and cookies."
+>
+	<h2>1. Data controller</h2>
+	<p>
+		The data controller is <strong>{site.owner}</strong>, trading as <strong>{site.name}</strong>,
+		contact: <a href={site.emailHref}>{site.email}</a>.
+	</p>
+
+	<h2>2. Data collected</h2>
+	<p>We may collect the following data when you contact us or use our website:</p>
+	<ul>
+		<li>Identity and contact details (name, email, phone)</li>
+		<li>Information about your event (date, number of guests, type of service)</li>
+		<li>Technical data related to browsing (IP address, cookies — see section on cookies)</li>
+	</ul>
+
+	<h2>3. Purposes and legal basis</h2>
+	<p>Your data is processed to:</p>
+	<ul>
+		<li>Respond to your quote requests and manage our business relationship</li>
+		<li>Improve our website and services</li>
+		<li>Comply with our legal obligations</li>
+	</ul>
+	<p>
+		Processing is based on your consent, the performance of pre-contractual measures, our legitimate
+		interest or legal obligations, as applicable under the GDPR.
+	</p>
+
+	<h2 id="cookies">4. Cookies</h2>
+	<p>
+		Essential cookies are required for the site to function (e.g. remembering your cookie preferences).
+		Analytics cookies are only placed with your consent. You can manage your choices at any time via
+		the cookie banner or the "Manage cookies" link in the footer.
+	</p>
+
+	<h2>5. Retention period</h2>
+	<p>
+		Data is kept for the time necessary to fulfil the purposes described above, and in accordance with
+		applicable legal retention periods.
+	</p>
+
+	<h2>6. Your rights</h2>
+	<p>
+		Under the GDPR, you have the right to access, rectify, erase, restrict, object to processing and
+		port your data. You may also lodge a complaint with the CNIL (French data protection authority).
+		Contact us at <a href={site.emailHref}>{site.email}</a> to exercise your rights.
+	</p>
+</LegalPage>

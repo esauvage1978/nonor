@@ -1,0 +1,76 @@
+---
+import logoImage from '../assets/logo.png';
+
+interface Props {
+	width?: number;
+	variant?: 'header' | 'footer' | 'content' | 'hero';
+	alt?: string;
+	class?: string;
+}
+
+const {
+	width = 180,
+	variant = 'header',
+	alt = "Les P'tits Plats de Nonor",
+	class: className = '',
+} = Astro.props;
+
+// Attributs intrinsèques pour conserver le ratio d'aspect
+const intrinsicWidth = logoImage.width;
+const intrinsicHeight = logoImage.height;
+const isDecorative = variant === 'header';
+---
+
+<img
+	src={logoImage.src}
+	width={intrinsicWidth}
+	height={intrinsicHeight}
+	alt={isDecorative ? '' : alt}
+	class:list={['logo', `logo--${variant}`, className]}
+	loading={variant === 'header' ? 'eager' : 'lazy'}
+	decoding="async"
+/>
+
+<style>
+	.logo {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		object-fit: contain;
+	}
+
+	.logo--header {
+		height: 100px;
+		width: auto;
+	}
+
+	.logo--hero {
+		height: clamp(120px, 14vw, 160px);
+		width: auto;
+		margin-bottom: 1.5rem;
+	}
+
+	@media (max-width: 768px) {
+		.logo--header {
+			height: 76px;
+		}
+
+		.logo--hero {
+			height: 110px;
+			margin-inline: auto;
+			margin-bottom: 1.25rem;
+		}
+	}
+
+	.logo--footer {
+		width: 180px;
+		height: auto;
+	}
+
+	.logo--content {
+		width: min(280px, 100%);
+		height: auto;
+		margin-inline: auto;
+	}
+</style>

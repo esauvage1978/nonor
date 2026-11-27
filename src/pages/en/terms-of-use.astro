@@ -1,0 +1,43 @@
+---
+import LegalPage from '../../components/LegalPage.astro';
+import { site } from '../../data/site';
+---
+
+<LegalPage
+	locale="en"
+	title="Terms of use"
+	description="Terms of use for the Les P'tits Plats de Nonor website."
+>
+	<h2>1. Purpose</h2>
+	<p>
+		These terms of use govern access to and use of the website <strong>{site.name}</strong>.
+		By browsing the site, you accept these terms in full.
+	</p>
+
+	<h2>2. Access to the site</h2>
+	<p>
+		The site is accessible free of charge. {site.owner} reserves the right to suspend, modify or
+		interrupt access for maintenance or updates without prior notice.
+	</p>
+
+	<h2>3. Use of content</h2>
+	<p>
+		Content on this site is provided for information purposes only. It may not be reproduced,
+		distributed or used for commercial purposes without prior written authorisation.
+	</p>
+
+	<h2>4. User obligations</h2>
+	<p>
+		Users agree to use the site lawfully and not to attempt to disrupt its operation or compromise
+		its security. Information submitted via contact forms must be accurate and not misleading.
+	</p>
+
+	<h2>5. Links</h2>
+	<p>
+		The site may contain links to third-party websites. {site.owner} is not responsible for the
+		content or practices of those external sites.
+	</p>
+
+	<h2>6. Applicable law</h2>
+	<p>These terms of use are governed by French law.</p>
+</LegalPage>

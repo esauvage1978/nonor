@@ -1,0 +1,71 @@
+# Les P'tits Plats de Nonor — Configuration Apache
+# Copié automatiquement dans dist/ lors du build Astro
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteBase /
+
+	# Redirection HTTP vers HTTPS (décommenter en production)
+	# RewriteCond %{HTTPS} !=on
+	# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+	# Ne pas réécrire les fichiers statiques
+	RewriteCond %{REQUEST_URI} \.(png|jpe?g|gif|webp|svg|ico|css|js|woff2?|xml|txt)$ [NC]
+	RewriteRule ^ - [L]
+
+	# Fichiers et dossiers existants
+	RewriteCond %{REQUEST_FILENAME} -f [OR]
+	RewriteCond %{REQUEST_FILENAME} -d
+	RewriteRule ^ - [L]
+
+	# URLs propres Astro (fichiers index.html dans les sous-dossiers)
+	RewriteRule ^(.+)/$ $1/index.html [L]
+	RewriteRule ^(.+)$ $1/index.html [L]
+</IfModule>
+
+# Empêcher l'affichage du contenu des dossiers
+Options -Indexes
+
+# Page d'erreur 404
+ErrorDocument 404 /404.html
+
+# En-têtes de sécurité
+<IfModule mod_headers.c>
+	Header set X-Content-Type-Options "nosniff"
+	Header set X-Frame-Options "SAMEORIGIN"
+	Header set Referrer-Policy "strict-origin-when-cross-origin"
+	Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Compression GZIP
+<IfModule mod_deflate.c>
+	AddOutputFilterByType DEFLATE text/html text/plain text/css text/xml
+	AddOutputFilterByType DEFLATE application/javascript application/json
+	AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+# Cache navigateur pour les assets statiques
+<IfModule mod_expires.c>
+	ExpiresActive On
+	ExpiresByType image/jpeg "access plus 1 year"
+	ExpiresByType image/png "access plus 1 year"
+	ExpiresByType image/webp "access plus 1 year"
+	ExpiresByType image/svg+xml "access plus 1 year"
+	ExpiresByType image/x-icon "access plus 1 year"
+	ExpiresByType text/css "access plus 1 month"
+	ExpiresByType application/javascript "access plus 1 month"
+	ExpiresByType font/woff2 "access plus 1 year"
+</IfModule>
+
+# Types MIME
+<IfModule mod_mime.c>
+	AddType image/webp .webp
+	AddType font/woff2 .woff2
+</IfModule>
+
+# Bloquer l'accès aux fichiers sensibles
+<FilesMatch "(^\.|\.env|package\.json|package-lock\.json|tsconfig\.json)$">
+	<IfModule mod_authz_core.c>
+		Require all denied
+	</IfModule>
+</FilesMatch>

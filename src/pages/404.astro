@@ -1,0 +1,62 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getRoutePath } from '../i18n/routes';
+import { getUi } from '../i18n/ui';
+
+const locale = 'fr';
+const ui = getUi(locale);
+const homeHref = getRoutePath('home', locale);
+---
+
+<Layout locale={locale} title={`${ui.notFound.title} — Les P'tits Plats de Nonor`} description={ui.notFound.text}>
+	<Header locale={locale} />
+
+	<main id="main-content">
+		<section class="not-found">
+			<div class="container not-found__inner">
+				<p class="not-found__code">404</p>
+				<h1 class="not-found__title">{ui.notFound.title}</h1>
+				<div class="gold-divider"></div>
+				<p class="not-found__text">{ui.notFound.text}</p>
+				<a href={homeHref} class="btn">{ui.notFound.backHome}</a>
+			</div>
+		</section>
+	</main>
+
+	<Footer locale={locale} />
+</Layout>
+
+<style>
+	.not-found {
+		min-height: 60vh;
+		display: flex;
+		align-items: center;
+		padding: 5rem 0;
+		background-color: var(--color-cream);
+	}
+
+	.not-found__inner {
+		text-align: center;
+	}
+
+	.not-found__code {
+		font-size: 5rem;
+		font-weight: 300;
+		color: var(--color-gold-text);
+		line-height: 1;
+		margin-bottom: 1rem;
+	}
+
+	.not-found__title {
+		font-family: var(--font-script);
+		font-size: 2.5rem;
+		margin-bottom: 0.5rem;
+	}
+
+	.not-found__text {
+		color: var(--color-gray);
+		margin-bottom: 2rem;
+	}
+</style>

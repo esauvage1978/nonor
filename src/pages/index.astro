@@ -3,13 +3,14 @@ import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import HomeView from '../components/views/HomeView.astro';
+import { businessJsonLd } from '../data/seo';
 import { getUi } from '../i18n/ui';
 
 const locale = 'fr';
 const ui = getUi(locale);
 ---
 
-<Layout locale={locale} title={ui.defaultTitle} description={ui.defaultDescription}>
+<Layout locale={locale} title={ui.homeTitle} description={ui.homeDescription} jsonLd={businessJsonLd(locale)}>
 	<Header locale={locale} />
 	<main id="main-content">
 		<HomeView locale={locale} />

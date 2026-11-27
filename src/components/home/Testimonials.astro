@@ -1,0 +1,113 @@
+---
+import { getOrdered } from '../../lib/home';
+/**
+ * Avis clients : uniquement de vrais avis (src/content/temoignages.json)
+ * et la note Google réelle (src/content/reglages.json).
+ * Sans avis exploitable, le composant ne rend rien et la section disparaît.
+ */
+import type { Locale } from '../../i18n/config';
+import { getSettings, tr } from '../../lib/home';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const reviews = (await getOrdered('temoignages')).filter((r) => r.visible);
+const settings = await getSettings();
+const hasGoogle = Boolean(settings.googleAvisUrl && settings.googleNote && settings.googleNombreAvis);
+const labels =
+	locale === 'fr'
+		? { onGoogle: 'avis sur Google', readAll: 'Lire tous les avis sur Google', outOf: 'sur 5' }
+		: { onGoogle: 'reviews on Google', readAll: 'Read all reviews on Google', outOf: 'out of 5' };
+---
+
+{
+	(reviews.length > 0 || hasGoogle) && (
+		<div class="reviews">
+			{hasGoogle && (
+				<p class="reviews__score">
+					<span class="reviews__note">{settings.googleNote?.toLocaleString(locale)}</span>
+					<span class="visually-hidden">{labels.outOf}</span>
+					<span class="reviews__count">
+						{settings.googleNombreAvis} {labels.onGoogle}
+					</span>
+				</p>
+			)}
+			{reviews.length > 0 && (
+				<ul class="reviews__list" role="list">
+					{reviews.map((r) => (
+						<li>
+							<figure class="review">
+								<blockquote class="review__text">« {tr(r.texte, locale)} »</blockquote>
+								<figcaption class="review__author">
+									<strong>{r.auteur}</strong>
+									{r.contexte && tr(r.contexte, locale) && <span>{tr(r.contexte, locale)}</span>}
+								</figcaption>
+							</figure>
+						</li>
+					))}
+				</ul>
+			)}
+			{settings.googleAvisUrl && (
+				<p class="reviews__more">
+					<a href={settings.googleAvisUrl} class="link-arrow" target="_blank" rel="noopener">
+						{labels.readAll}
+					</a>
+				</p>
+			)}
+		</div>
+	)
+}
+
+<style>
+	.reviews__score {
+		display: flex;
+		justify-content: center;
+		align-items: baseline;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+	}
+
+	.reviews__note {
+		font-family: var(--font-serif);
+		font-size: 3rem;
+		line-height: 1;
+	}
+
+	.reviews__count {
+		color: var(--color-ink-soft);
+	}
+
+	.reviews__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+		gap: var(--space-6);
+	}
+
+	.review {
+		margin: 0;
+	}
+
+	.review__text {
+		margin: 0 0 var(--space-4);
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+		line-height: 1.6;
+	}
+
+	.review__author {
+		display: flex;
+		flex-direction: column;
+		font-size: var(--text-sm);
+		color: var(--color-ink-soft);
+	}
+
+	.reviews__more {
+		text-align: center;
+		margin: var(--space-6) 0 0;
+	}
+</style>

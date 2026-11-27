@@ -2,8 +2,10 @@
 import { site } from '../data/site';
 import type { Locale } from '../i18n/config';
 import { getRoutePath } from '../i18n/routes';
-import { getFooterPrestationLinks, getLegalLinks, getNavLinks, getUi } from '../i18n/ui';
+import { getFooterPrestationLinks, getFooterNavLinks, getLegalLinks, getUi } from '../i18n/ui';
 import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { getSettings } from '../lib/home';
 
 interface Props {
 	locale?: Locale;
@@ -11,7 +13,12 @@ interface Props {
 
 const { locale = 'fr' } = Astro.props;
 const ui = getUi(locale);
-const navLinks = getNavLinks(locale);
+const navLinks = getFooterNavLinks(locale);
+const settings = await getSettings();
+const socials = [
+	{ href: settings.instagram, label: 'Instagram', icon: 'instagram' as const },
+	{ href: settings.facebook, label: 'Facebook', icon: 'facebook' as const },
+].filter((s) => Boolean(s.href));
 const prestationLinks = getFooterPrestationLinks(locale);
 const legalLinks = getLegalLinks(locale);
 const contactHref = getRoutePath('contact', locale);
@@ -25,6 +32,19 @@ const year = new Date().getFullYear();
 				<Logo variant="footer" width={220} />
 			</div>
 			<p class="footer__tagline">{ui.footer.tagline}</p>
+			{
+				socials.length > 0 && (
+					<ul class="footer__socials">
+						{socials.map((s) => (
+							<li>
+								<a href={s.href} target="_blank" rel="noopener" aria-label={s.label}>
+									<Icon name={s.icon} size={22} inheritColor />
+								</a>
+							</li>
+						))}
+					</ul>
+				)
+			}
 		</div>
 
 		<div class="footer__links">
@@ -74,7 +94,7 @@ const year = new Date().getFullYear();
 			</nav>
 			<p>&copy; {year} {site.name} — {ui.footer.rights}</p>
 			<p class="footer__credit">
-				{ui.footer.developedBy}
+				{ui.footer.developedBy}{' '}
 				<a href={site.developer.url} target="_blank" rel="noopener noreferrer">{site.developer.name}</a>
 			</p>
 		</div>
@@ -90,6 +110,23 @@ const year = new Date().getFullYear();
 </script>
 
 <style>
+	.footer__socials {
+		display: flex;
+		gap: var(--space-2);
+		list-style: none;
+		padding: 0;
+		margin: var(--space-4) 0 0;
+	}
+
+	.footer__socials a {
+		display: grid;
+		place-items: center;
+		width: var(--tap-min);
+		height: var(--tap-min);
+		border: 1px solid currentColor;
+		border-radius: 50%;
+	}
+
 	.footer {
 		background-color: var(--color-black);
 		color: var(--color-white);

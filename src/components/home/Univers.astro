@@ -1,0 +1,233 @@
+---
+import { getOrdered } from '../../lib/home';
+import { Picture } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import { ctaHref, prestationRoute, tr } from '../../lib/home';
+import { getIllustration, getPhoto } from '../../lib/media';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const items = (await getOrdered('univers')).filter((u) => u.visible);
+const allHref = getRoutePath('prestations', locale);
+const labels =
+	locale === 'fr'
+		? { more: 'Voir le détail', guests: 'Convives', price: 'Tarif indicatif', all: 'Toutes nos prestations' }
+		: { more: 'See details', guests: 'Guests', price: 'Indicative price', all: 'All our services' };
+---
+
+<ol class="univers" role="list">
+	{
+		items.map((item, index) => {
+			const photo = item.photo ? getPhoto(item.photo) : null;
+			const illu = getIllustration(item.illustration);
+			const convives = tr(item.convives, locale);
+			const tarif = tr(item.tarif, locale);
+			return (
+				<li class:list={['univers__item reveal', { 'univers__item--reverse': index % 2 === 1 }]}>
+					<div class:list={['univers__media', { 'univers__media--illustrated': !photo }]}>
+						{photo ? (
+							<Picture
+								src={photo}
+								alt={tr(item.photoAlt, locale)}
+								formats={['avif', 'webp']}
+								widths={[360, 560, 720]}
+								sizes="(max-width: 767px) calc(100vw - 3rem), 44vw"
+								quality={70}
+								loading="lazy"
+								decoding="async"
+							/>
+						) : (
+							<img src={illu.src} width={illu.width} height={illu.height} alt="" loading="lazy" decoding="async" />
+						)}
+					</div>
+					<div class="univers__body">
+						<p class="univers__index" aria-hidden="true">
+							{String(index + 1).padStart(2, '0')}
+						</p>
+						<p class="kicker">{tr(item.accroche, locale)}</p>
+						<h3 class="univers__title">{tr(item.title, locale)}</h3>
+						<p class="univers__text">{tr(item.description, locale)}</p>
+						{tr(item.tarifIndicatif, locale) && <p class="univers__price">{tr(item.tarifIndicatif, locale)}</p>}
+						{(convives || tarif) && (
+							<dl class="univers__meta">
+								{convives && (
+									<div>
+										<dt>{labels.guests}</dt>
+										<dd>{convives}</dd>
+									</div>
+								)}
+								{tarif && (
+									<div>
+										<dt>{labels.price}</dt>
+										<dd>{tarif}</dd>
+									</div>
+								)}
+							</dl>
+						)}
+						<div class="univers__actions">
+							<a href={ctaHref('contact', locale, item.prestation)} class="btn">
+								{tr(item.cta, locale)}
+							</a>
+							<a href={getRoutePath(prestationRoute(item.prestation), locale)} class="link-arrow">
+								{labels.more}
+								<span class="visually-hidden"> : {tr(item.title, locale)}</span>
+							</a>
+						</div>
+					</div>
+				</li>
+			);
+		})
+	}
+</ol>
+<p class="univers__all">
+	<a href={allHref} class="link-arrow">{labels.all}</a>
+</p>
+
+<style>
+	.univers__price {
+		display: inline-block;
+		margin: 0 0 var(--space-4);
+		padding: 0.35rem 0.9rem;
+		border-left: 3px solid var(--color-gold);
+		background: var(--color-sand);
+		font-size: var(--text-sm, 0.92rem);
+		color: var(--color-ink);
+		line-height: 1.5;
+	}
+
+	.univers {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: clamp(3rem, 2rem + 4vw, 6rem);
+	}
+
+	.univers__item {
+		display: grid;
+		gap: var(--space-5);
+		align-items: center;
+	}
+
+	.univers__media {
+		position: relative;
+		aspect-ratio: 4 / 3;
+		border-radius: var(--radius-lg) var(--radius-lg) var(--radius-lg) 120px;
+		overflow: hidden;
+		background-color: var(--color-sand);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.univers__media :global(picture),
+	.univers__media :global(img) {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	.univers__media :global(img) {
+		object-fit: cover;
+		transition: transform 0.8s var(--ease);
+	}
+
+	.univers__item:hover .univers__media:not(.univers__media--illustrated) :global(img) {
+		transform: scale(1.03);
+	}
+
+	.univers__media--illustrated {
+		display: grid;
+		place-items: center;
+		background:
+			radial-gradient(70% 70% at 50% 45%, rgba(255, 255, 255, 0.7), transparent 70%),
+			var(--color-sand);
+		box-shadow: none;
+	}
+
+	.univers__media--illustrated img {
+		position: absolute;
+		inset: 12%;
+		width: 76% !important;
+		height: 76% !important;
+		object-fit: contain;
+	}
+
+	.univers__index {
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		color: var(--color-gold-text);
+		letter-spacing: 0.1em;
+		margin: 0 0 var(--space-2);
+	}
+
+	.univers__title {
+		font-family: var(--font-serif);
+		font-size: var(--text-2xl);
+		line-height: 1.2;
+		color: var(--color-ink);
+		margin-bottom: var(--space-4);
+	}
+
+	.univers__text {
+		color: var(--color-ink-soft);
+		line-height: 1.75;
+		max-width: 34rem;
+	}
+
+	.univers__meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-4) var(--space-6);
+		margin: 0 0 var(--space-5);
+	}
+
+	.univers__meta dt {
+		font-size: var(--text-xs);
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.univers__meta dd {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+	}
+
+	.univers__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-3) var(--space-5);
+		margin-top: var(--space-2);
+	}
+
+	.univers__all {
+		text-align: center;
+		margin: var(--space-8) 0 0;
+	}
+
+	@media (max-width: 479px) {
+		.univers__actions .btn {
+			width: 100%;
+		}
+	}
+
+	@media (min-width: 768px) {
+		.univers__item {
+			grid-template-columns: 1.1fr 1fr;
+			gap: clamp(2rem, 5vw, 5rem);
+		}
+
+		.univers__item--reverse .univers__media {
+			order: 2;
+			border-radius: var(--radius-lg) var(--radius-lg) 120px var(--radius-lg);
+		}
+	}
+</style>

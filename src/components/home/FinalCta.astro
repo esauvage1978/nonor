@@ -1,0 +1,146 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { site } from '../../data/site';
+import { getSettings, tr, type Localized } from '../../lib/home';
+import { getIllustration } from '../../lib/media';
+import Icon from '../Icon.astro';
+
+interface Props {
+	locale: Locale;
+	title?: Localized;
+	intro?: Localized;
+}
+
+const { locale, title, intro } = Astro.props;
+const settings = await getSettings();
+const whisk = getIllustration('fouet');
+const spoon = getIllustration('cuillere');
+const t =
+	locale === 'fr'
+		? { discover: 'Découvrir les gourmandises', event: 'Parler de mon événement', call: 'Appeler Nonor', whatsapp: 'Écrire sur WhatsApp', or: 'ou écrivez-moi à' }
+		: { discover: 'See what we cook', event: 'Talk about my event', call: 'Call Nonor', whatsapp: 'Message on WhatsApp', or: 'or email me at' };
+---
+
+<div class="final">
+	<img src={whisk.src} width={whisk.width} height={whisk.height} alt="" class="final__art final__art--left" loading="lazy" aria-hidden="true" />
+	<img src={spoon.src} width={spoon.width} height={spoon.height} alt="" class="final__art final__art--right" loading="lazy" aria-hidden="true" />
+	<h2 id="contact-title" class="final__title">{tr(title, locale)}</h2>
+	<p class="final__intro">{tr(intro, locale)}</p>
+	<div class="final__actions">
+		<a href={getRoutePath('prestations', locale)} class="btn btn--light">{t.discover}</a>
+		<a href={`${getRoutePath('contact', locale)}#formulaire`} class="btn btn--outline-light">{t.event}</a>
+	</div>
+	<p class="final__direct">
+		<a href={site.phoneHref} class="final__phone">
+			<Icon name="phone" size={20} inheritColor />
+			<span><span class="visually-hidden">{t.call} : </span>{site.phone}</span>
+		</a>
+		{
+			settings.whatsapp && (
+				<a href={`https://wa.me/${settings.whatsapp}`} class="final__phone" target="_blank" rel="noopener">
+					<Icon name="message-circle" size={20} inheritColor />
+					<span>{t.whatsapp}</span>
+				</a>
+			)
+		}
+		<span class="final__mail">
+			{t.or} <a href={site.emailHref}>{site.email}</a>
+		</span>
+	</p>
+</div>
+
+<style>
+	.final {
+		position: relative;
+		max-width: 46rem;
+		margin: 0 auto;
+		text-align: center;
+	}
+
+	.final__art {
+		position: absolute;
+		top: 50%;
+		width: clamp(56px, 8vw, 96px);
+		height: auto;
+		opacity: 0.55;
+		pointer-events: none;
+	}
+
+	.final__art--left {
+		left: clamp(-10rem, -12vw, -3rem);
+		transform: translateY(-50%) rotate(-18deg);
+	}
+
+	.final__art--right {
+		right: clamp(-10rem, -12vw, -3rem);
+		transform: translateY(-50%) rotate(16deg);
+	}
+
+	.final__title {
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-size: var(--text-script-lg);
+		line-height: 1.2;
+		color: var(--color-cream);
+		margin-bottom: var(--space-4);
+		text-wrap: balance;
+	}
+
+	.final__intro {
+		font-size: var(--text-lg);
+		line-height: 1.7;
+		color: rgba(250, 248, 245, 0.86);
+		margin-bottom: var(--space-6);
+	}
+
+	.final__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-3);
+		margin-bottom: var(--space-6);
+	}
+
+	.final__direct {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-2);
+		margin: 0;
+		color: rgba(250, 248, 245, 0.86);
+	}
+
+	.final__phone {
+		display: inline-flex;
+		align-items: center;
+		gap: var(--space-2);
+		min-height: var(--tap-min);
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		color: var(--color-cream);
+	}
+
+	.final__phone :global(.icon) {
+		color: var(--color-gold-on-dark);
+	}
+
+	.final__mail a {
+		color: var(--color-gold-on-dark);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		overflow-wrap: anywhere;
+	}
+
+	@media (max-width: 1279px) {
+		.final__art {
+			display: none;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.final__actions .btn {
+			width: 100%;
+		}
+	}
+</style>

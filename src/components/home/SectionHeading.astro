@@ -1,0 +1,73 @@
+---
+/**
+ * En-tête de section réutilisable : surtitre, titre script (police du logo),
+ * emblème cuillère-fouet et chapeau. Référence graphique pour tout le site.
+ */
+import BotanicalSeparator from '../BotanicalSeparator.astro';
+
+interface Props {
+	id: string;
+	kicker?: string;
+	title?: string;
+	intro?: string;
+	align?: 'center' | 'left';
+	tone?: 'default' | 'dark';
+	ornament?: boolean;
+}
+
+const { id, kicker, title, intro, align = 'center', tone = 'default', ornament = true } = Astro.props;
+---
+
+<header class:list={['section-heading', `section-heading--${align}`, { 'section-heading--dark': tone === 'dark' }]}>
+	{kicker && <p class="kicker">{kicker}</p>}
+	{title && <h2 id={id} class="section-heading__title">{title}</h2>}
+	{ornament && <BotanicalSeparator size="small" align={align} class="section-heading__ornament" />}
+	{intro && <p class="section-heading__intro">{intro}</p>}
+	<slot />
+</header>
+
+<style>
+	.section-heading {
+		max-width: 42rem;
+		margin: 0 auto var(--space-7);
+		text-align: center;
+	}
+
+	.section-heading--left {
+		margin-left: 0;
+		text-align: left;
+	}
+
+	.section-heading__title {
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-size: var(--text-script-lg);
+		line-height: 1.2;
+		color: var(--color-black);
+		text-wrap: balance;
+	}
+
+	.section-heading--dark .section-heading__title {
+		color: var(--color-cream);
+	}
+
+	:global(.section-heading__ornament.botanical-separator--small) {
+		margin: var(--space-3) auto var(--space-4);
+	}
+
+	.section-heading--left :global(.section-heading__ornament.botanical-separator--small) {
+		margin-left: 0;
+	}
+
+	.section-heading__intro {
+		font-size: var(--text-lg);
+		line-height: 1.75;
+		color: var(--color-ink-soft);
+		margin: 0;
+		text-wrap: pretty;
+	}
+
+	.section-heading--dark .section-heading__intro {
+		color: rgba(250, 248, 245, 0.86);
+	}
+</style>

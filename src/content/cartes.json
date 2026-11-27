@@ -1,0 +1,120 @@
+[
+	{
+		"id": "fin-annee-2026",
+		"publie": true,
+		"fin": "2026-12-31",
+		"titre": { "fr": "Carte de fin d'année 2026", "en": "Year-end menu 2026" },
+		"intro": {
+			"fr": "Pain surprise, plateaux apéritifs, entrées, plats et fromages : tout est fait maison et livré chez vous pour Noël et le Nouvel An.",
+			"en": "Surprise loaves, aperitif platters, starters, mains and cheese: everything is homemade and delivered to your door for Christmas and New Year's Eve."
+		},
+		"dateLimites": [
+			{ "occasion": { "fr": "Noël", "en": "Christmas" }, "date": "2026-12-17" },
+			{ "occasion": { "fr": "Nouvel An", "en": "New Year's Eve" }, "date": "2026-12-24" }
+		],
+		"livraisons": [
+			{ "date": "2026-12-24", "horaires": "11 h – 15 h" },
+			{ "date": "2026-12-25", "horaires": "9 h – 12 h" },
+			{ "date": "2026-12-31", "horaires": "13 h – 16 h" }
+		],
+		"reglement": {
+			"fr": "Après votre commande, vous recevez un récapitulatif à valider avec votre règlement. Aucune commande n'est validée sans règlement.",
+			"en": "After ordering, you receive a summary to approve together with your payment. No order is confirmed until payment is received."
+		},
+		"modesPaiement": [
+			{ "fr": "Espèces", "en": "Cash" },
+			{ "fr": "Chèque", "en": "Cheque" },
+			{ "fr": "Virement", "en": "Bank transfer" }
+		],
+		"flyer": "",
+		"flyerAlt": {
+			"fr": "Flyer de la carte de fin d'année 2026 des P'tits Plats de Nonor : dates limites de commande, créneaux de livraison des 24, 25 et 31 décembre, apéritifs, entrées, plats à 16 € par personne et plateau de fromages à 6 € par personne.",
+			"en": "Les P'tits Plats de Nonor 2026 year-end menu flyer: order deadlines, delivery slots on 24, 25 and 31 December, aperitifs, starters, mains at €16 per person and cheese platter at €6 per person."
+		},
+		"sections": [
+			{
+				"id": "aperitif",
+				"titre": { "fr": "Apéritif", "en": "Aperitif" },
+				"items": [
+					{
+						"nom": { "fr": "Pain surprise charcuterie-fromage", "en": "Surprise loaf, cured meats & cheese" },
+						"tarifs": [
+							{ "libelle": { "fr": "30 sandwichs", "en": "30 sandwiches" }, "prix": 25 },
+							{ "libelle": { "fr": "60 sandwichs", "en": "60 sandwiches" }, "prix": 40 }
+						]
+					},
+					{
+						"nom": { "fr": "Pain surprise poisson", "en": "Surprise loaf, fish" },
+						"tarifs": [
+							{ "libelle": { "fr": "30 sandwichs", "en": "30 sandwiches" }, "prix": 25 },
+							{ "libelle": { "fr": "60 sandwichs", "en": "60 sandwiches" }, "prix": 40 }
+						]
+					},
+					{
+						"nom": { "fr": "Plateau apéritif froid", "en": "Cold aperitif platter" },
+						"tarifs": [{ "libelle": { "fr": "30 pièces", "en": "30 pieces" }, "prix": 28 }]
+					},
+					{
+						"nom": { "fr": "Plateau apéritif chaud", "en": "Hot aperitif platter" },
+						"tarifs": [{ "libelle": { "fr": "35 pièces", "en": "35 pieces" }, "prix": 35 }]
+					},
+					{
+						"nom": { "fr": "Navettes dînatoires garnies", "en": "Filled mini brioche rolls" },
+						"tarifs": [{ "libelle": { "fr": "24 pièces", "en": "24 pieces" }, "prix": 28 }]
+					},
+					{
+						"nom": { "fr": "Verrines (50 g)", "en": "Verrines (50 g)" },
+						"detail": { "fr": "Au choix", "en": "Your choice" },
+						"tarifs": [{ "libelle": { "fr": "20 pièces", "en": "20 pieces" }, "prix": 30 }]
+					},
+					{
+						"nom": { "fr": "Plateau apéritif à partager", "en": "Sharing aperitif platter" },
+						"unite": { "fr": "par personne", "en": "per person" },
+						"tarifs": [{ "prix": 4.5 }]
+					},
+					{
+						"nom": { "fr": "Grazing Table", "en": "Grazing table" },
+						"unite": { "fr": "par personne", "en": "per person" },
+						"tarifs": [{ "prix": 18 }]
+					}
+				]
+			},
+			{
+				"id": "entrees",
+				"titre": { "fr": "Entrées", "en": "Starters" },
+				"items": [
+					{ "nom": { "fr": "Assiette Océane", "en": "Seafood plate" } },
+					{ "nom": { "fr": "Assiette terroir", "en": "Local produce plate" } },
+					{ "nom": { "fr": "Cassolette de Saint-Jacques", "en": "Scallop cassolette" } },
+					{ "nom": { "fr": "Bouchée à la reine", "en": "Vol-au-vent" } }
+				]
+			},
+			{
+				"id": "plats",
+				"titre": { "fr": "Plats", "en": "Mains" },
+				"note": {
+					"fr": "16 € par personne. Au choix : une viande, deux accompagnements et une sauce.",
+					"en": "€16 per person. Your choice of one meat, two sides and one sauce."
+				},
+				"items": [
+					{ "nom": { "fr": "Ballottine de poulet miel et romarin", "en": "Chicken ballotine, honey & rosemary" }, "unite": { "fr": "par personne", "en": "per person" }, "tarifs": [{ "prix": 16 }] },
+					{ "nom": { "fr": "Émincé de poulet sauce champagne", "en": "Sliced chicken, champagne sauce" }, "unite": { "fr": "par personne", "en": "per person" }, "tarifs": [{ "prix": 16 }] },
+					{ "nom": { "fr": "Pavé de saumon grillé", "en": "Grilled salmon fillet" }, "unite": { "fr": "par personne", "en": "per person" }, "tarifs": [{ "prix": 16 }] },
+					{ "nom": { "fr": "Bœuf aux saveurs de Noël", "en": "Beef with Christmas spices" }, "unite": { "fr": "par personne", "en": "per person" }, "tarifs": [{ "prix": 16 }] }
+				]
+			},
+			{
+				"id": "fromages",
+				"titre": { "fr": "Fromages", "en": "Cheese" },
+				"items": [
+					{
+						"nom": { "fr": "Plateau de fromages", "en": "Cheese platter" },
+						"detail": { "fr": "4 fromages au choix", "en": "4 cheeses of your choice" },
+						"unite": { "fr": "par personne", "en": "per person" },
+						"tarifs": [{ "prix": 6 }]
+					}
+				]
+			}
+		]
+	}
+]

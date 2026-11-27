@@ -1,0 +1,134 @@
+[
+	{
+		"id": "devis",
+		"publie": true,
+		"question": {
+			"fr": "Comment obtenir un devis ?",
+			"en": "How do I get a quote?"
+		},
+		"reponse": {
+			"fr": "Remplissez le formulaire de contact ou appelez-moi au 06 60 59 30 91. Je vous envoie un devis écrit, gratuit et sans engagement, établi à partir de votre date, du lieu, du nombre de convives et de vos envies.",
+			"en": "Fill in the contact form or call me on +33 6 60 59 30 91. I'll send you a free, no-obligation written quote based on your date, venue, number of guests and wishes."
+		}
+	},
+	{
+		"id": "tarifs",
+		"publie": true,
+		"question": {
+			"fr": "Quels sont vos tarifs ?",
+			"en": "What are your prices?"
+		},
+		"reponse": {
+			"fr": "À titre indicatif, voici les prix de la carte de fin d'année 2026 : pain surprise de 30 sandwichs à 25 € (60 sandwichs : 40 €), plateau apéritif froid de 30 pièces à 28 €, plateau chaud de 35 pièces à 35 €, plateau apéritif à partager à 4,50 € par personne, Grazing Table à 18 € par personne, plats à 16 € par personne et plateau de fromages à 6 € par personne. Pour un mariage ou un événement sur mesure, je vous fais un devis gratuit.",
+			"en": "As a guide, here are the prices from the 2026 year-end menu: surprise loaf of 30 sandwiches €25 (60 sandwiches: €40), cold aperitif platter of 30 pieces €28, hot platter of 35 pieces €35, sharing aperitif platter €4.50 per person, grazing table €18 per person, mains €16 per person and cheese platter €6 per person. For a wedding or a bespoke event, I'll send you a free quote."
+		}
+	},
+	{
+		"id": "commande-fetes",
+		"publie": true,
+		"question": {
+			"fr": "Jusqu'à quand commander pour Noël et le Nouvel An ?",
+			"en": "When is the deadline to order for Christmas and New Year's Eve?"
+		},
+		"reponse": {
+			"fr": "Pour Noël, commandez jusqu'au 17 décembre ; pour le Nouvel An, jusqu'au 24 décembre. Je livre le 24 décembre de 11 h à 15 h, le 25 décembre de 9 h à 12 h et le 31 décembre de 13 h à 16 h. Toute la carte est sur la page « Carte de fin d'année ».",
+			"en": "For Christmas, order by 17 December; for New Year's Eve, by 24 December. I deliver on 24 December from 11am to 3pm, on 25 December from 9am to 12pm and on 31 December from 1pm to 4pm. The full menu is on the year-end menu page."
+		}
+	},
+	{
+		"id": "zone",
+		"publie": true,
+		"question": {
+			"fr": "Livrez-vous dans ma commune ?",
+			"en": "Do you deliver to my town?"
+		},
+		"reponse": {
+			"fr": "Je livre petits déjeuners, planches et menus dans un rayon de 15 km autour de La Chapelle-d'Armentières, et je me déplace jusqu'à 65 km pour les mariages et les grands événements. Vérifiez votre commune juste au-dessus, ou consultez la carte complète sur la page zone de livraison.",
+			"en": "I deliver breakfasts, boards and menus within 15 km of La Chapelle-d'Armentières, and travel up to 65 km for weddings and large events. Check your town just above, or see the full map on the delivery area page."
+		}
+	},
+	{
+		"id": "confirmation",
+		"publie": true,
+		"question": {
+			"fr": "Comment se passent la validation et le paiement ?",
+			"en": "How do confirmation and payment work?"
+		},
+		"reponse": {
+			"fr": "Après votre commande, je vous envoie un récapitulatif à valider avec votre règlement. Aucune commande n'est validée sans règlement.",
+			"en": "After you order, I send you a summary to approve together with your payment. No order is confirmed until payment is received."
+		}
+	},
+	{
+		"id": "moyens-paiement",
+		"publie": true,
+		"question": {
+			"fr": "Quels moyens de paiement acceptez-vous ?",
+			"en": "Which payment methods do you accept?"
+		},
+		"reponse": {
+			"fr": "Vous pouvez régler par espèces, par chèque ou par virement.",
+			"en": "You can pay by cash, cheque or bank transfer."
+		}
+	},
+	{
+		"id": "personnalisation",
+		"publie": true,
+		"question": {
+			"fr": "Peut-on personnaliser une prestation ?",
+			"en": "Can I customise an order?"
+		},
+		"reponse": {
+			"fr": "Oui. Chaque événement est différent : j'adapte les menus à vos envies, au nombre de convives et à votre budget. Les menus de fête existent aussi en version végétarienne.",
+			"en": "Yes. Every event is different: I adapt menus to your tastes, your number of guests and your budget. Party menus are also available in a vegetarian version."
+		}
+	},
+	{
+		"id": "allergenes",
+		"publie": true,
+		"question": {
+			"fr": "Comment sont gérées les allergies ?",
+			"en": "How are allergies handled?"
+		},
+		"reponse": {
+			"fr": "Signalez-moi dès votre demande toute allergie, intolérance ou régime particulier parmi vos convives : j'en tiens compte dans la mesure du possible. Comme la cuisine manipule des produits variés, je ne peux pas garantir l'absence totale de traces d'allergènes.",
+			"en": "Let me know about any allergy, intolerance or special diet among your guests when you get in touch: I take it into account as far as possible. As many ingredients are handled in the kitchen, I can't guarantee the complete absence of allergen traces."
+		}
+	},
+	{
+		"id": "entreprises",
+		"publie": true,
+		"question": {
+			"fr": "Proposez-vous des prestations pour les entreprises ?",
+			"en": "Do you cater for businesses?"
+		},
+		"reponse": {
+			"fr": "Oui : petits déjeuners pour vos séminaires et réunions, planches apéritives pour vos cocktails d'entreprise. Décrivez-moi votre événement et je vous fais une proposition.",
+			"en": "Yes: breakfasts for seminars and meetings, aperitif boards for corporate drinks. Tell me about your event and I'll send you a proposal."
+		}
+	},
+	{
+		"id": "delai",
+		"publie": false,
+		"question": {
+			"fr": "Combien de temps à l'avance faut-il commander ?",
+			"en": "How far in advance should I order?"
+		},
+		"reponse": {
+			"fr": "[À compléter par Éléonore]",
+			"en": "[To be completed]"
+		}
+	},
+	{
+		"id": "minimum",
+		"publie": false,
+		"question": {
+			"fr": "Existe-t-il un minimum de commande ?",
+			"en": "Is there a minimum order?"
+		},
+		"reponse": {
+			"fr": "[À compléter par Éléonore]",
+			"en": "[To be completed]"
+		}
+	}
+]

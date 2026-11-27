@@ -1,0 +1,23 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CarteView from '../../components/views/CarteView.astro';
+import { carteJsonLd, getCarte } from '../../lib/carte';
+
+const locale = 'en';
+const carte = await getCarte();
+if (!carte) return Astro.redirect('/en/');
+const description =
+	locale === 'fr'
+		? "Carte de fin d'année 2026 des P'tits Plats de Nonor : pain surprise, plateaux apéritifs, plats à 16 € par personne, fromages. Commande avant le 17 décembre pour Noël, le 24 pour le Nouvel An."
+		: "Les P'tits Plats de Nonor 2026 year-end menu: surprise loaves, aperitif platters, mains at €16 per person, cheese. Order by 17 December for Christmas, 24 December for New Year's Eve.";
+---
+
+<Layout locale={locale} title={`${carte.titre[locale]} — Les P'tits Plats de Nonor`} description={description} jsonLd={carteJsonLd(carte, locale)}>
+	<Header locale={locale} />
+	<main id="main-content">
+		<CarteView locale={locale} carte={carte} />
+	</main>
+	<Footer locale={locale} />
+</Layout>

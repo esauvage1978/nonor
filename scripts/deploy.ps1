@@ -1,4 +1,4 @@
-﻿# Publie le dossier dist/ vers l'hébergement FileZilla « Nonor » en FTPS.
+# Publie le dossier dist/ vers l'hébergement FileZilla « Nonor » en FTPS.
 #
 # Les identifiants sont lus dans le gestionnaire de sites FileZilla
 # (%APPDATA%\FileZilla\sitemanager.xml). Aucun mot de passe n'est
@@ -232,6 +232,18 @@ if ($site.BookmarkRemote -and $targetRemote -ne $site.BookmarkRemote) {
 
 $files = @(Get-ChildItem -LiteralPath $dist -Recurse -File -Force)
 if ($files.Count -eq 0) { throw "Le dossier dist/ est vide." }
+
+# Envoyer les assets (_astro, images, polices…) avant le HTML.
+# Sinon, pendant l'upload FTPS, le nouveau HTML peut déjà référencer
+# des CSS/images hashés qui ne sont pas encore arrivés : page non stylée,
+# images cassées (fenêtre de quelques dizaines de secondes).
+$files = @($files | Sort-Object {
+	$rel = $_.FullName.Substring($dist.Length).TrimStart('\', '/').Replace('\', '/')
+	$ext = $_.Extension.ToLowerInvariant()
+	if ($rel -like '_astro/*' -or $rel -like 'images/*' -or $rel -like 'og/*') { 0 }
+	elseif ($ext -in '.html', '.htm') { 2 }
+	else { 1 }
+}, { $_.FullName })
 
 Write-Host "Hôte FileZilla : $($site.Host):$($site.Port) (utilisateur $($site.User))"
 Write-Host "Dossier distant : $targetRemote"

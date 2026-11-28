@@ -66,7 +66,7 @@ Chaque article du simulateur se renseigne ici.
 | `prix` | tarif TTC à l'unité (nombre), ou `null` (« prix à venir ») |
 | `prixProvisoire` | `true` affiche « Prix provisoires, à titre indicatif » sur la page, sur l'article et dans le total. Passer à `false` dès que le tarif d'Éléonore est confirmé. Quand plus aucun article n'est provisoire, le bandeau disparaît automatiquement. |
 | `caution`, `quantiteMax` | nombre, ou `null` s'ils ne sont pas communiqués (ne pas inventer) |
-| `image` | nom de fichier déposé dans `src/assets/location/` ; vide = icône Lucide |
+| `image` | nom de fichier (PNG) déposé dans `src/assets/location/` (ex. `mange-debout.png`). Les 7 articles ont déjà une icône or dédiée ; laisser vide réaffiche l'icône Lucide de secours |
 | `icone` | `table`, `armchair`, `tablecloth`, `napkin`, `wine`, `plate` ou `utensils` |
 
 Dupliquer un bloc pour ajouter un article, puis reconstruire et déployer.

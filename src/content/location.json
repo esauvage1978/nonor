@@ -22,7 +22,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "mange-debout.png",
 		"icone": "table"
 	},
 	{
@@ -48,7 +48,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "housse-chaise.png",
 		"icone": "armchair"
 	},
 	{
@@ -74,7 +74,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "nappe.png",
 		"icone": "tablecloth"
 	},
 	{
@@ -100,7 +100,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "serviette.png",
 		"icone": "napkin"
 	},
 	{
@@ -126,7 +126,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "verre.png",
 		"icone": "wine"
 	},
 	{
@@ -152,7 +152,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "assiette.png",
 		"icone": "plate"
 	},
 	{
@@ -178,7 +178,7 @@
 		"prixProvisoire": true,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "",
+		"image": "couverts.png",
 		"icone": "utensils"
 	}
 ]

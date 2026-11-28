@@ -6,6 +6,9 @@ import { getRoutePath } from '../../i18n/routes';
 import { site } from '../../data/site';
 import { formatJour, formatPrix, type Carte } from '../../lib/carte';
 import { getIllustration } from '../../lib/media';
+import iconCalendrier from '../../assets/icons/calendrier.png';
+import iconHorloge from '../../assets/icons/horloge.png';
+import iconValidation from '../../assets/icons/validation.png';
 import BotanicalSeparator from '../BotanicalSeparator.astro';
 import Icon from '../Icon.astro';
 
@@ -66,7 +69,17 @@ const t = fr
 <section class="section carte-infos" aria-label={fr ? 'Informations pratiques' : 'Practical information'}>
 	<div class="container carte-infos__grid">
 		<article class="carte-info">
-			<Icon name="calendar" size={28} />
+			<Image
+				src={iconCalendrier}
+				alt=""
+				class="carte-info__icon"
+				widths={[48, 96, 144]}
+				sizes="48px"
+				format="webp"
+				quality={90}
+				loading="lazy"
+				decoding="async"
+			/>
 			<h2 class="carte-info__title">{t.deadlines}</h2>
 			<ul>
 				{
@@ -79,7 +92,17 @@ const t = fr
 			</ul>
 		</article>
 		<article class="carte-info">
-			<Icon name="clock" size={28} />
+			<Image
+				src={iconHorloge}
+				alt=""
+				class="carte-info__icon"
+				widths={[48, 96, 144]}
+				sizes="48px"
+				format="webp"
+				quality={90}
+				loading="lazy"
+				decoding="async"
+			/>
 			<h2 class="carte-info__title">{t.deliveries}</h2>
 			<ul>
 				{
@@ -92,7 +115,17 @@ const t = fr
 			</ul>
 		</article>
 		<article class="carte-info">
-			<Icon name="check" size={28} />
+			<Image
+				src={iconValidation}
+				alt=""
+				class="carte-info__icon"
+				widths={[48, 96, 144]}
+				sizes="48px"
+				format="webp"
+				quality={90}
+				loading="lazy"
+				decoding="async"
+			/>
 			<h2 class="carte-info__title">{t.payment}</h2>
 			<p>{carte.reglement[locale]}</p>
 			<p class="carte-info__pay">{carte.modesPaiement.map((m) => m[locale]).join(' · ')}</p>
@@ -215,6 +248,13 @@ const t = fr
 		display: grid;
 		gap: var(--space-4);
 		grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	}
+
+	.carte-info__icon {
+		display: block;
+		width: 3rem;
+		height: 3rem;
+		object-fit: contain;
 	}
 
 	.carte-info {

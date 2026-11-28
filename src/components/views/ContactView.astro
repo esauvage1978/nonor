@@ -97,6 +97,7 @@ const status =
 					<option value="planches">{cp.formOptions.cheeseBoards}</option>
 					<option value="menus">{cp.formOptions.partyMenus}</option>
 					<option value="mariage">{cp.formOptions.wedding}</option>
+					<option value="location-materiel">{cp.formOptions.rental}</option>
 					<option value="autre">{cp.formOptions.other}</option>
 				</select>
 			</div>
@@ -132,6 +133,9 @@ const status =
 				const select = form.querySelector<HTMLSelectElement>('#prestation');
 				const wanted = params.get('prestation');
 				if (select && wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+				const message = form.querySelector<HTMLTextAreaElement>('#message');
+				const wantedMessage = params.get('message');
+				if (message && wantedMessage && message.value.trim() === '') message.value = wantedMessage;
 				for (const key of ['envoye', 'erreur']) {
 					if (params.has(key)) {
 						const el = form.querySelector<HTMLElement>(`[data-status="${key}"]`);

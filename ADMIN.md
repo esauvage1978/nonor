@@ -55,6 +55,26 @@ La section reste invisible tant qu'aucun avis n'est publié (ou que la note Goog
 `whatsapp` (numéro au format international sans « + », ex. `33612345678` ; vide = pas de bouton),
 `instagram`, `facebook` (URL ; vide = pas d'icône), `portrait`/`portraitAlt` (photo d'Éléonore dans `src/assets/photos/`).
 
+## Location de matériel — `location.json` (pages `/location-materiel/` et `/en/equipment-rental/`)
+Chaque article du simulateur se renseigne ici.
+
+| Champ | Rôle |
+|---|---|
+| `id` | identifiant technique stable (ne pas renommer une fois en ligne) |
+| `ordre` | ordre d'affichage (1, 2, 3…) |
+| `categorie`, `nom`, `description`, `unite` | textes bilingues |
+| `prix` | tarif TTC à l'unité (nombre), ou `null` (« prix à venir ») |
+| `prixProvisoire` | `true` affiche « Prix provisoires, à titre indicatif » sur la page, sur l'article et dans le total. Passer à `false` dès que le tarif d'Éléonore est confirmé. Quand plus aucun article n'est provisoire, le bandeau disparaît automatiquement. |
+| `caution`, `quantiteMax` | nombre, ou `null` s'ils ne sont pas communiqués (ne pas inventer) |
+| `image` | nom de fichier déposé dans `src/assets/location/` ; vide = icône Lucide |
+| `icone` | `table`, `armchair`, `tablecloth`, `napkin`, `wine`, `plate` ou `utensils` |
+
+Dupliquer un bloc pour ajouter un article, puis reconstruire et déployer.
+Les tarifs actuellement publiés sont des approximations de marché, clairement marquées provisoires, le temps qu'Éléonore communique ses prix réels.
+
+Le bouton « Demander un devis » ouvre le formulaire de contact avec la prestation « Location de matériel » et le détail de la sélection dans le message (`?prestation=location-materiel&message=`).
+
 ## Formulaire de contact
 `public/envoyer-demande.php` envoie la demande à l'adresse de Nonor (fonction `mail()` d'o2switch),
 avec champ piège anti-robots. `/contact/?prestation=menus#formulaire` pré-sélectionne la prestation.
+`?message=` pré-remplit le message s'il est encore vide (utilisé par le simulateur de location).

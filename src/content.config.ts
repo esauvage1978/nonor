@@ -215,4 +215,33 @@ const cartes = defineCollection({
 	}),
 });
 
-export const collections = { sections, hero, campagnes, univers, occasions, galerie, temoignages, faq, reglages, cartes };
+const locationIcons = z.enum(['table', 'armchair', 'tablecloth', 'napkin', 'wine', 'plate', 'utensils']);
+
+/**
+ * Catalogue de location de matériel (page /location-materiel/).
+ * Un prix null s'affiche « prix à venir ». prixProvisoire: true ajoute la mention
+ * « Prix provisoires, à titre indicatif » tant que les tarifs d'Éléonore ne sont pas confirmés.
+ */
+const location = defineCollection({
+	loader: file('src/content/location.json'),
+	schema: z.object({
+		id: z.string(),
+		ordre: z.number().int().default(0),
+		categorie: t,
+		nom: t,
+		description: t,
+		unite: t,
+		/** Tarif TTC à l'unité ; null = « prix à venir » */
+		prix: z.number().nonnegative().nullable(),
+		prixProvisoire: z.boolean().default(false),
+		/** Caution unitaire ; null = non communiquée (ne pas inventer) */
+		caution: z.number().nonnegative().nullable(),
+		/** Quantité maximale louable ; null = pas de plafond communiqué */
+		quantiteMax: z.number().int().positive().nullable(),
+		/** Nom de fichier dans src/assets/location/ ; vide = icône Lucide */
+		image: z.string().default(''),
+		icone: locationIcons,
+	}),
+});
+
+export const collections = { sections, hero, campagnes, univers, occasions, galerie, temoignages, faq, reglages, cartes, location };

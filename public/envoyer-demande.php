@@ -15,6 +15,7 @@ const PRESTATIONS = [
 	'planches' => 'Planches apéritives',
 	'menus' => 'Menus de fête',
 	'mariage' => 'Mariage / événement',
+	'location-materiel' => 'Location de matériel',
 	'autre' => 'Autre demande',
 ];
 

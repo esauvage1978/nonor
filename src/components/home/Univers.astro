@@ -6,6 +6,7 @@ import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
 import { ctaHref, prestationRoute, tr } from '../../lib/home';
 import { getIllustration, getPhoto } from '../../lib/media';
+import LocationTeaser from '../LocationTeaser.astro';
 
 interface Props {
 	locale: Locale;
@@ -88,6 +89,7 @@ const labels =
 <p class="univers__all">
 	<a href={allHref} class="link-arrow">{labels.all}</a>
 </p>
+<LocationTeaser locale={locale} />
 
 <style>
 	.univers__price {

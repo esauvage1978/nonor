@@ -1,0 +1,184 @@
+[
+	{
+		"id": "mange-debout",
+		"ordre": 1,
+		"categorie": {
+			"fr": "Mobilier",
+			"en": "Furniture"
+		},
+		"nom": {
+			"fr": "Mange-debout",
+			"en": "Cocktail table"
+		},
+		"description": {
+			"fr": "Table haute pour un cocktail, un vin d'honneur ou un buffet.",
+			"en": "High table for a cocktail reception, welcome drink or buffet."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 12,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "table"
+	},
+	{
+		"id": "housses-chaise",
+		"ordre": 2,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Housse de chaise",
+			"en": "Chair cover"
+		},
+		"description": {
+			"fr": "Housse pour habiller une chaise le temps de la réception.",
+			"en": "Cover to dress a chair for the duration of the event."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 2.5,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "armchair"
+	},
+	{
+		"id": "nappes",
+		"ordre": 3,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Nappe",
+			"en": "Tablecloth"
+		},
+		"description": {
+			"fr": "Nappe en tissu pour habiller une table de réception.",
+			"en": "Fabric tablecloth to dress a reception table."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 10,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "tablecloth"
+	},
+	{
+		"id": "serviettes",
+		"ordre": 4,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Serviette",
+			"en": "Napkin"
+		},
+		"description": {
+			"fr": "Serviette de table en tissu.",
+			"en": "Fabric table napkin."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 1,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "napkin"
+	},
+	{
+		"id": "verres",
+		"ordre": 5,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Verre",
+			"en": "Glass"
+		},
+		"description": {
+			"fr": "Verre pour la table ou le cocktail.",
+			"en": "Glass for the table or cocktail reception."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.35,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "wine"
+	},
+	{
+		"id": "assiettes",
+		"ordre": 6,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Assiette",
+			"en": "Plate"
+		},
+		"description": {
+			"fr": "Assiette pour le service à table.",
+			"en": "Plate for table service."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.35,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "plate"
+	},
+	{
+		"id": "couverts",
+		"ordre": 7,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Couverts",
+			"en": "Cutlery"
+		},
+		"description": {
+			"fr": "Pièce de couvert (fourchette, couteau ou cuillère).",
+			"en": "Single piece of cutlery (fork, knife or spoon)."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.3,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "",
+		"icone": "utensils"
+	}
+]

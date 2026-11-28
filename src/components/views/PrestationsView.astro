@@ -5,6 +5,7 @@ import { getUi } from '../../i18n/ui';
 import { getPrestations } from '../../data/prestations';
 import Icon from '../Icon.astro';
 import BotanicalSeparator from '../BotanicalSeparator.astro';
+import LocationTeaser from '../LocationTeaser.astro';
 
 interface Props {
 	locale: Locale;
@@ -70,6 +71,10 @@ const contactHref = getRoutePath('contact', locale);
 		</section>
 	))
 }
+
+<div class="container loc-teaser-wrap">
+	<LocationTeaser locale={locale} />
+</div>
 
 <section class="cta">
 	<div class="container cta__inner">
@@ -186,6 +191,10 @@ const contactHref = getRoutePath('contact', locale);
 		flex-wrap: wrap;
 		gap: 0.875rem;
 		margin-top: 1.5rem;
+	}
+
+	.loc-teaser-wrap {
+		padding: 0 0 4rem;
 	}
 
 	.cta {

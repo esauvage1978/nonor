@@ -1,0 +1,84 @@
+---
+import type { Locale } from '../i18n/config';
+import { getRoutePath } from '../i18n/routes';
+import { getUi } from '../i18n/ui';
+import Icon from './Icon.astro';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const page = getUi(locale).locationPage;
+const href = getRoutePath('location-materiel', locale);
+---
+
+<aside class="loc-teaser">
+	<div class="loc-teaser__icon">
+		<Icon name="table" size={28} circle />
+	</div>
+	<div class="loc-teaser__body">
+		<p class="loc-teaser__kicker">{page.teaserKicker}</p>
+		<p class="loc-teaser__title">{page.teaserTitle}</p>
+		<p class="loc-teaser__text">{page.teaserText}</p>
+	</div>
+	<a href={href} class="btn btn--outline loc-teaser__cta">{page.teaserCta}</a>
+</aside>
+
+<style>
+	.loc-teaser {
+		display: grid;
+		gap: 1rem 1.5rem;
+		align-items: center;
+		margin-top: var(--space-8, 2.5rem);
+		padding: 1.4rem 1.5rem;
+		background: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+		border-left: 3px solid var(--color-gold);
+	}
+
+	.loc-teaser__kicker {
+		margin: 0 0 0.2rem;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.loc-teaser__title {
+		margin: 0 0 0.35rem;
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		color: var(--color-ink);
+	}
+
+	.loc-teaser__text {
+		margin: 0;
+		color: var(--color-ink-soft);
+		font-size: 0.95rem;
+		line-height: 1.65;
+	}
+
+	.loc-teaser__cta {
+		justify-self: start;
+		text-align: center;
+	}
+
+	@media (min-width: 768px) {
+		.loc-teaser {
+			grid-template-columns: auto 1fr auto;
+			align-items: center;
+		}
+
+		.loc-teaser__cta {
+			justify-self: end;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.loc-teaser__cta {
+			width: 100%;
+		}
+	}
+</style>

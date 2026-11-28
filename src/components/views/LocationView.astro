@@ -1,0 +1,543 @@
+---
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { getUi } from '../../i18n/ui';
+import Icon from '../Icon.astro';
+import BotanicalSeparator from '../BotanicalSeparator.astro';
+import {
+	getLocationArticles,
+	groupLocationArticles,
+	hasProvisionalPrices,
+	resolveLocationImage,
+} from '../../lib/location';
+
+interface Props {
+	locale: Locale;
+}
+
+const { locale } = Astro.props;
+const ui = getUi(locale);
+const page = ui.locationPage;
+const articles = await getLocationArticles();
+const groups = groupLocationArticles(articles, locale);
+const contactHref = getRoutePath('contact', locale);
+const showProvisionalBanner = hasProvisionalPrices(articles);
+const priceFormat = new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
+	style: 'currency',
+	currency: 'EUR',
+});
+
+const catalog = articles.map((article) => ({
+	id: article.id,
+	nom: article.nom,
+	unite: article.unite,
+	prix: article.prix,
+	prixProvisoire: article.prixProvisoire,
+	quantiteMax: article.quantiteMax,
+}));
+
+const copy = {
+	priceForthcoming: page.priceForthcoming,
+	provisionalPrice: page.provisionalPrice,
+	empty: page.recapEmpty,
+	totalPartial: page.totalPartial,
+	indicativeNote: page.indicativeNote,
+	provisionalNote: page.provisionalNote,
+	messageIntro: page.messageIntro,
+	messageTotal: page.messageTotal,
+	messageFooter: page.messageFooter,
+	decrease: page.decrease,
+	increase: page.increase,
+};
+
+function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): string {
+	const template = action === 'decrease' ? page.decrease : action === 'increase' ? page.increase : page.quantity;
+	return template.replace('{name}', name);
+}
+---
+
+<section class="page-hero">
+	<div class="container">
+		<p class="section-subtitle">{page.subtitle}</p>
+		<h1 class="section-title">{page.title}</h1>
+		<BotanicalSeparator size="small" />
+		<p class="page-hero__intro">{page.intro}</p>
+		{
+			showProvisionalBanner && (
+				<p class="loc-banner" role="status">{page.banner}</p>
+			)
+		}
+	</div>
+</section>
+
+<section class="section loc" data-location-sim data-locale={locale} data-contact-path={contactHref}>
+	<script type="application/json" data-catalog set:html={JSON.stringify(catalog)}></script>
+	<script type="application/json" data-copy set:html={JSON.stringify(copy)}></script>
+
+	<div class="container loc__grid">
+		<div class="loc__catalog">
+			{
+				groups.map((group) => (
+					<section class="loc-group" aria-labelledby={`loc-${group.id}`}>
+						<h2 class="loc-group__title" id={`loc-${group.id}`}>
+							{group.label}
+						</h2>
+						<ul class="loc-list" role="list">
+							{group.articles.map((article) => {
+								const name = article.nom[locale];
+								const photo = article.image ? resolveLocationImage(article.image) : null;
+								const priceLabel =
+									article.prix === null
+										? page.priceForthcoming
+										: `${priceFormat.format(article.prix)} / ${article.unite[locale]}`;
+								return (
+									<li>
+										<article class="loc-card" data-article={article.id}>
+											<div class="loc-card__media" aria-hidden="true">
+												{photo ? (
+													<img
+														src={photo.src}
+														width={photo.width}
+														height={photo.height}
+														alt=""
+														loading="lazy"
+														decoding="async"
+													/>
+												) : (
+													<Icon name={article.icone} size={36} circle />
+												)}
+											</div>
+											<div class="loc-card__body">
+												<h3 class="loc-card__name">{name}</h3>
+												<p class="loc-card__desc">{article.description[locale]}</p>
+												<p class="loc-card__price">
+													<span>{priceLabel}</span>
+													{article.prix !== null && article.prixProvisoire && (
+														<span class="loc-card__tag">{page.provisionalPrice}</span>
+													)}
+												</p>
+												{article.caution !== null && (
+													<p class="loc-card__deposit">
+														{page.deposit} : {priceFormat.format(article.caution)}
+													</p>
+												)}
+												<div class="loc-card__qty">
+													<button
+														type="button"
+														class="loc-step"
+														data-dec={article.id}
+														aria-label={qtyLabel(name, 'decrease')}
+														disabled
+													>
+														−
+													</button>
+													<input
+														type="number"
+														class="loc-qty"
+														data-qty={article.id}
+														value="0"
+														min="0"
+														max={article.quantiteMax ?? undefined}
+														inputmode="numeric"
+														aria-label={qtyLabel(name, 'input')}
+													/>
+													<button
+														type="button"
+														class="loc-step"
+														data-inc={article.id}
+														aria-label={qtyLabel(name, 'increase')}
+													>
+														+
+													</button>
+												</div>
+											</div>
+										</article>
+									</li>
+								);
+							})}
+						</ul>
+					</section>
+				))
+			}
+		</div>
+
+		<aside class="loc-recap" aria-labelledby="loc-recap-title">
+			<div class="loc-recap__panel">
+				<h2 class="loc-recap__title" id="loc-recap-title">
+					{page.recapTitle}
+				</h2>
+				<p class="loc-recap__empty" data-recap-empty>{page.recapEmpty}</p>
+				<ul class="loc-recap__list" data-recap-list role="list"></ul>
+				<p class="loc-recap__total">
+					<span>{page.totalLabel}</span>
+					<strong data-total-value aria-live="polite">—</strong>
+				</p>
+				<p class="loc-recap__notes" data-total-notes></p>
+				<a
+					class="btn loc-recap__cta"
+					data-quote-link
+					href={`${contactHref}?prestation=location-materiel#formulaire`}
+				>
+					{page.requestQuote}
+				</a>
+			</div>
+		</aside>
+	</div>
+
+	<div class="loc-sticky" data-sticky-total hidden>
+		<p class="loc-sticky__total">
+			<span>{page.totalLabel}</span>
+			<strong data-sticky-value aria-live="polite">—</strong>
+		</p>
+		<a class="btn btn--small" data-quote-link href={`${contactHref}?prestation=location-materiel#formulaire`}>
+			{page.requestQuote}
+		</a>
+	</div>
+</section>
+
+<script>
+	import '../../scripts/location-simulator';
+</script>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 640px;
+		margin: 0 auto;
+		color: var(--color-ink-soft);
+		font-size: 1rem;
+		line-height: 1.8;
+	}
+
+	.loc-banner {
+		display: inline-block;
+		max-width: 36rem;
+		margin: 1.5rem auto 0;
+		padding: 0.65rem 1.15rem;
+		border: 1px solid var(--color-gold-soft);
+		border-left: 3px solid var(--color-gold);
+		background: var(--color-sand, #f3eee6);
+		color: var(--color-gold-text);
+		font-size: 0.92rem;
+		font-weight: 600;
+		line-height: 1.5;
+	}
+
+	.loc {
+		padding-top: 1rem;
+	}
+
+	.loc__grid {
+		display: grid;
+		gap: 2.5rem;
+		align-items: start;
+	}
+
+	.loc-group {
+		margin-bottom: 2.5rem;
+	}
+
+	.loc-group:last-child {
+		margin-bottom: 0;
+	}
+
+	.loc-group__title {
+		font-family: var(--font-serif);
+		font-size: var(--text-xl, 1.35rem);
+		color: var(--color-ink);
+		margin: 0 0 1.25rem;
+		padding-bottom: 0.5rem;
+		border-bottom: 1px solid var(--color-gray-light);
+	}
+
+	.loc-list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 1rem;
+	}
+
+	.loc-card {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		gap: 1rem 1.25rem;
+		align-items: start;
+		padding: 1.15rem 1.2rem;
+		background: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+		transition:
+			border-color 0.3s ease,
+			box-shadow 0.3s ease;
+	}
+
+	.loc-card.is-selected {
+		border-color: var(--color-gold);
+		box-shadow: 0 10px 24px -18px rgba(42, 36, 32, 0.7);
+	}
+
+	.loc-card__media {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 4.5rem;
+		height: 4.5rem;
+	}
+
+	.loc-card__media img {
+		width: 4.5rem;
+		height: 4.5rem;
+		object-fit: cover;
+	}
+
+	.loc-card__name {
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		margin: 0 0 0.25rem;
+		color: var(--color-ink);
+	}
+
+	.loc-card__desc {
+		margin: 0 0 0.65rem;
+		color: var(--color-ink-soft);
+		font-size: 0.92rem;
+		line-height: 1.6;
+	}
+
+	.loc-card__price {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.5rem 0.75rem;
+		margin: 0 0 0.85rem;
+		color: var(--color-ink);
+		font-weight: 600;
+	}
+
+	.loc-card__tag,
+	.loc-card__deposit {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.loc-card__deposit {
+		margin: -0.4rem 0 0.75rem;
+		text-transform: none;
+		letter-spacing: 0;
+		font-weight: 500;
+	}
+
+	.loc-card__qty {
+		display: inline-flex;
+		align-items: center;
+		gap: 0;
+		border: 1px solid var(--color-gray-light);
+		background: var(--color-white, #fff);
+	}
+
+	.loc-step,
+	.loc-qty {
+		font-family: var(--font-sans);
+		color: var(--color-ink);
+		background: transparent;
+		border: 0;
+	}
+
+	.loc-step {
+		width: var(--tap-min, 44px);
+		height: var(--tap-min, 44px);
+		font-size: 1.25rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.loc-step:hover:not(:disabled),
+	.loc-step:focus-visible {
+		color: var(--color-gold-text);
+	}
+
+	.loc-step:disabled {
+		opacity: 0.35;
+		cursor: not-allowed;
+	}
+
+	.loc-qty {
+		width: 3.25rem;
+		height: var(--tap-min, 44px);
+		text-align: center;
+		font-size: 1rem;
+		font-weight: 600;
+		border-left: 1px solid var(--color-gray-light);
+		border-right: 1px solid var(--color-gray-light);
+		-moz-appearance: textfield;
+	}
+
+	.loc-qty::-webkit-outer-spin-button,
+	.loc-qty::-webkit-inner-spin-button {
+		-webkit-appearance: none;
+		margin: 0;
+	}
+
+	.loc-recap__panel {
+		padding: 1.5rem 1.4rem 1.6rem;
+		background: var(--color-cream);
+		border: 1px solid var(--color-gray-light);
+	}
+
+	.loc-recap__title {
+		font-family: var(--font-serif);
+		font-size: 1.35rem;
+		margin: 0 0 1rem;
+		color: var(--color-ink);
+	}
+
+	.loc-recap__empty {
+		margin: 0 0 1rem;
+		color: var(--color-ink-soft);
+		font-size: 0.92rem;
+		line-height: 1.6;
+	}
+
+	.loc-recap__list {
+		list-style: none;
+		margin: 0 0 1.15rem;
+		padding: 0;
+		display: grid;
+		gap: 0.65rem;
+	}
+
+	.loc-recap__list:empty {
+		display: none;
+	}
+
+	:global(.loc-recap__item) {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		align-items: baseline;
+		font-size: 0.92rem;
+		color: var(--color-ink);
+	}
+
+	:global(.loc-recap__price) {
+		font-weight: 600;
+		white-space: nowrap;
+	}
+
+	.loc-recap__total {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 1rem;
+		margin: 0 0 0.65rem;
+		padding-top: 0.85rem;
+		border-top: 1px solid var(--color-gray-light);
+		font-size: 0.82rem;
+		font-weight: 600;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--color-gold-text);
+	}
+
+	.loc-recap__total strong,
+	.loc-sticky__total strong {
+		font-family: var(--font-serif);
+		font-size: 1.45rem;
+		font-weight: 600;
+		letter-spacing: 0;
+		text-transform: none;
+		color: var(--color-ink);
+	}
+
+	.loc-recap__notes {
+		margin: 0 0 1.25rem;
+		color: var(--color-ink-soft);
+		font-size: 0.85rem;
+		line-height: 1.55;
+		min-height: 1.2em;
+	}
+
+	.loc-recap__cta {
+		width: 100%;
+		text-align: center;
+	}
+
+	.loc-sticky {
+		display: none;
+	}
+
+	@media (max-width: 899px) {
+		.loc-sticky:not([hidden]) {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 1rem;
+			position: sticky;
+			bottom: calc(var(--mobile-bar-height, 64px) + env(safe-area-inset-bottom, 0px));
+			z-index: 20;
+			margin: 1.5rem 0 0;
+			padding: 0.75rem 1.25rem;
+			background: var(--color-cream);
+			border-top: 1px solid var(--color-gray-light);
+			box-shadow: 0 -10px 24px -18px rgba(42, 36, 32, 0.8);
+		}
+
+		.loc-sticky__total {
+			display: flex;
+			flex-direction: column;
+			gap: 0.1rem;
+			margin: 0;
+			font-size: 0.7rem;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--color-gold-text);
+		}
+
+		.loc-sticky .btn {
+			flex-shrink: 0;
+		}
+	}
+
+	@media (min-width: 900px) {
+		.loc__grid {
+			grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.9fr);
+			gap: 2.5rem 2rem;
+		}
+
+		.loc-recap {
+			position: sticky;
+			top: calc(var(--header-height, 96px) + 1rem);
+		}
+
+		.loc-list {
+			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (min-width: 1100px) {
+		.loc-list {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.loc-card {
+			grid-template-columns: 1fr;
+			justify-items: start;
+		}
+
+		.loc-recap__cta,
+		.loc-sticky .btn {
+			text-align: center;
+		}
+	}
+</style>

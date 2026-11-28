@@ -13,6 +13,7 @@ export interface UiStrings {
 		events: string;
 		about: string;
 		realisations: string;
+		location: string;
 		zone: string;
 		contact: string;
 		cta: string;
@@ -174,8 +175,36 @@ export interface UiStrings {
 			cheeseBoards: string;
 			partyMenus: string;
 			wedding: string;
+			rental: string;
 			other: string;
 		};
+	};
+	locationPage: {
+		subtitle: string;
+		title: string;
+		intro: string;
+		seoDescription: string;
+		banner: string;
+		priceForthcoming: string;
+		provisionalPrice: string;
+		quantity: string;
+		decrease: string;
+		increase: string;
+		recapTitle: string;
+		recapEmpty: string;
+		totalLabel: string;
+		totalPartial: string;
+		indicativeNote: string;
+		provisionalNote: string;
+		deposit: string;
+		requestQuote: string;
+		teaserKicker: string;
+		teaserTitle: string;
+		teaserText: string;
+		teaserCta: string;
+		messageIntro: string;
+		messageTotal: string;
+		messageFooter: string;
 	};
 	notFound: {
 		title: string;
@@ -205,6 +234,7 @@ const fr: UiStrings = {
 		events: 'Vos événements',
 		about: 'À propos',
 		realisations: 'Nos réalisations',
+		location: 'Location',
 		zone: 'Zone de livraison',
 		contact: 'Contact',
 		cta: 'Demander un devis',
@@ -359,7 +389,7 @@ const fr: UiStrings = {
 		phone: 'Téléphone',
 		email: 'Email',
 		prestationsLabel: 'Prestations',
-		prestationsList: 'Petit déjeuner · Planches apéritives · Menus de fête · Mariages',
+		prestationsList: 'Petit déjeuner · Planches apéritives · Menus de fête · Mariages · Location de matériel',
 		zoneLabel: 'Zone',
 		zoneValue: 'Livraison à domicile & événements sur place',
 		formName: 'Nom complet *',
@@ -381,8 +411,38 @@ const fr: UiStrings = {
 			cheeseBoards: 'Planches apéritives',
 			partyMenus: 'Menus de fête / soirée',
 			wedding: 'Mariage',
+			rental: 'Location de matériel',
 			other: 'Autre',
 		},
+	},
+	locationPage: {
+		subtitle: 'Pour vos réceptions',
+		title: 'Location de matériel',
+		intro:
+			'Pour accompagner un buffet, un cocktail ou un repas, Éléonore peut aussi vous proposer la location de matériel de réception. Composez votre sélection : le total affiché est indicatif, et un devis définitif vous sera adressé sur demande. Le catalogue est encore en cours de constitution.',
+		seoDescription:
+			"Location de matériel de réception près d'Armentières : mange-debout, housses de chaise, nappes, serviettes, verres, assiettes et couverts. Simulateur de devis indicatif, tarifs provisoires.",
+		banner: 'Prix provisoires, à titre indicatif',
+		priceForthcoming: 'prix à venir',
+		provisionalPrice: 'prix provisoire',
+		quantity: 'Quantité pour {name}',
+		decrease: 'Diminuer la quantité de {name}',
+		increase: 'Augmenter la quantité de {name}',
+		recapTitle: 'Votre sélection',
+		recapEmpty: 'Ajoutez des articles pour estimer un total indicatif.',
+		totalLabel: 'Total indicatif TTC',
+		totalPartial: 'Total partiel, certains prix restent à confirmer.',
+		indicativeNote: 'Total indicatif, devis définitif sur demande.',
+		provisionalNote: 'Prix provisoires, à titre indicatif.',
+		deposit: 'Caution',
+		requestQuote: 'Demander un devis',
+		teaserKicker: 'En complément',
+		teaserTitle: 'Location de matériel',
+		teaserText: 'Mange-debout, housses, nappes, vaisselle… Composez une sélection et obtenez un total indicatif.',
+		teaserCta: 'Voir la location',
+		messageIntro: 'Bonjour,\n\nJe souhaiterais un devis pour la location du matériel suivant :',
+		messageTotal: 'Total indicatif TTC : {total}',
+		messageFooter: 'Devis définitif sur demande.',
 	},
 	notFound: {
 		title: 'Page introuvable',
@@ -412,6 +472,7 @@ const en: UiStrings = {
 		events: 'Your events',
 		about: 'About',
 		realisations: 'Our work',
+		location: 'Rental',
 		zone: 'Delivery area',
 		contact: 'Contact',
 		cta: 'Get a quote',
@@ -562,7 +623,7 @@ const en: UiStrings = {
 		phone: 'Phone',
 		email: 'Email',
 		prestationsLabel: 'Services',
-		prestationsList: 'Breakfast · Cheese boards · Party menus · Weddings',
+		prestationsList: 'Breakfast · Cheese boards · Party menus · Weddings · Equipment rental',
 		zoneLabel: 'Area',
 		zoneValue: 'Home delivery & on-site events',
 		formName: 'Full name *',
@@ -584,8 +645,38 @@ const en: UiStrings = {
 			cheeseBoards: 'Cheese boards',
 			partyMenus: 'Party / festive menus',
 			wedding: 'Wedding',
+			rental: 'Equipment rental',
 			other: 'Other',
 		},
+	},
+	locationPage: {
+		subtitle: 'For your receptions',
+		title: 'Equipment rental',
+		intro:
+			'To accompany a buffet, cocktail reception or meal, Éléonore can also provide event equipment for hire. Build your selection below: the total shown is indicative, and a firm quote will be sent on request. The catalogue is still being put together.',
+		seoDescription:
+			'Event equipment hire near Armentières: cocktail tables, chair covers, tablecloths, napkins, glasses, plates and cutlery. Indicative quote calculator with provisional prices.',
+		banner: 'Provisional prices, for guidance only',
+		priceForthcoming: 'price to come',
+		provisionalPrice: 'provisional price',
+		quantity: 'Quantity for {name}',
+		decrease: 'Decrease quantity of {name}',
+		increase: 'Increase quantity of {name}',
+		recapTitle: 'Your selection',
+		recapEmpty: 'Add items to estimate an indicative total.',
+		totalLabel: 'Indicative total incl. VAT',
+		totalPartial: 'Partial total; some prices still need confirming.',
+		indicativeNote: 'Indicative total, final quote on request.',
+		provisionalNote: 'Provisional prices, for guidance only.',
+		deposit: 'Deposit',
+		requestQuote: 'Request a quote',
+		teaserKicker: 'In addition',
+		teaserTitle: 'Equipment rental',
+		teaserText: 'Cocktail tables, covers, tablecloths, tableware… Build a selection and get an indicative total.',
+		teaserCta: 'View rental catalogue',
+		messageIntro: 'Hello,\n\nI would like a quote for the following hired equipment:',
+		messageTotal: 'Indicative total incl. VAT: {total}',
+		messageFooter: 'Final quote on request.',
 	},
 	notFound: {
 		title: 'Page not found',
@@ -618,6 +709,7 @@ export function getNavLinks(locale: Locale, options: { withRealisations?: boolea
 	const links = [
 		{ href: home, label: ui.nav.home },
 		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: getRoutePath('location-materiel', locale), label: ui.nav.location },
 		{ href: `${home}#evenements`, label: ui.nav.events },
 		{ href: `${home}#nonor`, label: ui.nav.about },
 	];
@@ -634,6 +726,7 @@ export function getFooterNavLinks(locale: Locale) {
 	return [
 		{ href: getRoutePath('home', locale), label: ui.nav.home },
 		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: getRoutePath('location-materiel', locale), label: locale === 'fr' ? 'Location de matériel' : 'Equipment rental' },
 		{ href: getRoutePath('carte-fin-annee', locale), label: locale === 'fr' ? "Carte de fin d'année" : 'Year-end menu' },
 		{ href: getRoutePath('zone', locale), label: ui.nav.zone },
 		{ href: getRoutePath('contact', locale), label: ui.nav.contact },

@@ -22,18 +22,23 @@ const sprig = getIllustration('thym');
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-	<div class="hero__media">
-		<Picture
-			src={photo}
-			alt={tr(hero.photoAlt, locale)}
-			formats={['avif', 'webp']}
-			widths={[480, 640, 828, 1024]}
-			sizes="(max-width: 1023px) 100vw, 50vw"
-			quality={58}
-			loading="eager"
-			fetchpriority="high"
-			class="hero__image"
-		/>
+	<div class="hero__media-wrap">
+		<div class="hero__media">
+			<Picture
+				src={photo}
+				alt={tr(hero.photoAlt, locale)}
+				formats={['avif', 'webp']}
+				widths={[480, 640, 828, 1024]}
+				sizes="(max-width: 1023px) 100vw, 50vw"
+				quality={58}
+				loading="eager"
+				fetchpriority="high"
+				class="hero__image"
+			/>
+		</div>
+		<div class="hero__frame" aria-hidden="true">
+			<HeroBadge line1={ui.home.heroBadgeLine1} line2={ui.home.heroBadgeLine2} class="hero__badge" />
+		</div>
 	</div>
 
 	<div class="container container--wide hero__grid">
@@ -58,9 +63,6 @@ const sprig = getIllustration('thym');
 				<span>{tr(hero.location, locale)}</span>
 			</p>
 		</div>
-		<div class="hero__frame" aria-hidden="true">
-			<HeroBadge line1={ui.home.heroBadgeLine1} line2={ui.home.heroBadgeLine2} class="hero__badge" />
-		</div>
 	</div>
 </section>
 
@@ -75,10 +77,17 @@ const sprig = getIllustration('thym');
 		isolation: isolate;
 	}
 
+	.hero__media-wrap {
+		position: absolute;
+		inset: 0;
+		z-index: 0;
+		pointer-events: none;
+	}
+
 	.hero__media {
 		position: absolute;
 		inset: 0;
-		z-index: -1;
+		z-index: 0;
 	}
 
 	.hero__media :global(picture),
@@ -108,6 +117,8 @@ const sprig = getIllustration('thym');
 	}
 
 	.hero__grid {
+		position: relative;
+		z-index: 1;
 		display: flex;
 		align-items: flex-end;
 		padding-top: var(--space-8);
@@ -211,7 +222,24 @@ const sprig = getIllustration('thym');
 	}
 
 	.hero__frame {
-		display: none;
+		display: block;
+		position: absolute;
+		top: 0.55rem;
+		right: 0.55rem;
+		z-index: 2;
+		width: 4.75rem;
+		transform: rotate(8deg);
+	}
+
+	.hero__frame :global(.hero-badge) {
+		display: block;
+	}
+
+	.hero__frame :global(.hero-badge__image) {
+		width: 100%;
+		max-width: none;
+		height: auto;
+		filter: drop-shadow(0 6px 12px rgba(40, 24, 12, 0.35));
 	}
 
 	@media (min-width: 560px) {
@@ -244,7 +272,7 @@ const sprig = getIllustration('thym');
 		.hero {
 			min-height: clamp(560px, calc(100svh - var(--header-height)), 720px);
 			background-color: var(--color-cream);
-			overflow: visible;
+			overflow: hidden;
 			grid-template-columns:
 				minmax(1.5rem, calc((100% - var(--max-width-wide)) / 2 + 1.5rem))
 				minmax(26.25rem, 1fr)
@@ -253,16 +281,27 @@ const sprig = getIllustration('thym');
 			align-items: stretch;
 		}
 
-		.hero__media {
+		.hero__media-wrap {
 			position: relative;
+			inset: auto;
 			grid-column: 3;
 			grid-row: 1;
-			inset: auto;
-			z-index: 0;
+			z-index: 2;
 			min-width: 0;
 			width: 100%;
 			height: auto;
 			margin: var(--space-6) 0;
+			overflow: visible;
+		}
+
+		.hero__media {
+			position: relative;
+			inset: auto;
+			z-index: 0;
+			min-width: 0;
+			width: 100%;
+			height: 100%;
+			margin: 0;
 			border-radius: 220px 0 0 220px;
 			overflow: hidden;
 		}
@@ -283,7 +322,7 @@ const sprig = getIllustration('thym');
 			width: 100%;
 			max-width: none;
 			margin: 0;
-			padding: var(--space-8) clamp(4.25rem, 6vw, 6.5rem) var(--space-8) 0;
+			padding: var(--space-8) var(--space-6) var(--space-8) 0;
 			position: relative;
 			z-index: 1;
 		}
@@ -361,10 +400,12 @@ const sprig = getIllustration('thym');
 		.hero__frame {
 			display: block;
 			position: absolute;
-			left: 100%;
-			bottom: clamp(2.5rem, 7vh, 4.5rem);
-			transform: translateX(-50%);
-			z-index: 2;
+			left: auto;
+			bottom: auto;
+			top: 0;
+			right: 1rem;
+			transform: translateY(-0.85rem) rotate(8deg);
+			z-index: 3;
 			width: clamp(7.5rem, 9vw, 9.5rem);
 		}
 

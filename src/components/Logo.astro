@@ -10,9 +10,6 @@ interface Props {
 }
 
 const { variant = 'header', alt = "Les P'tits Plats de Nonor", class: className = '' } = Astro.props;
-
-// Le logo du header est décoratif : le lien parent porte déjà un aria-label.
-const isDecorative = variant === 'header';
 const widths: Record<string, number[]> = {
 	header: [160, 320, 480],
 	footer: [220, 440],
@@ -29,7 +26,7 @@ const sizes: Record<string, string> = {
 
 <Image
 	src={logoImage}
-	alt={isDecorative ? '' : alt}
+	alt={alt}
 	widths={widths[variant]}
 	sizes={sizes[variant]}
 	format="webp"

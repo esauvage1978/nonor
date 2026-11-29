@@ -17,11 +17,11 @@ const { locale, embedded = false } = Astro.props;
 const ui = getUi(locale);
 const items = ui.home.trustBar;
 
-const trustItems: { icon: ImageMetadata; title: string; desc: string }[] = [
-	{ icon: iconExperience, title: items.experienceTitle, desc: items.experienceDesc },
-	{ icon: iconHomemade, title: items.homemadeTitle, desc: items.homemadeDesc },
-	{ icon: iconFresh, title: items.freshTitle, desc: items.freshDesc },
-	{ icon: iconZone, title: items.zoneTitle, desc: items.zoneDesc },
+const trustItems: { icon: ImageMetadata; title: string; desc: string; alt: string }[] = [
+	{ icon: iconExperience, title: items.experienceTitle, desc: items.experienceDesc, alt: items.experienceAlt },
+	{ icon: iconHomemade, title: items.homemadeTitle, desc: items.homemadeDesc, alt: items.homemadeAlt },
+	{ icon: iconFresh, title: items.freshTitle, desc: items.freshDesc, alt: items.freshAlt },
+	{ icon: iconZone, title: items.zoneTitle, desc: items.zoneDesc, alt: items.zoneAlt },
 ];
 ---
 
@@ -33,10 +33,10 @@ const trustItems: { icon: ImageMetadata; title: string; desc: string }[] = [
 		{
 			trustItems.map((item) => (
 				<div class="trust-bar__item">
-					<span class="trust-bar__icon" aria-hidden="true">
+					<span class="trust-bar__icon">
 						<Image
 							src={item.icon}
-							alt=""
+							alt={item.alt}
 							class="trust-bar__icon-img"
 							widths={[52, 104, 156]}
 							sizes="52px"

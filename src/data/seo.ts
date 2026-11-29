@@ -1,7 +1,7 @@
 import type { Locale } from '../i18n/config';
 import { site } from './site';
 import { zoneCenter, zoneRadiusDeliveryKm, zoneRadiusWeddingKm } from './zone';
-import { getPrestations } from './prestations';
+import { getPrestations, type Prestation } from './prestations';
 
 /**
  * Données structurées de l'entreprise (schema.org), uniquement à partir
@@ -56,4 +56,32 @@ export function businessJsonLd(locale: Locale) {
 			})),
 		},
 	};
+}
+
+/**
+ * Schéma Service d'une page prestation. Le provider pointe vers le
+ * FoodEstablishment déjà publié sur l'accueil (`#entreprise`).
+ */
+export function serviceJsonLd(locale: Locale, prestation: Prestation, imagePath?: string) {
+	const pageUrl = new URL(prestation.href, site.url).href;
+	const data: Record<string, unknown> = {
+		'@context': 'https://schema.org',
+		'@type': 'Service',
+		'@id': `${pageUrl}#service`,
+		name: prestation.title,
+		description: prestation.description,
+		url: pageUrl,
+		serviceType: prestation.cardTitle,
+		inLanguage: locale === 'fr' ? 'fr-FR' : 'en-GB',
+		provider: {
+			'@type': 'FoodEstablishment',
+			'@id': `${site.url}/#entreprise`,
+			name: site.name,
+			url: locale === 'fr' ? `${site.url}/` : `${site.url}/en/`,
+		},
+	};
+	if (imagePath) {
+		data.image = new URL(imagePath, site.url).href;
+	}
+	return data;
 }

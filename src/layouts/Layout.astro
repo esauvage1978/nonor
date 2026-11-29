@@ -50,11 +50,16 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>{pageTitle}</title>
 		<meta name="description" content={pageDescription} />
-		<link rel="canonical" href={canonical} />
-		{noindex && <meta name="robots" content="noindex" />}
-		<link rel="alternate" hreflang="fr" href={frUrl} />
-		<link rel="alternate" hreflang="en" href={enUrl} />
-		<link rel="alternate" hreflang="x-default" href={frUrl} />
+		{noindex ? (
+			<meta name="robots" content="noindex" />
+		) : (
+			<>
+				<link rel="canonical" href={canonical} />
+				<link rel="alternate" hreflang="fr" href={frUrl} />
+				<link rel="alternate" hreflang="en" href={enUrl} />
+				<link rel="alternate" hreflang="x-default" href={frUrl} />
+			</>
+		)}
 		<meta name="theme-color" content="#f9f7f2" />
 		<link rel="icon" href={`${base}favicon.ico`} sizes="32x32" />
 		<link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
@@ -65,7 +70,7 @@ const ldBlocks = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 		<meta property="og:locale" content={locale === 'fr' ? 'fr_FR' : 'en_GB'} />
 		<meta property="og:title" content={pageTitle} />
 		<meta property="og:description" content={pageDescription} />
-		<meta property="og:url" content={canonical} />
+		{!noindex && <meta property="og:url" content={canonical} />}
 		<meta property="og:image" content={imageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />

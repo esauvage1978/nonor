@@ -1,0 +1,3 @@
+# Document d'erreur des URL anglaises. Le build produit en/404.html
+# (et non un dossier en/404/, qui serait servi en 200).
+ErrorDocument 404 /en/404.html

@@ -106,12 +106,16 @@ export interface UiStrings {
 		trustBar: {
 			experienceTitle: string;
 			experienceDesc: string;
+			experienceAlt: string;
 			homemadeTitle: string;
 			homemadeDesc: string;
+			homemadeAlt: string;
 			freshTitle: string;
 			freshDesc: string;
+			freshAlt: string;
 			zoneTitle: string;
 			zoneDesc: string;
+			zoneAlt: string;
 		};
 	};
 	prestationsPage: {
@@ -334,12 +338,16 @@ const fr: UiStrings = {
 		trustBar: {
 			experienceTitle: 'Plus de 10 ans',
 			experienceDesc: "d'expérience",
+			experienceAlt: "Plus de 10 ans d'expérience",
 			homemadeTitle: 'Fait maison',
 			homemadeDesc: '100 % artisanal',
+			homemadeAlt: 'Fait maison, 100 % artisanal',
 			freshTitle: 'Produits frais',
 			freshDesc: 'locaux & de saison',
+			freshAlt: 'Produits frais, locaux et de saison',
 			zoneTitle: 'Intervention',
 			zoneDesc: 'Armentières & alentours',
+			zoneAlt: 'Intervention : Armentières et alentours',
 		},
 		ctaTitle: 'Un événement à organiser ?',
 		ctaText: 'Contactez-nous pour un devis personnalisé et gratuit.',
@@ -568,12 +576,16 @@ const en: UiStrings = {
 		trustBar: {
 			experienceTitle: 'Over 10 years',
 			experienceDesc: 'of experience',
+			experienceAlt: 'Over 10 years of experience',
 			homemadeTitle: 'Homemade',
 			homemadeDesc: '100% artisanal',
+			homemadeAlt: 'Homemade, 100% artisanal',
 			freshTitle: 'Fresh produce',
 			freshDesc: 'local & seasonal',
+			freshAlt: 'Fresh produce, local and seasonal',
 			zoneTitle: 'Service area',
 			zoneDesc: 'Armentières & surrounds',
+			zoneAlt: 'Service area: Armentières and surrounds',
 		},
 		ctaTitle: 'Planning an event?',
 		ctaText: 'Contact us for a free, personalised quote.',

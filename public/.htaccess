@@ -1,32 +1,36 @@
-# Les P'tits Plats de Nonor — Configuration Apache
+# Les P'tits Plats de Nonor — Configuration Apache (o2switch / LiteSpeed)
 # Copié automatiquement dans dist/ lors du build Astro
 
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteBase /
 
-	# Redirection HTTP vers HTTPS (décommenter en production)
-	# RewriteCond %{HTTPS} !=on
-	# RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+	# www → https://lesptitsplatsdenonor.fr en un seul saut.
+	# %{REQUEST_URI} conserve le chemin et la query string.
+	RewriteCond %{HTTP_HOST} ^www\.lesptitsplatsdenonor\.fr(?::\d+)?$ [NC]
+	RewriteRule ^ https://lesptitsplatsdenonor.fr%{REQUEST_URI} [L,R=301]
 
-	# Ne pas réécrire les fichiers statiques
-	RewriteCond %{REQUEST_URI} \.(png|jpe?g|gif|webp|avif|svg|ico|css|js|woff2?|xml|txt)$ [NC]
-	RewriteRule ^ - [L]
-
-	# Fichiers et dossiers existants
-	RewriteCond %{REQUEST_FILENAME} -f [OR]
-	RewriteCond %{REQUEST_FILENAME} -d
-	RewriteRule ^ - [L]
-
-	# URLs propres Astro (fichiers index.html dans les sous-dossiers)
-	RewriteRule ^(.+)/$ $1/index.html [L]
-	RewriteRule ^(.+)$ $1/index.html [L]
+	# HTTP → HTTPS sur l'apex.
+	# Conditions cumulatives, comme la documentation o2switch : si le frontal
+	# a déjà terminé le TLS (X-Forwarded-Proto: https), on ne redirige pas.
+	RewriteCond %{HTTP:X-Forwarded-Proto} !https
+	RewriteCond %{HTTPS} !on
+	RewriteRule ^ https://lesptitsplatsdenonor.fr%{REQUEST_URI} [L,R=301]
 </IfModule>
+
+# Pas de réécriture interne vers index.html.
+# Les pages sont des dossiers (ex. contact/index.html) : Apache sert l'index
+# et renvoie un 301 vers la version avec slash final (DirectorySlash).
+# Réécrire une URL inconnue vers un index.html absent boucle avec
+# ErrorDocument et répond 500 (« error was encountered while trying to use
+# an ErrorDocument »).
 
 # Empêcher l'affichage du contenu des dossiers
 Options -Indexes
 
-# Page d'erreur 404
+# Page d'erreur. Le fichier doit rester /404.html (pas un dossier /404/,
+# qui entre en conflit avec ErrorDocument sur Apache / LiteSpeed).
+# Les URL sous /en/ utilisent en/.htaccess.
 ErrorDocument 404 /404.html
 
 # En-têtes de sécurité
@@ -35,6 +39,14 @@ ErrorDocument 404 /404.html
 	Header set X-Frame-Options "SAMEORIGIN"
 	Header set Referrer-Policy "strict-origin-when-cross-origin"
 	Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+	# 1 an. Pas de directive preload.
+	Header always set Strict-Transport-Security "max-age=31536000"
+
+	# Le document d'erreur (racine et /en/404.html) ne doit pas être indexé,
+	# y compris lorsqu'il est renvoyé avec le statut 404.
+	<Files "404.html">
+		Header always set X-Robots-Tag "noindex"
+	</Files>
 </IfModule>
 
 # Compression GZIP

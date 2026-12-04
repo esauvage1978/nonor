@@ -22,10 +22,3 @@ export const site = {
 		website: '[https://hebergeur.fr]',
 	},
 } as const;
-
-export const legalLinks = [
-	{ href: '/mentions-legales', label: 'Mentions légales' },
-	{ href: '/politique-de-confidentialite', label: 'Politique de confidentialité' },
-	{ href: '/cgv', label: 'CGV' },
-	{ href: '/cgu', label: 'CGU' },
-] as const;

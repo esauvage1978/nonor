@@ -122,6 +122,8 @@ export interface UiStrings {
 		subtitle: string;
 		title: string;
 		intro: string;
+		seoTitle: string;
+		seoDescription: string;
 		learnMore: string;
 		ctaTitle: string;
 		ctaText: string;
@@ -133,15 +135,20 @@ export interface UiStrings {
 		subtitle: string;
 		title: string;
 		intro: string;
+		seoTitle: string;
+		seoDescription: string;
 		mapNote: string;
 		deliveryTitle: string;
 		deliveryDesc: string;
 		weddingTitle: string;
 		weddingDesc: string;
+		departmentsTitle: string;
 		deliveryCitiesTitle: string;
 		weddingCitiesTitle: string;
+		weddingSpotlightLead: string;
 		citiesCount: string;
 		citiesNote: string;
+		checkerTitle: string;
 		baseSuffix: string;
 		mapAria: string;
 		mapCenterLabel: string;
@@ -152,6 +159,8 @@ export interface UiStrings {
 		subtitle: string;
 		title: string;
 		intro: string;
+		seoTitle: string;
+		seoDescription: string;
 		role: string;
 		desc: string;
 		phone: string;
@@ -358,6 +367,9 @@ const fr: UiStrings = {
 		title: 'Nos prestations',
 		intro:
 			'Des formules adaptées à chaque occasion, préparées avec soin et livrées directement chez vous ou sur votre lieu de réception.',
+		seoTitle: "Traiteur près d'Armentières : petits déjeuners, planches, menus et mariages",
+		seoDescription:
+			"Petit déjeuner livré, planches apéritives, menus de fête et traiteur mariage autour d'Armentières et de Lille. Devis gratuit.",
 		learnMore: 'En savoir plus',
 		ctaTitle: 'Une idée en tête ?',
 		ctaText: 'Parlons de votre projet — chaque demande est étudiée avec attention.',
@@ -370,6 +382,9 @@ const fr: UiStrings = {
 		title: 'Zone de livraison & intervention',
 		intro:
 			"Basés à La Chapelle-d'Armentières, nous livrons petits déjeuners, planches et repas dans un rayon de 15 km, et intervenons pour vos mariages et grands événements dans un rayon de 65 km.",
+		seoTitle: "Zone de livraison traiteur autour d'Armentières",
+		seoDescription:
+			"Traiteur basé à La Chapelle-d'Armentières : livraison dans un rayon de 15 km (Armentières, Lille et environs) et mariages jusqu'à 65 km. Vérifiez votre commune.",
 		mapNote: 'Cliquez sur la carte pour activer le zoom à la molette.',
 		deliveryTitle: 'Livraison à domicile',
 		deliveryDesc:
@@ -377,10 +392,14 @@ const fr: UiStrings = {
 		weddingTitle: 'Intervention mariages & événements',
 		weddingDesc:
 			'Service traiteur sur place pour vos mariages, fêtes et célébrations dans un rayon de {radius} km autour de La Chapelle-d\'Armentières.',
+		departmentsTitle: 'Départements couverts (mariages & événements)',
 		deliveryCitiesTitle: 'Communes livrées (15 km)',
-		weddingCitiesTitle: 'Communes desservies — mariages (65 km)',
+		weddingCitiesTitle: 'Villes phares — mariages (65 km)',
+		weddingSpotlightLead: 'Parmi les communes desservies :',
 		citiesCount: '{count} communes dans un rayon de {radius} km',
-		citiesNote: 'Communes limitrophes sur demande — contactez-nous pour vérifier la faisabilité.',
+		citiesNote:
+			'Liste non exhaustive — utilisez le vérificateur ci-dessous pour confirmer votre commune. Communes limitrophes étudiées sur demande.',
+		checkerTitle: 'Vérifier votre commune',
 		baseSuffix: '(base)',
 		mapAria: "Carte des zones de livraison et d'intervention",
 		mapCenterLabel: "Base — Les P'tits Plats de Nonor",
@@ -392,6 +411,9 @@ const fr: UiStrings = {
 		title: 'Contact',
 		intro:
 			'Vous avez un événement à organiser ? Remplissez le formulaire ci-dessous et nous vous recontacterons dans les plus brefs délais.',
+		seoTitle: "Contacter le traiteur à La Chapelle-d'Armentières",
+		seoDescription:
+			"Demandez un devis gratuit à Éléonore Lemaire, traiteur fait maison à La Chapelle-d'Armentières, pour vos réceptions, mariages et livraisons.",
 		role: "Les P'tits Plats de Nonor",
 		desc: "Traiteur événementiel, plats livrés à domicile et organisation d'événements. Chaque demande est étudiée avec soin pour vous proposer une offre sur mesure.",
 		phone: 'Téléphone',
@@ -596,6 +618,9 @@ const en: UiStrings = {
 		title: 'Our services',
 		intro:
 			'Menus tailored to every occasion, carefully prepared and delivered to your home or event venue.',
+		seoTitle: 'Caterer near Armentières: breakfasts, boards, party menus and weddings',
+		seoDescription:
+			'Breakfast delivery, cheese boards, party menus and wedding catering around Armentières and Lille. Free quote.',
 		learnMore: 'Learn more',
 		ctaTitle: 'Got an idea in mind?',
 		ctaText: "Let's talk about your project — every request is handled with care.",
@@ -608,6 +633,9 @@ const en: UiStrings = {
 		title: 'Delivery & service area',
 		intro:
 			'Based in La Chapelle-d\'Armentières, we deliver breakfasts, cheese boards and meals within a 15 km radius, and cater weddings and large events within 65 km.',
+		seoTitle: 'Catering delivery area around Armentières',
+		seoDescription:
+			'Homemade caterer based in La Chapelle-d\'Armentières: delivery within 15 km (Armentières, Lille and surrounds) and weddings up to 65 km. Check your town.',
 		mapNote: 'Click on the map to enable scroll zoom.',
 		deliveryTitle: 'Home delivery',
 		deliveryDesc:
@@ -615,10 +643,14 @@ const en: UiStrings = {
 		weddingTitle: 'Weddings & events on-site',
 		weddingDesc:
 			'Full catering service for weddings, celebrations and events within a {radius} km radius of La Chapelle-d\'Armentières.',
+		departmentsTitle: 'Departments covered (weddings & events)',
 		deliveryCitiesTitle: 'Delivery towns (15 km)',
-		weddingCitiesTitle: 'Wedding service towns (65 km)',
+		weddingCitiesTitle: 'Key towns — weddings (65 km)',
+		weddingSpotlightLead: 'Among the towns we serve:',
 		citiesCount: '{count} towns within a {radius} km radius',
-		citiesNote: 'Neighbouring towns on request — contact us to check availability.',
+		citiesNote:
+			'List not exhaustive — use the checker below to confirm your town. Neighbouring towns considered on request.',
+		checkerTitle: 'Check your town',
 		baseSuffix: '(base)',
 		mapAria: 'Delivery and service area map',
 		mapCenterLabel: "Base — Les P'tits Plats de Nonor",
@@ -630,6 +662,9 @@ const en: UiStrings = {
 		title: 'Contact',
 		intro:
 			'Planning an event? Fill in the form below and we will get back to you as soon as possible.',
+		seoTitle: 'Contact the caterer in La Chapelle-d\'Armentières',
+		seoDescription:
+			'Request a free quote from Éléonore Lemaire, homemade caterer in La Chapelle-d\'Armentières, for your receptions, weddings and deliveries.',
 		role: "Les P'tits Plats de Nonor",
 		desc: 'Event catering, home delivery and event planning. Every request is carefully reviewed to offer you a bespoke proposal.',
 		phone: 'Phone',

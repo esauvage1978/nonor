@@ -4,15 +4,18 @@ import Header from '../../../components/Header.astro';
 import Footer from '../../../components/Footer.astro';
 import PrestationsView from '../../../components/views/PrestationsView.astro';
 import { getUi } from '../../../i18n/ui';
+import { prestationsIndexBreadcrumbJsonLd } from '../../../data/seo';
 
 const locale = 'en';
 const ui = getUi(locale);
+const brand = "Les P'tits Plats de Nonor";
 ---
 
 <Layout
 	locale={locale}
-	title={`${ui.prestationsPage.title} — Les P'tits Plats de Nonor`}
-	description={ui.prestationsPage.intro}
+	title={`${ui.prestationsPage.seoTitle} — ${brand}`}
+	description={ui.prestationsPage.seoDescription}
+	jsonLd={prestationsIndexBreadcrumbJsonLd(locale)}
 >
 	<Header locale={locale} />
 	<main id="main-content">

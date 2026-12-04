@@ -5,11 +5,14 @@ import { getUi } from '../../i18n/ui';
 import {
 	zoneCenter,
 	zoneDeliveryCities,
+	zoneDepartments,
 	zoneRadiusDeliveryKm,
 	zoneRadiusWeddingKm,
 	zoneWeddingCities,
+	zoneWeddingSpotlightCities,
 } from '../../data/zone';
 import ZoneMap from '../ZoneMap.astro';
+import ZoneChecker from '../home/ZoneChecker.astro';
 import BotanicalSeparator from '../BotanicalSeparator.astro';
 
 interface Props {
@@ -58,6 +61,13 @@ const weddingCountLabel = zp.citiesCount
 			</div>
 
 			<div class="zone-block">
+				<h2 class="zone-block__title">{zp.departmentsTitle}</h2>
+				<ul class="zone-departments">
+					{zoneDepartments.map((dept) => <li>{dept}</li>)}
+				</ul>
+			</div>
+
+			<div class="zone-block">
 				<h2 class="zone-block__title">{zp.deliveryCitiesTitle}</h2>
 				<p class="zone-cities-count">{deliveryCountLabel}</p>
 				<ul class="zone-cities zone-cities--delivery">
@@ -75,21 +85,22 @@ const weddingCountLabel = zp.citiesCount
 			<div class="zone-block">
 				<h2 class="zone-block__title">{zp.weddingCitiesTitle}</h2>
 				<p class="zone-cities-count">{weddingCountLabel}</p>
-				<ul class="zone-cities zone-cities--wedding">
-					{
-						zoneWeddingCities.map((city) => (
-							<li class:list={[{ 'zone-cities__center': city.isCenter }]}>
-								{city.name}
-								{city.isCenter && ` ${zp.baseSuffix}`}
-							</li>
-						))
-					}
+				<p class="zone-spotlight-lead">{zp.weddingSpotlightLead}</p>
+				<ul class="zone-cities zone-cities--spotlight">
+					{zoneWeddingSpotlightCities.map((city) => <li>{city}</li>)}
 				</ul>
 				<p class="zone-cities-note">{zp.citiesNote}</p>
 			</div>
 
 			<a href={contactHref} class="btn">{ui.common.requestQuote}</a>
 		</div>
+	</div>
+</section>
+
+<section class="section section--cream">
+	<div class="container zone-checker-wrap">
+		<h2 class="zone-checker-title">{zp.checkerTitle}</h2>
+		<ZoneChecker locale={locale} />
 	</div>
 </section>
 
@@ -139,12 +150,42 @@ const weddingCountLabel = zp.citiesCount
 		margin: 0;
 	}
 
+	.zone-departments {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.35rem;
+	}
+
+	.zone-departments li {
+		font-size: 0.9rem;
+		color: var(--color-gray);
+		padding-left: 1rem;
+		position: relative;
+	}
+
+	.zone-departments li::before {
+		content: '✦';
+		position: absolute;
+		left: 0;
+		color: var(--color-gold-text);
+		font-size: 0.55rem;
+		top: 0.4rem;
+	}
+
 	.zone-cities-count {
 		font-size: 0.8rem;
 		font-weight: 600;
 		color: var(--color-gold-text);
 		margin: 0 0 0.75rem;
 		letter-spacing: 0.02em;
+	}
+
+	.zone-spotlight-lead {
+		font-size: 0.875rem;
+		color: var(--color-gray);
+		margin: 0 0 0.5rem;
 	}
 
 	.zone-cities {
@@ -154,15 +195,6 @@ const weddingCountLabel = zp.citiesCount
 		display: grid;
 		grid-template-columns: 1fr 1fr;
 		gap: 0.35rem 1rem;
-	}
-
-	.zone-cities--wedding {
-		max-height: 20rem;
-		overflow-y: auto;
-		padding-right: 0.5rem;
-		border: 1px solid var(--color-gray-light);
-		background: var(--color-cream);
-		padding: 0.75rem;
 	}
 
 	.zone-cities li {
@@ -191,6 +223,17 @@ const weddingCountLabel = zp.citiesCount
 		color: var(--color-gray);
 		font-style: italic;
 		margin-bottom: 1.5rem;
+	}
+
+	.zone-checker-wrap {
+		max-width: 56rem;
+	}
+
+	.zone-checker-title {
+		font-family: var(--font-script);
+		font-size: 2rem;
+		text-align: center;
+		margin: 0 0 var(--space-6);
 	}
 
 	@media (max-width: 900px) {

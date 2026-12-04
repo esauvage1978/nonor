@@ -113,7 +113,7 @@ const content: Record<
 				'Livraison à domicile incluse',
 			],
 			metaDescription:
-				"Menus traiteur complets pour fêtes et soirées — formules clé en main par Les P'tits Plats de Nonor.",
+				"Menus traiteur complets pour fêtes et soirées près d'Armentières et de Lille — formules clé en main par Les P'tits Plats de Nonor.",
 		},
 		mariage: {
 			icon: 'heart',
@@ -197,7 +197,7 @@ const content: Record<
 				'Home delivery included',
 			],
 			metaDescription:
-				"Full catering menus for parties and celebrations — turnkey packages by Les P'tits Plats de Nonor.",
+				"Full catering menus for parties and celebrations near Armentières and Lille — turnkey packages by Les P'tits Plats de Nonor.",
 		},
 		mariage: {
 			icon: 'heart',

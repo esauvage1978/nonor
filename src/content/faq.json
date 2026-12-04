@@ -1,5 +1,17 @@
 [
 	{
+		"id": "nonor",
+		"publie": true,
+		"question": {
+			"fr": "Pourquoi Nonor ?",
+			"en": "Why Nonor?"
+		},
+		"reponse": {
+			"fr": "Nonor, c’est le surnom d’Éléonore Lemaire. C’est elle qui cuisine derrière Les P’tits Plats de Nonor : des recettes faites maison, avec le même soin que pour sa propre table.",
+			"en": "Nonor is Éléonore Lemaire’s nickname. She is the cook behind Les P’tits Plats de Nonor — homemade recipes prepared with the same care she would for her own table."
+		}
+	},
+	{
 		"id": "devis",
 		"publie": true,
 		"question": {

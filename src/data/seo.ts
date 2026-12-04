@@ -1,7 +1,83 @@
 import type { Locale } from '../i18n/config';
+import { getRoutePath } from '../i18n/routes';
+import { getUi } from '../i18n/ui';
+import reglagesData from '../content/reglages.json';
 import { site } from './site';
 import { zoneCenter, zoneRadiusDeliveryKm, zoneRadiusWeddingKm } from './zone';
 import { getPrestations, type Prestation } from './prestations';
+
+function absoluteUrl(path: string, locale: Locale): string {
+	const base = locale === 'fr' ? `${site.url}/` : `${site.url}/en/`;
+	return path === getRoutePath('home', locale) ? base : new URL(path, site.url).href;
+}
+
+function sameAsFromReglages(): string[] {
+	const entry = reglagesData.find((r) => r.id === 'site');
+	if (!entry) return [];
+	const urls: string[] = [];
+	for (const key of ['googleAvisUrl', 'instagram', 'facebook'] as const) {
+		const value = entry[key]?.trim();
+		if (value) urls.push(value);
+	}
+	return urls;
+}
+
+export type BreadcrumbItem = { name: string; url: string };
+
+export function breadcrumbJsonLd(items: BreadcrumbItem[]) {
+	return {
+		'@context': 'https://schema.org',
+		'@type': 'BreadcrumbList',
+		itemListElement: items.map((item, index) => ({
+			'@type': 'ListItem',
+			position: index + 1,
+			name: item.name,
+			item: item.url,
+		})),
+	};
+}
+
+function homeBreadcrumb(locale: Locale): BreadcrumbItem {
+	const ui = getUi(locale);
+	return { name: ui.nav.home, url: absoluteUrl(getRoutePath('home', locale), locale) };
+}
+
+export function prestationsIndexBreadcrumbJsonLd(locale: Locale) {
+	const ui = getUi(locale);
+	return breadcrumbJsonLd([
+		homeBreadcrumb(locale),
+		{
+			name: ui.prestationsPage.title,
+			url: absoluteUrl(getRoutePath('prestations', locale), locale),
+		},
+	]);
+}
+
+export function prestationBreadcrumbJsonLd(locale: Locale, prestation: Prestation) {
+	const ui = getUi(locale);
+	const indexUrl = absoluteUrl(getRoutePath('prestations', locale), locale);
+	return breadcrumbJsonLd([
+		homeBreadcrumb(locale),
+		{ name: ui.prestationsPage.title, url: indexUrl },
+		{ name: prestation.title, url: new URL(prestation.href, site.url).href },
+	]);
+}
+
+export function zoneBreadcrumbJsonLd(locale: Locale) {
+	const ui = getUi(locale);
+	return breadcrumbJsonLd([
+		homeBreadcrumb(locale),
+		{ name: ui.zonePage.title, url: absoluteUrl(getRoutePath('zone', locale), locale) },
+	]);
+}
+
+export function contactBreadcrumbJsonLd(locale: Locale) {
+	const ui = getUi(locale);
+	return breadcrumbJsonLd([
+		homeBreadcrumb(locale),
+		{ name: ui.contactPage.title, url: absoluteUrl(getRoutePath('contact', locale), locale) },
+	]);
+}
 
 /**
  * Données structurées de l'entreprise (schema.org), uniquement à partir
@@ -10,7 +86,8 @@ import { getPrestations, type Prestation } from './prestations';
  */
 export function businessJsonLd(locale: Locale) {
 	const url = locale === 'fr' ? `${site.url}/` : `${site.url}/en/`;
-	return {
+	const sameAs = sameAsFromReglages();
+	const data: Record<string, unknown> = {
 		'@context': 'https://schema.org',
 		'@type': 'FoodEstablishment',
 		'@id': `${site.url}/#entreprise`,
@@ -56,6 +133,10 @@ export function businessJsonLd(locale: Locale) {
 			})),
 		},
 	};
+	if (sameAs.length > 0) {
+		data.sameAs = sameAs;
+	}
+	return data;
 }
 
 /**

@@ -1110,4 +1110,18 @@ export const zoneWeddingCities = [
 	{ name: 'Zuytpeene', lat: 50.7903, lng: 2.4217 },
 ] as const;
 
+/** Villes phares affichées sur la page zone (liste complète via carte, JSON et vérificateur). */
+export const zoneWeddingSpotlightCities = [
+	'Lille',
+	'Arras',
+	'Béthune',
+	'Douai',
+	'Valenciennes',
+	'Amiens',
+	'Lens',
+	'Saint-Omer',
+	'Dunkerque',
+	'Tourcoing',
+] as const;
+
 export const zoneDepartments = ['Nord (59)', 'Pas-de-Calais (62)', 'Somme (80)', 'Aisne (02)'] as const;

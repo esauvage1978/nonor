@@ -7,7 +7,7 @@ import { getRoutePath } from '../i18n/routes';
 import { getUi } from '../i18n/ui';
 import type { Prestation } from '../data/prestations';
 import { getPrestations } from '../data/prestations';
-import { serviceJsonLd } from '../data/seo';
+import { prestationBreadcrumbJsonLd, serviceJsonLd } from '../data/seo';
 import Icon from './Icon.astro';
 import BotanicalSeparator from './BotanicalSeparator.astro';
 
@@ -21,7 +21,10 @@ const ui = getUi(locale);
 const others = getPrestations(locale).filter((p) => p.id !== prestation.id);
 const contactHref = getRoutePath('contact', locale);
 const zoneHref = getRoutePath('zone', locale);
-const jsonLd = serviceJsonLd(locale, prestation, prestation.image?.src);
+const jsonLd = [
+	prestationBreadcrumbJsonLd(locale, prestation),
+	serviceJsonLd(locale, prestation, prestation.image?.src),
+];
 ---
 
 <Layout

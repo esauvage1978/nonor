@@ -13,8 +13,8 @@ export const site = {
 	phoneHref: 'tel:+33660593091',
 	activity: 'Traiteur événementiel, plats traiteur livrés à domicile, organisation événementielle',
 	developer: {
-		name: 'Emmanuel Sauvage',
-		url: 'https://emmanuelsauvage.fr',
+		name: 'SAUVTEK',
+		url: 'https://sauvtek.com',
 	},
 	hosting: {
 		name: '[Nom de l\'hébergeur à compléter]',

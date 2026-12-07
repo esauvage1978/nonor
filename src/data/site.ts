@@ -17,8 +17,10 @@ export const site = {
 		url: 'https://sauvtek.com',
 	},
 	hosting: {
-		name: '[Nom de l\'hébergeur à compléter]',
-		address: '[Adresse de l\'hébergeur à compléter]',
-		website: '[https://hebergeur.fr]',
+		name: 'o2switch (O2SWITCH, SAS au capital de 100 000 €)',
+		address: 'Chemin des Pardiaux, 63000 Clermont-Ferrand, France',
+		phone: '04 44 44 60 40',
+		phoneHref: 'tel:+33444446040',
+		website: 'https://www.o2switch.fr',
 	},
 } as const;

@@ -3,6 +3,7 @@ import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
 import { site } from '../../data/site';
+import { getSettings } from '../../lib/home';
 import BotanicalSeparator from '../BotanicalSeparator.astro';
 
 interface Props {
@@ -12,6 +13,8 @@ interface Props {
 const { locale } = Astro.props;
 const ui = getUi(locale);
 const cp = ui.contactPage;
+const settings = await getSettings();
+const googleAvisUrl = settings.googleAvisUrl?.trim();
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const status =
 	locale === 'fr'
@@ -62,6 +65,9 @@ const status =
 					<span>{cp.zoneValue}</span>
 				</div>
 			</div>
+			{googleAvisUrl && (
+				<a href={googleAvisUrl} class="btn btn--outline contact-info__review" target="_blank" rel="noopener">{cp.leaveGoogleReview}</a>
+			)}
 		</div>
 
 		<form class="contact-form" id="formulaire" name="contact" method="POST" action={`${base}envoyer-demande.php`}>
@@ -216,6 +222,10 @@ const status =
 	.contact-info__link {
 		font-size: 0.9rem;
 		color: var(--color-gray);
+	}
+
+	.contact-info__review {
+		margin-top: 1.75rem;
 	}
 
 	.contact-info__link {

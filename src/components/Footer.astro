@@ -22,6 +22,7 @@ const socials = [
 const prestationLinks = getFooterPrestationLinks(locale);
 const legalLinks = getLegalLinks(locale);
 const contactHref = getRoutePath('contact', locale);
+const googleAvisUrl = settings.googleAvisUrl?.trim();
 const year = new Date().getFullYear();
 ---
 
@@ -78,7 +79,12 @@ const year = new Date().getFullYear();
 			<p>
 				<a href={site.emailHref} class="footer__phone">{site.email}</a>
 			</p>
-			<a href={contactHref} class="footer__cta">{ui.footer.requestQuote}</a>
+			<div class="footer__actions">
+				<a href={contactHref} class="footer__cta">{ui.footer.requestQuote}</a>
+				{googleAvisUrl && (
+					<a href={googleAvisUrl} class="footer__cta" target="_blank" rel="noopener">{ui.footer.leaveGoogleReview}</a>
+				)}
+			</div>
 		</div>
 	</div>
 
@@ -200,6 +206,13 @@ const year = new Date().getFullYear();
 
 	.footer__contact p:last-of-type {
 		margin-bottom: 1rem;
+	}
+
+	.footer__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.75rem;
 	}
 
 	.footer__cta {

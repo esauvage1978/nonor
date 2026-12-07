@@ -31,6 +31,7 @@ export interface UiStrings {
 		prestations: string;
 		contact: string;
 		requestQuote: string;
+		leaveGoogleReview: string;
 		legalAria: string;
 		manageCookies: string;
 		rights: string;
@@ -169,6 +170,7 @@ export interface UiStrings {
 		prestationsList: string;
 		zoneLabel: string;
 		zoneValue: string;
+		leaveGoogleReview: string;
 		formName: string;
 		formEmail: string;
 		formPhone: string;
@@ -265,6 +267,7 @@ const fr: UiStrings = {
 		prestations: 'Prestations',
 		contact: 'Contact',
 		requestQuote: 'Demander un devis',
+		leaveGoogleReview: 'Laisser un avis Google',
 		legalAria: 'Informations légales',
 		manageCookies: 'Gérer les cookies',
 		rights: 'Tous droits réservés',
@@ -422,6 +425,7 @@ const fr: UiStrings = {
 		prestationsList: 'Petit déjeuner · Planches apéritives · Menus de fête · Mariages · Location de matériel',
 		zoneLabel: 'Zone',
 		zoneValue: 'Livraison à domicile & événements sur place',
+		leaveGoogleReview: 'Laisser un avis Google',
 		formName: 'Nom complet *',
 		formEmail: 'Email *',
 		formPhone: 'Téléphone',
@@ -520,6 +524,7 @@ const en: UiStrings = {
 		prestations: 'Services',
 		contact: 'Contact',
 		requestQuote: 'Request a quote',
+		leaveGoogleReview: 'Leave a Google review',
 		legalAria: 'Legal information',
 		manageCookies: 'Manage cookies',
 		rights: 'All rights reserved',
@@ -673,6 +678,7 @@ const en: UiStrings = {
 		prestationsList: 'Breakfast · Cheese boards · Party menus · Weddings · Equipment rental',
 		zoneLabel: 'Area',
 		zoneValue: 'Home delivery & on-site events',
+		leaveGoogleReview: 'Leave a Google review',
 		formName: 'Full name *',
 		formEmail: 'Email *',
 		formPhone: 'Phone',

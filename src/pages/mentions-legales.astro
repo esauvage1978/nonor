@@ -17,8 +17,8 @@ import { site } from '../data/site';
 		<li>Forme juridique : {site.legalForm}</li>
 		<li>Activité : {site.activity}</li>
 		<li>SIRET : {site.siret}</li>
-		<li>RCS : {site.rcs}</li>
-		<li>N° TVA intracommunautaire : {site.tva}</li>
+		{site.rcs && <li>RCS : {site.rcs}</li>}
+		<li>{site.tva}</li>
 		<li>Adresse : {site.address}</li>
 		<li>Email : <a href={site.emailHref}>{site.email}</a></li>
 		<li>Téléphone : <a href={site.phoneHref}>{site.phone}</a></li>

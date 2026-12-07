@@ -40,6 +40,7 @@ const t = fr
 			ended: 'Cette carte est terminée. Merci à toutes et à tous ! La prochaine carte saisonnière arrive bientôt.',
 			homemade: 'Tout est fait maison par Éléonore.',
 			ask: 'Une question sur un plat, une quantité, une allergie ? Écrivez-moi, je vous réponds personnellement.',
+			vatNote: site.tva,
 		}
 	: {
 			kicker: 'Christmas & New Year',
@@ -53,6 +54,7 @@ const t = fr
 			ended: 'This menu has ended. Thank you all! The next seasonal menu is coming soon.',
 			homemade: 'Everything is homemade by Éléonore.',
 			ask: 'A question about a dish, quantities or an allergy? Write to me and I will reply personally.',
+			vatNote: site.tva,
 		};
 ---
 
@@ -179,6 +181,7 @@ const t = fr
 				</section>
 			))
 		}
+		<p class="carte-vat">{t.vatNote}</p>
 	</div>
 </section>
 
@@ -425,6 +428,13 @@ const t = fr
 		justify-items: center;
 		gap: var(--space-5);
 		text-align: center;
+	}
+
+	.carte-vat {
+		font-size: 0.8125rem;
+		color: var(--color-gray);
+		text-align: center;
+		margin: 1.5rem 0 0;
 	}
 
 	.carte-flyer__title {

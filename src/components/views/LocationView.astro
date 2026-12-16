@@ -22,6 +22,7 @@ const page = ui.locationPage;
 const articles = await getLocationArticles();
 const groups = groupLocationArticles(articles, locale);
 const contactHref = getRoutePath('contact', locale);
+const cgvHref = getRoutePath('cgv', locale);
 const showProvisionalBanner = hasProvisionalPrices(articles);
 const zoomLabels =
 	locale === 'fr'
@@ -150,9 +151,9 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 													)}
 												</p>
 												{article.tarifNote && <p class="loc-card__alt-price">{article.tarifNote[locale]}</p>}
-												{article.caution !== null && (
+												{article.caution !== undefined && (
 													<p class="loc-card__deposit">
-														{page.deposit} : {priceFormat.format(article.caution)}
+														{page.deposit}{locale === 'fr' ? ' : ' : ': '}{article.caution === null ? page.depositForthcoming : priceFormat.format(article.caution)}
 													</p>
 												)}
 												<div class="loc-card__qty">
@@ -226,6 +227,17 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		<a class="btn btn--small" data-quote-link href={`${contactHref}?prestation=location-materiel#formulaire`}>
 			{page.requestQuote}
 		</a>
+	</div>
+</section>
+
+<section class="loc-terms" aria-labelledby="loc-terms-title">
+	<div class="container">
+		<div class="loc-terms__box">
+			<h2 class="loc-terms__title" id="loc-terms-title">{page.termsTitle}</h2>
+			<p class="loc-terms__text">
+				{page.termsText}<a href={`${cgvHref}#casse-perte-caution`}>{page.termsLink}</a>.
+			</p>
+		</div>
 	</div>
 </section>
 
@@ -525,6 +537,36 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		text-transform: none;
 		letter-spacing: 0;
 		font-weight: 500;
+	}
+
+	.loc-terms {
+		padding: 0 0 3.5rem;
+	}
+
+	.loc-terms__box {
+		max-width: 48rem;
+		padding: 1rem 1.25rem;
+		border: 1px solid var(--color-gold-soft);
+		background: var(--color-sand, #f3eee6);
+	}
+
+	.loc-terms__title {
+		font-family: var(--font-serif);
+		font-size: 1.05rem;
+		margin: 0 0 0.35rem;
+	}
+
+	.loc-terms__text {
+		margin: 0;
+		font-size: 0.9rem;
+		line-height: 1.6;
+		color: var(--color-ink-soft);
+	}
+
+	.loc-terms__text a {
+		color: var(--color-gold-text);
+		text-decoration: underline;
+		text-underline-offset: 2px;
 	}
 
 	.loc-card__qty {

@@ -212,6 +212,10 @@ export interface UiStrings {
 		indicativeNote: string;
 		provisionalNote: string;
 		deposit: string;
+		depositForthcoming: string;
+		termsTitle: string;
+		termsText: string;
+		termsLink: string;
 		requestQuote: string;
 		teaserKicker: string;
 		teaserTitle: string;
@@ -469,6 +473,10 @@ const fr: UiStrings = {
 		indicativeNote: 'Total indicatif, devis définitif sur demande. TVA non applicable, art. 293 B du CGI.',
 		provisionalNote: 'Prix provisoires, à titre indicatif.',
 		deposit: 'Caution',
+		depositForthcoming: 'montant à venir',
+		termsTitle: 'Conditions de location',
+		termsText: 'Casse, perte, caution et conditions de retour du matériel : voir l’',
+		termsLink: 'article « Casse, perte et caution » des CGV',
 		requestQuote: 'Demander un devis',
 		teaserKicker: 'En complément',
 		teaserTitle: 'Location de matériel',
@@ -722,6 +730,10 @@ const en: UiStrings = {
 		indicativeNote: 'Indicative total, final quote on request. TVA non applicable, art. 293 B du CGI.',
 		provisionalNote: 'Provisional prices, for guidance only.',
 		deposit: 'Deposit',
+		depositForthcoming: 'amount to be confirmed',
+		termsTitle: 'Rental conditions',
+		termsText: 'Breakage, loss, deposit and return conditions for the equipment: see ',
+		termsLink: 'the “Breakage, loss and deposit” section of the terms of sale',
 		requestQuote: 'Request a quote',
 		teaserKicker: 'In addition',
 		teaserTitle: 'Equipment rental',

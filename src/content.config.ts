@@ -234,8 +234,11 @@ const location = defineCollection({
 		/** Tarif à l'unité (TVA non applicable, art. 293 B du CGI) ; null = « prix à venir » */
 		prix: z.number().nonnegative().nullable(),
 		prixProvisoire: z.boolean().default(false),
-		/** Caution unitaire ; null = non communiquée (ne pas inventer) */
-		caution: z.number().nonnegative().nullable(),
+		/**
+		 * Caution de l'article (facultative) : absente = pas de caution ;
+		 * null = caution demandée, montant à venir ; nombre = « Caution : XX € ».
+		 */
+		caution: z.number().nonnegative().nullable().optional(),
 		/** Quantité maximale louable ; null = pas de plafond communiqué */
 		quantiteMax: z.number().int().positive().nullable(),
 		/** Nom de fichier dans src/assets/location/ ; vide = icône Lucide */

@@ -20,7 +20,6 @@
 		},
 		"prix": 0.35,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "verre-vin.webp",
 		"imageAlt": {
@@ -50,7 +49,6 @@
 		},
 		"prix": 0.35,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "verre-eau.webp",
 		"imageAlt": {
@@ -80,7 +78,6 @@
 		},
 		"prix": 0.35,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "flute.webp",
 		"imageAlt": {
@@ -110,7 +107,6 @@
 		},
 		"prix": 0.5,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "verre-mojito.webp",
 		"imageAlt": {
@@ -140,7 +136,6 @@
 		},
 		"prix": 0.5,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "assiette-petite.webp",
 		"imageAlt": {
@@ -170,7 +165,6 @@
 		},
 		"prix": 0.5,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "assiette-grande.webp",
 		"imageAlt": {
@@ -200,7 +194,6 @@
 		},
 		"prix": 0.5,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "assiette-creuse.webp",
 		"imageAlt": {
@@ -230,7 +223,6 @@
 		},
 		"prix": 1.0,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "saladier.webp",
 		"imageAlt": {
@@ -260,7 +252,6 @@
 		},
 		"prix": 0.8,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "couverts.webp",
 		"imageAlt": {
@@ -320,7 +311,6 @@
 		},
 		"prix": 2,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "support-fontaine.webp",
 		"imageAlt": {
@@ -470,7 +460,6 @@
 		},
 		"prix": 20,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "supports-buffet.webp",
 		"imageAlt": {
@@ -500,7 +489,6 @@
 		},
 		"prix": 8,
 		"prixProvisoire": false,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "mange-debout.webp",
 		"imageAlt": {
@@ -624,7 +612,6 @@
 		},
 		"prix": 2.5,
 		"prixProvisoire": true,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "housse-chaise.png",
 		"imageAlt": {
@@ -654,7 +641,6 @@
 		},
 		"prix": 10,
 		"prixProvisoire": true,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "nappe.png",
 		"imageAlt": {
@@ -684,7 +670,6 @@
 		},
 		"prix": 1,
 		"prixProvisoire": true,
-		"caution": null,
 		"quantiteMax": null,
 		"image": "serviette.png",
 		"imageAlt": {
@@ -692,5 +677,65 @@
 			"en": "Fabric table napkin"
 		},
 		"icone": "napkin"
+	},
+	{
+		"id": "machine-pop-corn",
+		"ordre": 24,
+		"categorie": {
+			"fr": "Animation",
+			"en": "Entertainment"
+		},
+		"nom": {
+			"fr": "Machine à pop-corn",
+			"en": "Popcorn machine"
+		},
+		"description": {
+			"fr": "Machine à pop-corn de comptoir à parois vitrées, avec cuve chauffante et éclairage intérieur. Environ 48 gobelets par fournée.",
+			"en": "Countertop popcorn machine with glass walls, heating kettle and interior light. About 48 cups per batch."
+		},
+		"unite": {
+			"fr": "week-end",
+			"en": "weekend"
+		},
+		"prix": null,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "machine-pop-corn.webp",
+		"imageAlt": {
+			"fr": "Machine à pop-corn de comptoir noire à parois vitrées, remplie de pop-corn",
+			"en": "Black countertop popcorn machine with glass walls, filled with popcorn"
+		},
+		"icone": "table"
+	},
+	{
+		"id": "machine-barbe-a-papa",
+		"ordre": 25,
+		"categorie": {
+			"fr": "Animation",
+			"en": "Entertainment"
+		},
+		"nom": {
+			"fr": "Machine à barbe à papa",
+			"en": "Candy floss machine"
+		},
+		"description": {
+			"fr": "Machine à barbe à papa avec cuve en inox de 52 cm et coupole transparente. Idéale pour animer un anniversaire ou une réception.",
+			"en": "Candy floss machine with a 52 cm stainless steel bowl and a transparent dome. Ideal for a birthday party or reception."
+		},
+		"unite": {
+			"fr": "week-end",
+			"en": "weekend"
+		},
+		"prix": null,
+		"prixProvisoire": true,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "machine-barbe-a-papa.webp",
+		"imageAlt": {
+			"fr": "Machine à barbe à papa rouge avec cuve en inox et coupole transparente",
+			"en": "Red candy floss machine with stainless steel bowl and transparent dome"
+		},
+		"icone": "table"
 	}
 ]

@@ -12,7 +12,7 @@ export type LocationArticle = {
 	unite: { fr: string; en: string };
 	prix: number | null;
 	prixProvisoire: boolean;
-	caution: number | null;
+	caution?: number | null;
 	quantiteMax: number | null;
 	image: string;
 	imageAlt?: { fr: string; en: string };

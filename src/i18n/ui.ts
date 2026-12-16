@@ -214,6 +214,7 @@ export interface UiStrings {
 		deposit: string;
 		depositForthcoming: string;
 		termsTitle: string;
+		termsReturn: string;
 		termsText: string;
 		termsLink: string;
 		requestQuote: string;
@@ -475,6 +476,7 @@ const fr: UiStrings = {
 		deposit: 'Caution',
 		depositForthcoming: 'montant à venir',
 		termsTitle: 'Conditions de location',
+		termsReturn: 'Pas besoin de laver : la vaisselle et les verres se rendent sales. Merci simplement de vider les verres, de débarrasser la vaisselle de tout reste alimentaire et de secouer le linge avant de le rendre.',
 		termsText: 'Casse, perte, caution et conditions de retour du matériel : voir l’',
 		termsLink: 'article « Casse, perte et caution » des CGV',
 		requestQuote: 'Demander un devis',
@@ -732,6 +734,7 @@ const en: UiStrings = {
 		deposit: 'Deposit',
 		depositForthcoming: 'amount to be confirmed',
 		termsTitle: 'Rental conditions',
+		termsReturn: 'No need to wash: tableware and glasses are returned dirty. Please simply empty the glasses, clear the tableware of any food leftovers and shake out the linen before returning it.',
 		termsText: 'Breakage, loss, deposit and return conditions for the equipment: see ',
 		termsLink: 'the “Breakage, loss and deposit” section of the terms of sale',
 		requestQuote: 'Request a quote',

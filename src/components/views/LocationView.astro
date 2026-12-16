@@ -234,6 +234,7 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 	<div class="container">
 		<div class="loc-terms__box">
 			<h2 class="loc-terms__title" id="loc-terms-title">{page.termsTitle}</h2>
+			<p class="loc-terms__text loc-terms__limit"><strong>{page.termsLimit}</strong></p>
 			<p class="loc-terms__text loc-terms__return">{page.termsReturn}</p>
 			<p class="loc-terms__text">
 				{page.termsText}<a href={`${cgvHref}#casse-perte-caution`}>{page.termsLink}</a>.
@@ -555,6 +556,11 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		font-family: var(--font-serif);
 		font-size: 1.05rem;
 		margin: 0 0 0.35rem;
+	}
+
+	.loc-terms__limit {
+		margin-bottom: 0.5rem;
+		color: var(--color-ink, inherit);
 	}
 
 	.loc-terms__return {

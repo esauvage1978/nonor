@@ -1,0 +1,768 @@
+---
+import { Image } from 'astro:assets';
+import type { Locale } from '../../i18n/config';
+import { getRoutePath } from '../../i18n/routes';
+import { site } from '../../data/site';
+import { carteAnnuelle as carte } from '../../data/carte-annuelle';
+import { getIllustration } from '../../lib/media';
+import BotanicalSeparator from '../BotanicalSeparator.astro';
+import Icon from '../Icon.astro';
+import couverture from '../../assets/cartes/carte-annuelle-2026-couverture.webp';
+
+interface Props {
+	locale: Locale;
+}
+
+type L = { readonly fr: string; readonly en: string };
+type Item = { nom: L; prix: string | null; prixTexte?: L; detail?: L; unite?: L };
+
+const { locale } = Astro.props;
+const fr = locale === 'fr';
+const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
+const pdfHref = `${base}${carte.pdf.replace(/^\//, '')}`;
+const contactHref = `${getRoutePath('contact', locale)}?prestation=menus#formulaire`;
+const finAnneeHref = getRoutePath('carte-fin-annee', locale);
+const sprig = getIllustration('romarin');
+/** Prix stockés au format français (« 6,50 €/pers ») ; adaptés à l'anglais (« €6.50/person »). */
+function px(s: string | null | undefined): string {
+	if (!s) return '';
+	if (fr) return s;
+	return s
+		.replace(/(\d+)(?:,(\d+))?\s?€/g, (_m, a: string, b?: string) => `€${a}${b ? '.' + b : ''}`)
+		.replace(/\/pers\b/g, '/person');
+}
+
+const sections = carte.sections as readonly any[];
+
+const t = fr
+	? {
+			kicker: "Toute l'année",
+			download: 'Télécharger la carte (PDF)',
+			downloadHint: 'PDF A4, 4 pages',
+			quote: 'Demander un devis',
+			call: 'Appeler Nonor',
+			nav: 'Rubriques de la carte',
+			new: 'Nouveauté',
+			formule: 'Formule à',
+			pdfTitle: 'La carte à emporter',
+			pdfText: 'Téléchargez ou imprimez la carte annuelle complète au format PDF.',
+			ask: 'Une question sur un plat, une quantité, une allergie ? Écrivez-moi, je vous réponds personnellement.',
+			finAnnee: "Voir aussi la carte de fin d'année",
+			vat: site.tva,
+		}
+	: {
+			kicker: 'All year round',
+			download: 'Download the menu (PDF)',
+			downloadHint: 'A4 PDF, 4 pages',
+			quote: 'Request a quote',
+			call: 'Call Nonor',
+			nav: 'Menu sections',
+			new: 'New',
+			formule: 'Menu at',
+			pdfTitle: 'Take the menu with you',
+			pdfText: 'Download or print the full annual menu as a PDF.',
+			ask: 'A question about a dish, quantities or an allergy? Write to me and I will reply personally.',
+			finAnnee: 'See also the year-end menu',
+			vat: site.tva,
+		};
+---
+
+<section class="page-hero ca-hero">
+	<div class="container">
+		<p class="section-subtitle">{t.kicker}</p>
+		<h1 class="section-title">{carte.titreAffiche[locale]}</h1>
+		<BotanicalSeparator size="small" />
+		<p class="ca-hero__validity">{carte.validite[locale]}</p>
+		<p class="page-hero__intro">{carte.intro[locale]}</p>
+		<div class="ca-hero__actions">
+			<a href={pdfHref} download="carte-nonor-2026.pdf" class="btn">
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+				<span>{t.download}</span>
+			</a>
+			<a href={contactHref} class="btn btn--outline">{t.quote}</a>
+		</div>
+	</div>
+</section>
+
+<nav class="ca-nav" aria-label={t.nav}>
+	<div class="container">
+		<ul>
+			{sections.map((s) => <li><a href={`#ca-${s.id}`}>{s.titre[locale]}</a></li>)}
+		</ul>
+	</div>
+</nav>
+
+<section class="section section--sand ca-menu">
+	<div class="container ca-menu__inner">
+		<img src={sprig.src} width={sprig.width} height={sprig.height} alt="" class="ca-menu__art" loading="lazy" aria-hidden="true" />
+		{
+			sections.map((s) => (
+				<section class="ca-section" id={`ca-${s.id}`} aria-labelledby={`ca-${s.id}-title`}>
+					<header class="ca-section__head">
+						<h2 id={`ca-${s.id}-title`} class="ca-section__title">
+							{s.titre[locale]}
+							{s.titreSuite && <span class="ca-section__suite"> {s.titreSuite[locale]}</span>}
+						</h2>
+						{s.nouveaute && <span class="ca-badge">{t.new}</span>}
+					</header>
+
+					{s.type === 'liste' && (
+						<ul class:list={['ca-items', { 'ca-items--cols': s.colonnes === 2 }]}>
+							{(s.items as Item[]).map((it) => (
+								<li class="ca-item">
+									<div class="ca-item__name">
+										<span>{it.nom[locale]}</span>
+										{it.detail && <span class="ca-item__detail">{it.detail[locale]}</span>}
+									</div>
+									<span class="ca-item__dots" aria-hidden="true" />
+									<span class:list={['ca-item__price', { 'ca-item__price--text': !it.prix }]}>
+										{it.prix ? px(it.prix) : it.prixTexte?.[locale]}
+										{it.unite && <span class="ca-item__unit"> {it.unite[locale]}</span>}
+									</span>
+								</li>
+							))}
+						</ul>
+					)}
+					{s.type === 'liste' && s.id === 'crudites' && <p class="ca-note">{s.note[locale]}</p>}
+					{s.type === 'liste' && s.id === 'salades' && <p class="ca-note">{s.note[locale]}</p>}
+
+					{s.sousBloc && (
+						<div class="ca-sub">
+							<p class="ca-sub__title">
+								{s.sousBloc.titre[locale]} <span class="ca-sub__price">— {px(s.sousBloc.prix)}</span>
+							</p>
+							<ul class="ca-items">
+								{(s.sousBloc.items as Item[]).map((it) => (
+									<li class="ca-item">
+										<div class="ca-item__name">
+											<span>{it.nom[locale]}</span>
+											{it.detail && <span class="ca-item__detail">{it.detail[locale]}</span>}
+										</div>
+									</li>
+								))}
+							</ul>
+						</div>
+					)}
+					{s.encart && <p class="ca-encart">{s.encart[locale]}</p>}
+
+					{s.type === 'texte' && (
+						<div class="ca-feature">
+							<p>{s.texte[locale]}</p>
+							<p class="ca-feature__price">{px(s.prixTexte[locale])}</p>
+						</div>
+					)}
+
+					{s.type === 'formule' && s.id === 'petit-dejeuner' && (
+						<div class="ca-formules">
+							{s.formules.map((f: any) => (
+								<div class="ca-formule">
+									<p class="ca-formule__head">
+										<span class="ca-formule__name">{f.titre[locale]}</span>
+										<span class="ca-formule__price">{px(f.prix)}</span>
+									</p>
+									<ul class="ca-chips">{f.liste.map((x: L) => <li>{x[locale]}</li>)}</ul>
+								</div>
+							))}
+							<div class="ca-formule ca-formule--option">
+								<p class="ca-formule__head">
+									<span class="ca-formule__name">{s.option.titre[locale]}</span>
+									<span class="ca-formule__price">{px(s.option.prix)}</span>
+								</p>
+								<ul class="ca-chips">{s.option.liste.map((x: L) => <li>{x[locale]}</li>)}</ul>
+							</div>
+						</div>
+					)}
+
+					{s.type === 'formule' && s.id === 'plat-chaud' && (
+						<div class="ca-formules">
+							<p class="ca-feature__price ca-feature__price--left">{px(s.prixTexte[locale])}</p>
+							<p class="ca-formule__name">{s.choixTitre[locale]}</p>
+							<ul class="ca-chips">{s.choix.map((x: L) => <li>{x[locale]}</li>)}</ul>
+							<p class="ca-accompagnement">{s.accompagnement[locale]}</p>
+						</div>
+					)}
+
+					{s.type === 'buffets' && (
+						<>
+							<p class="ca-section__note">{s.note[locale]}</p>
+							<div class="ca-buffets">
+								{s.formules.map((f: any) => (
+									<article class="ca-buffet">
+										<p class="ca-buffet__label">{t.formule}</p>
+										<p class="ca-buffet__price">{px(f.prix)}</p>
+										<ul>{f.lignes.map((x: L) => <li>{x[locale]}</li>)}</ul>
+									</article>
+								))}
+							</div>
+							<p class="ca-buffets__text">{s.texte[locale]}</p>
+							<p class="ca-note ca-note--center">{s.noteBas[locale]}</p>
+						</>
+					)}
+				</section>
+			))
+		}
+		<p class="ca-vat">{t.vat}</p>
+	</div>
+</section>
+
+<section class="section ca-pdf" aria-labelledby="ca-pdf-title">
+	<div class="container ca-pdf__inner">
+		<a href={pdfHref} download="carte-nonor-2026.pdf" class="ca-pdf__thumb">
+			<Image src={couverture} alt={fr ? 'Première page de la carte annuelle 2026 en PDF' : 'First page of the 2026 annual menu PDF'} widths={[240, 480]} sizes="240px" />
+		</a>
+		<div class="ca-pdf__text">
+			<h2 id="ca-pdf-title" class="ca-pdf__title">{t.pdfTitle}</h2>
+			<p>{t.pdfText}</p>
+			<a href={pdfHref} download="carte-nonor-2026.pdf" class="btn">{t.download}</a>
+			<p class="ca-pdf__hint">{t.downloadHint}</p>
+			<a href={finAnneeHref} class="ca-pdf__link">{t.finAnnee} →</a>
+		</div>
+	</div>
+</section>
+
+<section class="section section--night ca-cta">
+	<div class="container ca-cta__inner">
+		<p class="ca-cta__text">{t.ask}</p>
+		<div class="ca-cta__actions">
+			<a href={contactHref} class="btn btn--light">{t.quote}</a>
+			<a href={site.phoneHref} class="btn btn--outline-light">
+				<Icon name="phone" size={18} inheritColor />
+				<span>{site.phone}</span>
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		padding: 5rem 0 3rem;
+		background-color: var(--color-cream);
+		text-align: center;
+	}
+
+	.page-hero__intro {
+		max-width: 42rem;
+		margin: 1.25rem auto 0;
+		font-size: var(--text-lg);
+		line-height: 1.7;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-hero__validity {
+		display: inline-block;
+		margin: 1.25rem 0 0;
+		padding: 0.35rem 1rem;
+		border: 1px solid var(--color-gold);
+		border-radius: 999px;
+		font-size: var(--text-sm);
+		letter-spacing: 0.04em;
+		color: var(--color-gold-text);
+		background: var(--color-sand);
+	}
+
+	.ca-hero__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-3, 0.75rem);
+		margin-top: 2rem;
+	}
+
+	.ca-hero__actions .btn,
+	.ca-pdf .btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.ca-nav {
+		position: sticky;
+		top: var(--header-height-compact, 72px);
+		z-index: 5;
+		background: rgba(249, 247, 242, 0.96);
+		border-block: 1px solid var(--color-line);
+		backdrop-filter: blur(6px);
+	}
+
+	.ca-nav ul {
+		list-style: none;
+		margin: 0;
+		padding: 0.6rem 0;
+		display: flex;
+		gap: 0.5rem;
+		overflow-x: auto;
+		scrollbar-width: thin;
+		justify-content: flex-start;
+	}
+
+	@media (min-width: 1100px) {
+		.ca-nav ul {
+			justify-content: center;
+			flex-wrap: wrap;
+		}
+	}
+
+	.ca-nav a {
+		display: inline-block;
+		white-space: nowrap;
+		padding: 0.4rem 0.9rem;
+		border-radius: 999px;
+		border: 1px solid var(--color-gold-soft);
+		background: #fff;
+		font-size: var(--text-sm);
+		color: var(--color-ink);
+		text-decoration: none;
+		transition: background-color 0.25s ease, color 0.25s ease;
+	}
+
+	.ca-nav a:hover,
+	.ca-nav a:focus-visible {
+		background: var(--color-gold-button);
+		color: #fff;
+	}
+
+	.ca-menu {
+		scroll-margin-top: 8rem;
+	}
+
+	.ca-menu__inner {
+		position: relative;
+		max-width: 60rem;
+		display: grid;
+		gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+	}
+
+	.ca-menu__art {
+		position: absolute;
+		top: -2.5rem;
+		right: 0;
+		width: clamp(60px, 8vw, 100px);
+		height: auto;
+		opacity: 0.55;
+		pointer-events: none;
+	}
+
+	.ca-section {
+		scroll-margin-top: calc(var(--header-height-compact, 72px) + 4.5rem);
+		padding: clamp(1.25rem, 1rem + 1.5vw, 2.25rem) clamp(1rem, 0.5rem + 2.5vw, 2.75rem) clamp(1.5rem, 1rem + 1.5vw, 2.5rem);
+		background: var(--color-cream);
+		border: 1px solid var(--color-gold-soft);
+		border-radius: var(--radius-md);
+		box-shadow: var(--shadow-soft);
+	}
+
+	.ca-section__head {
+		position: relative;
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		margin-bottom: 1.25rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--color-gold);
+		text-align: center;
+	}
+
+	.ca-section__title {
+		margin: 0;
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-size: clamp(2.2rem, 1.6rem + 2.2vw, 3.2rem);
+		line-height: 1.2;
+		color: var(--color-gold-text);
+	}
+
+	.ca-section__suite {
+		font-family: var(--font-script);
+		font-size: 0.75em;
+	}
+
+	.ca-badge {
+		padding: 0.2rem 0.8rem;
+		border-radius: 999px;
+		background: var(--color-gold);
+		color: #fff;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.ca-section__note {
+		margin: -0.5rem 0 1rem;
+		text-align: center;
+		font-style: italic;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-items {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.ca-item {
+		display: flex;
+		align-items: baseline;
+		gap: 0.6rem;
+		padding: 0.6rem 0;
+		border-bottom: 1px dashed rgba(197, 160, 112, 0.55);
+	}
+
+	.ca-item:last-child {
+		border-bottom: 0;
+	}
+
+	.ca-item__name {
+		display: flex;
+		flex-direction: column;
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+		color: var(--color-ink);
+	}
+
+	.ca-item__detail {
+		margin-top: 0.15rem;
+		font-family: var(--font-sans);
+		font-size: var(--text-sm);
+		line-height: 1.55;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-item__dots {
+		flex: 1 1 2rem;
+		min-width: 1.5rem;
+		border-bottom: 1px dotted rgba(92, 58, 30, 0.35);
+		transform: translateY(-0.3em);
+	}
+
+	.ca-item__price {
+		flex: 0 0 auto;
+		font-weight: 800;
+		font-size: var(--text-lg);
+		color: var(--color-gold-text);
+		text-align: right;
+		white-space: nowrap;
+	}
+
+	.ca-item__price :global(span),
+	.ca-item__price {
+		white-space: nowrap;
+	}
+
+	.ca-item__price--text {
+		font-weight: 700;
+		font-size: var(--text-base);
+		font-style: italic;
+	}
+
+	.ca-item__unit {
+		font-weight: 600;
+		font-size: var(--text-sm);
+	}
+
+	@media (min-width: 768px) {
+		.ca-items--cols {
+			display: grid;
+			grid-template-columns: 1fr 1fr;
+			column-gap: 3rem;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.ca-item {
+			flex-wrap: wrap;
+		}
+
+		.ca-item__dots {
+			display: none;
+		}
+
+		.ca-item__name {
+			flex: 1 1 60%;
+		}
+
+		.ca-item__price {
+			margin-left: auto;
+		}
+	}
+
+	.ca-note {
+		margin: 0.9rem 0 0;
+		font-size: var(--text-sm);
+		font-style: italic;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-note--center {
+		text-align: center;
+	}
+
+	.ca-sub {
+		margin-top: 1.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--color-gold-soft);
+	}
+
+	.ca-sub__title {
+		margin: 0 0 0.5rem;
+		font-weight: 800;
+		color: var(--color-gold-text);
+	}
+
+	.ca-encart {
+		margin: 1.5rem 0 0;
+		padding: 1rem 1.25rem;
+		border-radius: var(--radius-sm);
+		background: var(--color-sand);
+		text-align: center;
+		line-height: 1.6;
+		color: var(--color-ink);
+	}
+
+	.ca-feature {
+		padding: 1.25rem 1.5rem;
+		border-radius: var(--radius-sm);
+		background: var(--color-sand);
+		text-align: center;
+	}
+
+	.ca-feature p {
+		margin: 0;
+		line-height: 1.75;
+		color: var(--color-ink);
+	}
+
+	.ca-feature__price {
+		margin-top: 1rem !important;
+		font-family: var(--font-serif);
+		font-size: var(--text-xl);
+		color: var(--color-gold-text) !important;
+	}
+
+	.ca-feature__price--left {
+		margin: 0 0 1rem !important;
+	}
+
+	.ca-formules {
+		display: grid;
+		gap: 1.25rem;
+	}
+
+	.ca-formule {
+		padding: 1.1rem 1.25rem;
+		border: 1px solid var(--color-gold-soft);
+		border-radius: var(--radius-sm);
+		background: #fff;
+	}
+
+	.ca-formule--option {
+		background: var(--color-sand);
+	}
+
+	.ca-formule__head {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 0.5rem 1rem;
+		margin: 0 0 0.75rem;
+	}
+
+	.ca-formule__name {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: var(--text-lg);
+		color: var(--color-ink);
+	}
+
+	.ca-formule__price {
+		font-weight: 800;
+		font-size: var(--text-lg);
+		color: var(--color-gold-text);
+	}
+
+	.ca-chips {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem;
+	}
+
+	.ca-chips li {
+		padding: 0.25rem 0.75rem;
+		border-radius: 999px;
+		background: var(--color-sand);
+		border: 1px solid var(--color-gold-soft);
+		font-size: var(--text-sm);
+		color: var(--color-ink);
+	}
+
+	.ca-formule--option .ca-chips li {
+		background: #fff;
+	}
+
+	.ca-accompagnement {
+		margin: 0;
+		font-style: italic;
+		line-height: 1.6;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-buffets {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+	}
+
+	@media (min-width: 1100px) {
+		.ca-buffets {
+			grid-template-columns: repeat(5, 1fr);
+		}
+	}
+
+	.ca-buffet {
+		display: flex;
+		flex-direction: column;
+		padding: 1.25rem 1rem 1.4rem;
+		text-align: center;
+		background: #fff;
+		border: 1px solid var(--color-gold);
+		border-radius: var(--radius-md);
+	}
+
+	.ca-buffet__label {
+		margin: 0;
+		font-size: var(--text-xs);
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-buffet__price {
+		margin: 0.15rem 0 0.9rem;
+		padding-bottom: 0.6rem;
+		border-bottom: 1px solid var(--color-gold);
+		font-family: var(--font-serif);
+		font-size: 2.2rem;
+		line-height: 1.1;
+		color: var(--color-gold-text);
+	}
+
+	.ca-buffet ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: grid;
+		gap: 0.3rem;
+		font-size: var(--text-sm);
+		line-height: 1.45;
+		color: var(--color-ink);
+	}
+
+	.ca-buffets__text {
+		margin: 1.5rem auto 0;
+		max-width: 44rem;
+		text-align: center;
+		line-height: 1.7;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-vat {
+		margin: 0;
+		text-align: center;
+		font-size: 0.8125rem;
+		color: var(--color-gray);
+	}
+
+	.ca-pdf__inner {
+		display: grid;
+		gap: 2rem;
+		justify-items: center;
+		align-items: center;
+		text-align: center;
+	}
+
+	@media (min-width: 768px) {
+		.ca-pdf__inner {
+			grid-template-columns: auto 1fr;
+			justify-content: center;
+			text-align: left;
+			max-width: 52rem;
+		}
+	}
+
+	.ca-pdf__thumb img {
+		width: 240px;
+		height: auto;
+		border: 1px solid var(--color-gold-soft);
+		border-radius: var(--radius-sm);
+		box-shadow: 0 18px 40px rgba(42, 36, 32, 0.18);
+	}
+
+	.ca-pdf__title {
+		margin: 0 0 0.75rem;
+		font-family: var(--font-script);
+		font-weight: 400;
+		font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem);
+		color: var(--color-ink);
+	}
+
+	.ca-pdf__text p {
+		margin: 0 0 1.25rem;
+		line-height: 1.7;
+		color: var(--color-ink-soft);
+	}
+
+	.ca-pdf__hint {
+		margin: 0.6rem 0 1rem !important;
+		font-size: var(--text-xs);
+	}
+
+	.ca-pdf__link {
+		color: var(--color-gold-text);
+		font-weight: 700;
+	}
+
+	.ca-cta__inner {
+		display: grid;
+		justify-items: center;
+		gap: var(--space-5, 1.5rem);
+		text-align: center;
+	}
+
+	.ca-cta__text {
+		max-width: 38rem;
+		margin: 0;
+		font-size: var(--text-lg);
+		color: rgba(250, 248, 245, 0.88);
+	}
+
+	.ca-cta__actions {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: var(--space-3, 0.75rem);
+	}
+
+	@media (max-width: 767px) {
+		.page-hero {
+			padding: 3.5rem 0 2rem;
+		}
+	}
+
+	@media (max-width: 479px) {
+		.ca-hero__actions .btn,
+		.ca-cta__actions .btn {
+			width: 100%;
+			justify-content: center;
+		}
+
+		.ca-menu__art {
+			display: none;
+		}
+	}
+</style>

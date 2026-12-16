@@ -27,7 +27,8 @@ function isActive(href: string) {
 	if (normalizedHref === '/' || normalizedHref === '/en') {
 		return currentPath === normalizedHref;
 	}
-	return currentPath.startsWith(normalizedHref);
+	// Comparaison par segment : « /carte/ » ne doit pas être actif sur « /carte-fin-annee/ ».
+	return currentPath === normalizedHref || currentPath.startsWith(`${normalizedHref}/`);
 }
 ---
 

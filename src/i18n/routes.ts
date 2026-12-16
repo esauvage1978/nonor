@@ -6,6 +6,7 @@ export type RouteId =
 	| 'contact'
 	| 'zone'
 	| 'carte-fin-annee'
+	| 'carte-annuelle'
 	| 'location-materiel'
 	| 'prestation-petit-dejeuner'
 	| 'prestation-planches'
@@ -23,6 +24,7 @@ export const routes: Record<RouteId, Record<Locale, string>> = {
 	contact: { fr: '/contact/', en: '/en/contact/' },
 	zone: { fr: '/zone-de-livraison/', en: '/en/delivery-area/' },
 	'carte-fin-annee': { fr: '/carte-fin-annee/', en: '/en/year-end-menu/' },
+	'carte-annuelle': { fr: '/carte/', en: '/en/menu/' },
 	'location-materiel': { fr: '/location-materiel/', en: '/en/equipment-rental/' },
 	'prestation-petit-dejeuner': {
 		fr: '/prestations/petit-dejeuner/',

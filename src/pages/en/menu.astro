@@ -1,0 +1,38 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CarteAnnuelleView from '../../components/views/CarteAnnuelleView.astro';
+import { carteAnnuelle } from '../../data/carte-annuelle';
+import { site } from '../../data/site';
+import { getRoutePath } from '../../i18n/routes';
+
+const locale = 'en';
+const fr = locale === 'fr';
+const title = fr
+	? "Carte annuelle 2026 et tarifs traiteur | Les P'tits Plats de Nonor"
+	: "2026 annual catering menu and prices | Les P'tits Plats de Nonor";
+const description = fr
+	? "Carte annuelle 2026 de Nonor, traiteur à Erquinghem-Lys : apéritifs dès 0,95 €, pains surprise, salades, petit déjeuner, plats chauds et buffets froids dès 16 €/pers. PDF à télécharger."
+	: "Nonor's 2026 annual menu, caterer in Erquinghem-Lys: aperitifs from €0.95, surprise loaves, salads, breakfast, hot dishes and cold buffets from €16 per person. Downloadable PDF.";
+
+const url = `${site.url}${getRoutePath('carte-annuelle', locale)}`;
+const jsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Menu',
+	name: `${carteAnnuelle.titreAffiche[locale]} — ${carteAnnuelle.titre[locale]}`,
+	description: carteAnnuelle.validite[locale],
+	url,
+	inLanguage: locale,
+	provider: { '@id': `${site.url}/#entreprise`, '@type': 'FoodEstablishment', name: site.name },
+	hasMenuSection: carteAnnuelle.sections.map((s) => ({ '@type': 'MenuSection', name: s.titre[locale] })),
+};
+---
+
+<Layout locale={locale} title={title} description={description} jsonLd={jsonLd}>
+	<Header locale={locale} />
+	<main id="main-content">
+		<CarteAnnuelleView locale={locale} />
+	</main>
+	<Footer locale={locale} />
+</Layout>

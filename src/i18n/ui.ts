@@ -762,6 +762,7 @@ export function getNavLinks(locale: Locale, options: { withRealisations?: boolea
 	const links = [
 		{ href: home, label: ui.nav.home },
 		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
+		{ href: getRoutePath('carte-annuelle', locale), label: locale === 'fr' ? 'Carte annuelle' : 'Annual menu' },
 		{ href: getRoutePath('location-materiel', locale), label: ui.nav.location },
 		{ href: `${home}#evenements`, label: ui.nav.events },
 		{ href: `${home}#nonor`, label: ui.nav.about },
@@ -780,6 +781,7 @@ export function getFooterNavLinks(locale: Locale) {
 		{ href: getRoutePath('home', locale), label: ui.nav.home },
 		{ href: getRoutePath('prestations', locale), label: ui.nav.prestations },
 		{ href: getRoutePath('location-materiel', locale), label: locale === 'fr' ? 'Location de matériel' : 'Equipment rental' },
+		{ href: getRoutePath('carte-annuelle', locale), label: locale === 'fr' ? 'Carte annuelle' : 'Annual menu' },
 		{ href: getRoutePath('carte-fin-annee', locale), label: locale === 'fr' ? "Carte de fin d'année" : 'Year-end menu' },
 		{ href: getRoutePath('zone', locale), label: ui.nav.zone },
 		{ href: getRoutePath('contact', locale), label: ui.nav.contact },

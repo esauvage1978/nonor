@@ -727,9 +727,9 @@
 			"fr": "week-end",
 			"en": "weekend"
 		},
-		"prix": null,
-		"prixProvisoire": true,
-		"caution": null,
+		"prix": 40,
+		"prixProvisoire": false,
+		"caution": 200,
 		"quantiteMax": null,
 		"image": "machine-barbe-a-papa.webp",
 		"imageAlt": {

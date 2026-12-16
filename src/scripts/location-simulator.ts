@@ -26,7 +26,7 @@ type Copy = {
 	increase: string;
 };
 
-const HARD_MAX = 9999;
+const HARD_MAX = 100;
 
 function formatPrice(value: number, locale: Locale): string {
 	return new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {

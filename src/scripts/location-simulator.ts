@@ -9,6 +9,7 @@ export type SimulatorArticle = {
 	prix: number | null;
 	prixProvisoire: boolean;
 	quantiteMax: number | null;
+	tarifNote?: Bilingual;
 };
 
 type Copy = {
@@ -61,7 +62,8 @@ function buildMessage(
 					? copy.priceForthcoming
 					: `${formatPrice(article.prix, locale)} / ${unit}${article.prixProvisoire ? ` (${copy.provisionalPrice})` : ''}`;
 			const sum = lineTotal === null ? copy.priceForthcoming : formatPrice(lineTotal, locale);
-			return `• ${qty} × ${articleName(article, locale)} — ${priceLabel} — ${sum}`;
+			const note = article.tarifNote?.[locale] ? ` (${article.tarifNote[locale]})` : '';
+			return `• ${qty} × ${articleName(article, locale)} — ${priceLabel}${note} — ${sum}`;
 		})
 		.join('\n');
 	const totalLine =

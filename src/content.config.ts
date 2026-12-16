@@ -231,7 +231,7 @@ const location = defineCollection({
 		nom: t,
 		description: t,
 		unite: t,
-		/** Tarif TTC à l'unité ; null = « prix à venir » */
+		/** Tarif à l'unité (TVA non applicable, art. 293 B du CGI) ; null = « prix à venir » */
 		prix: z.number().nonnegative().nullable(),
 		prixProvisoire: z.boolean().default(false),
 		/** Caution unitaire ; null = non communiquée (ne pas inventer) */
@@ -240,6 +240,10 @@ const location = defineCollection({
 		quantiteMax: z.number().int().positive().nullable(),
 		/** Nom de fichier dans src/assets/location/ ; vide = icône Lucide */
 		image: z.string().default(''),
+		/** Texte alternatif de la photo (bilingue) */
+		imageAlt: tOpt,
+		/** Tarif complémentaire affiché sous le prix (ex. tarif à la journée) */
+		tarifNote: tOpt,
 		icone: locationIcons,
 	}),
 });

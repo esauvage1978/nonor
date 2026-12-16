@@ -15,6 +15,8 @@ export type LocationArticle = {
 	caution: number | null;
 	quantiteMax: number | null;
 	image: string;
+	imageAlt?: { fr: string; en: string };
+	tarifNote?: { fr: string; en: string };
 	icone: IconName;
 };
 

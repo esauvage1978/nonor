@@ -35,6 +35,7 @@ const catalog = articles.map((article) => ({
 	prix: article.prix,
 	prixProvisoire: article.prixProvisoire,
 	quantiteMax: article.quantiteMax,
+	tarifNote: article.tarifNote,
 }));
 
 const copy = {
@@ -94,11 +95,11 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 								return (
 									<li>
 										<article class="loc-card" data-article={article.id}>
-											<div class="loc-card__media" aria-hidden="true">
+											<div class="loc-card__media">
 												{photo ? (
 													<Image
 														src={photo}
-														alt=""
+														alt={article.imageAlt?.[locale] ?? name}
 														class="loc-card__media-img"
 														widths={[72, 144, 216]}
 														sizes="72px"
@@ -108,7 +109,7 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 														decoding="async"
 													/>
 												) : (
-													<Icon name={article.icone} size={36} circle />
+													<span aria-hidden="true"><Icon name={article.icone} size={36} circle /></span>
 												)}
 											</div>
 											<div class="loc-card__body">
@@ -120,6 +121,7 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 														<span class="loc-card__tag">{page.provisionalPrice}</span>
 													)}
 												</p>
+												{article.tarifNote && <p class="loc-card__alt-price">{article.tarifNote[locale]}</p>}
 												{article.caution !== null && (
 													<p class="loc-card__deposit">
 														{page.deposit} : {priceFormat.format(article.caution)}
@@ -303,6 +305,12 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		width: 3rem;
 		height: 3rem;
 		object-fit: contain;
+	}
+
+	.loc-card__alt-price {
+		font-size: 0.85rem;
+		color: var(--color-gray);
+		margin: 0.15rem 0 0;
 	}
 
 	.loc-card__name {

@@ -1,33 +1,611 @@
 [
 	{
-		"id": "mange-debout",
+		"id": "verre-vin",
 		"ordre": 1,
 		"categorie": {
-			"fr": "Mobilier",
-			"en": "Furniture"
+			"fr": "Verres",
+			"en": "Glassware"
 		},
 		"nom": {
-			"fr": "Mange-debout",
-			"en": "Cocktail table"
+			"fr": "Verre à vin 30 cl",
+			"en": "Wine glass 30 cl"
 		},
 		"description": {
-			"fr": "Table haute pour un cocktail, un vin d'honneur ou un buffet.",
-			"en": "High table for a cocktail reception, welcome drink or buffet."
+			"fr": "Verre à vin de 30 cl.",
+			"en": "30 cl wine glass."
 		},
 		"unite": {
 			"fr": "pièce",
 			"en": "item"
 		},
-		"prix": 12,
-		"prixProvisoire": true,
+		"prix": 0.35,
+		"prixProvisoire": false,
 		"caution": null,
 		"quantiteMax": null,
-		"image": "mange-debout.png",
+		"image": "verre-vin.webp",
+		"imageAlt": {
+			"fr": "Verre à vin transparent sur pied",
+			"en": "Clear stemmed wine glass"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "verre-eau",
+		"ordre": 2,
+		"categorie": {
+			"fr": "Verres",
+			"en": "Glassware"
+		},
+		"nom": {
+			"fr": "Verre à eau 23 cl",
+			"en": "Water glass 23 cl"
+		},
+		"description": {
+			"fr": "Verre à eau de 23 cl.",
+			"en": "23 cl water glass."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.35,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "verre-eau.webp",
+		"imageAlt": {
+			"fr": "Verre à eau transparent",
+			"en": "Clear water glass"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "flute",
+		"ordre": 3,
+		"categorie": {
+			"fr": "Verres",
+			"en": "Glassware"
+		},
+		"nom": {
+			"fr": "Flûte 21 cl",
+			"en": "Champagne flute 21 cl"
+		},
+		"description": {
+			"fr": "Flûte à champagne de 21 cl.",
+			"en": "21 cl champagne flute."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.35,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "flute.webp",
+		"imageAlt": {
+			"fr": "Flûte à champagne transparente",
+			"en": "Clear champagne flute"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "verre-mojito",
+		"ordre": 4,
+		"categorie": {
+			"fr": "Verres",
+			"en": "Glassware"
+		},
+		"nom": {
+			"fr": "Verre à mojito 35 cl",
+			"en": "Mojito glass 35 cl"
+		},
+		"description": {
+			"fr": "Grand verre de 35 cl pour mojito et cocktails.",
+			"en": "Large 35 cl glass for mojitos and cocktails."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.5,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "verre-mojito.webp",
+		"imageAlt": {
+			"fr": "Grand verre à mojito transparent",
+			"en": "Large clear mojito glass"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "assiette-petite",
+		"ordre": 5,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Petite assiette 19 cm",
+			"en": "Small plate 19 cm"
+		},
+		"description": {
+			"fr": "Petite assiette plate de 19 cm.",
+			"en": "Small 19 cm dinner plate."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.5,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "assiette-petite.webp",
+		"imageAlt": {
+			"fr": "Petite assiette blanche vue de côté",
+			"en": "Small white plate seen from the side"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "assiette-grande",
+		"ordre": 6,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Grande assiette 25 cm",
+			"en": "Large plate 25 cm"
+		},
+		"description": {
+			"fr": "Grande assiette plate de 25 cm.",
+			"en": "Large 25 cm dinner plate."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.5,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "assiette-grande.webp",
+		"imageAlt": {
+			"fr": "Grande assiette blanche vue de côté",
+			"en": "Large white plate seen from the side"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "assiette-creuse",
+		"ordre": 7,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Assiette creuse 20 cm",
+			"en": "Soup plate 20 cm"
+		},
+		"description": {
+			"fr": "Assiette creuse de 20 cm.",
+			"en": "20 cm soup plate."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.5,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "assiette-creuse.webp",
+		"imageAlt": {
+			"fr": "Assiette creuse blanche vue de côté",
+			"en": "White soup plate seen from the side"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "saladier",
+		"ordre": 8,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Saladier 23 cm",
+			"en": "Salad bowl 23 cm"
+		},
+		"description": {
+			"fr": "Saladier de 23 cm.",
+			"en": "23 cm salad bowl."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 1.0,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "saladier.webp",
+		"imageAlt": {
+			"fr": "Saladier blanc",
+			"en": "White salad bowl"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "couverts",
+		"ordre": 9,
+		"categorie": {
+			"fr": "Vaisselle",
+			"en": "Tableware"
+		},
+		"nom": {
+			"fr": "Couverts, ensemble de 4 pièces",
+			"en": "Cutlery set of 4 pieces"
+		},
+		"description": {
+			"fr": "Ensemble de 4 pièces : fourchette, couteau, cuillère et petite cuillère.",
+			"en": "Set of 4 pieces: fork, knife, spoon and teaspoon."
+		},
+		"unite": {
+			"fr": "lot",
+			"en": "set"
+		},
+		"prix": 0.8,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "couverts.webp",
+		"imageAlt": {
+			"fr": "Ensemble de couverts en inox : fourchette, couteau et cuillères",
+			"en": "Stainless steel cutlery set: fork, knife and spoons"
+		},
+		"icone": "utensils"
+	},
+	{
+		"id": "fontaine",
+		"ordre": 10,
+		"categorie": {
+			"fr": "Boissons et service",
+			"en": "Drinks and serving"
+		},
+		"nom": {
+			"fr": "Fontaine 5 L",
+			"en": "Drinks dispenser 5 L"
+		},
+		"description": {
+			"fr": "Fontaine à boisson de 5 L avec robinet.",
+			"en": "5 L drinks dispenser with tap."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 8,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "fontaine.webp",
+		"imageAlt": {
+			"fr": "Fontaine à boisson en verre avec robinet et couvercle",
+			"en": "Glass drinks dispenser with tap and lid"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "support-fontaine",
+		"ordre": 11,
+		"categorie": {
+			"fr": "Boissons et service",
+			"en": "Drinks and serving"
+		},
+		"nom": {
+			"fr": "Support en bois pour fontaine",
+			"en": "Wooden stand for drinks dispenser"
+		},
+		"description": {
+			"fr": "Support en bois pour surélever la fontaine.",
+			"en": "Wooden stand to raise the drinks dispenser."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 2,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "support-fontaine.webp",
+		"imageAlt": {
+			"fr": "Support en bois clair pour fontaine",
+			"en": "Light wooden stand for drinks dispenser"
+		},
 		"icone": "table"
 	},
 	{
+		"id": "pichet-3l",
+		"ordre": 12,
+		"categorie": {
+			"fr": "Boissons et service",
+			"en": "Drinks and serving"
+		},
+		"nom": {
+			"fr": "Pichet isotherme 3 L",
+			"en": "Insulated jug 3 L"
+		},
+		"description": {
+			"fr": "Pichet isotherme de 3 L pour boissons chaudes ou froides.",
+			"en": "3 L insulated jug for hot or cold drinks."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 10,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "pichet-3l.webp",
+		"imageAlt": {
+			"fr": "Pichet isotherme en inox avec couvercle noir et pompe",
+			"en": "Stainless steel insulated jug with black lid and pump"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "pichet-2l",
+		"ordre": 13,
+		"categorie": {
+			"fr": "Boissons et service",
+			"en": "Drinks and serving"
+		},
+		"nom": {
+			"fr": "Pichet isotherme 2 L",
+			"en": "Insulated jug 2 L"
+		},
+		"description": {
+			"fr": "Pichet isotherme de 2 L pour boissons chaudes ou froides.",
+			"en": "2 L insulated jug for hot or cold drinks."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 7,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "pichet-2l.webp",
+		"imageAlt": {
+			"fr": "Pichet isotherme en inox avec bec verseur",
+			"en": "Stainless steel insulated jug with pouring spout"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "fondue",
+		"ordre": 14,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Service à fondue au chocolat",
+			"en": "Chocolate fondue set"
+		},
+		"description": {
+			"fr": "Service à fondue en céramique pour fondue au chocolat, avec 4 fourchettes à fondue.",
+			"en": "Ceramic fondue set for chocolate fondue, with 4 fondue forks."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 5,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "fondue.webp",
+		"imageAlt": {
+			"fr": "Service à fondue en céramique blanche avec bougie et quatre fourchettes",
+			"en": "White ceramic fondue set with candle and four forks"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "bac-maintien",
+		"ordre": 15,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Bac de maintien au chaud ou au froid 9 L",
+			"en": "9 L hot or cold holding tray"
+		},
+		"description": {
+			"fr": "Bac de 9 L pour maintenir les plats au chaud ou au froid, sur son support avec bougies.",
+			"en": "9 L tray to keep dishes hot or cold, on its stand with fuel holders."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 15,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "bac-maintien.webp",
+		"imageAlt": {
+			"fr": "Chafing dish en inox avec couvercle ouvert et support",
+			"en": "Stainless steel chafing dish with open lid on its stand"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "supports-buffet",
+		"ordre": 16,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Lot de supports pour buffet",
+			"en": "Set of buffet stands"
+		},
+		"description": {
+			"fr": "Lot de supports et présentoirs pour mettre en valeur un buffet.",
+			"en": "Set of stands and display pieces to showcase a buffet."
+		},
+		"unite": {
+			"fr": "lot",
+			"en": "set"
+		},
+		"prix": 20,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "supports-buffet.webp",
+		"imageAlt": {
+			"fr": "Présentoirs de buffet blancs avec gâteaux, macarons et coupes de champagne",
+			"en": "White buffet display stands with cakes, macarons and champagne glasses"
+		},
+		"icone": "table"
+	},
+	{
+		"id": "mange-debout",
+		"ordre": 17,
+		"categorie": {
+			"fr": "Mobilier",
+			"en": "Furniture"
+		},
+		"nom": {
+			"fr": "Mange-debout avec housse",
+			"en": "Cocktail table with cover"
+		},
+		"description": {
+			"fr": "Table haute avec housse pour un cocktail, un vin d'honneur ou un buffet.",
+			"en": "High table with cover for a cocktail reception, welcome drink or buffet."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 8,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "mange-debout.webp",
+		"imageAlt": {
+			"fr": "Mange-debout rond blanc sur piètement pliant noir",
+			"en": "Round white cocktail table on black folding legs"
+		},
+		"icone": "table"
+	},
+	{
+		"id": "tireuse-biere",
+		"ordre": 18,
+		"categorie": {
+			"fr": "Animation",
+			"en": "Entertainment"
+		},
+		"nom": {
+			"fr": "Tireuse à bière, fût de 6 L",
+			"en": "Beer dispenser, 6 L keg"
+		},
+		"description": {
+			"fr": "Tireuse à bière pour fût de 6 L.",
+			"en": "Beer dispenser for a 6 L keg."
+		},
+		"unite": {
+			"fr": "week-end",
+			"en": "weekend"
+		},
+		"prix": 35,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "tireuse-biere.webp",
+		"imageAlt": {
+			"fr": "Tireuse à bière noire avec robinet",
+			"en": "Black beer dispenser with tap"
+		},
+		"icone": "wine",
+		"tarifNote": {
+			"fr": "20 € la journée",
+			"en": "€20 per day"
+		}
+	},
+	{
+		"id": "mur-champagne",
+		"ordre": 19,
+		"categorie": {
+			"fr": "Animation",
+			"en": "Entertainment"
+		},
+		"nom": {
+			"fr": "Mur à champagne avec 45 flûtes",
+			"en": "Champagne wall with 45 flutes"
+		},
+		"description": {
+			"fr": "Mur à champagne blanc, inscription « Champagne », avec 45 flûtes.",
+			"en": "White champagne wall with “Champagne” lettering and 45 flutes."
+		},
+		"unite": {
+			"fr": "week-end",
+			"en": "weekend"
+		},
+		"prix": 40,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "mur-champagne.webp",
+		"imageAlt": {
+			"fr": "Mur à champagne blanc avec trois rangées de flûtes remplies",
+			"en": "White champagne wall with three rows of filled flutes"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "mur-champagne-bois",
+		"ordre": 20,
+		"categorie": {
+			"fr": "Animation",
+			"en": "Entertainment"
+		},
+		"nom": {
+			"fr": "Mur à champagne en bois avec 50 flûtes",
+			"en": "Wooden champagne wall with 50 flutes"
+		},
+		"description": {
+			"fr": "Mur à champagne en bois avec 50 flûtes et guirlande lumineuse.",
+			"en": "Wooden champagne wall with 50 flutes and fairy lights."
+		},
+		"unite": {
+			"fr": "week-end",
+			"en": "weekend"
+		},
+		"prix": 50,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": null,
+		"image": "mur-champagne-bois.webp",
+		"imageAlt": {
+			"fr": "Mur à champagne en bois clair avec flûtes et guirlande lumineuse",
+			"en": "Light wooden champagne wall with flutes and fairy lights"
+		},
+		"icone": "wine"
+	},
+	{
 		"id": "housses-chaise",
-		"ordre": 2,
+		"ordre": 21,
 		"categorie": {
 			"fr": "Linge de table",
 			"en": "Table linen"
@@ -49,11 +627,15 @@
 		"caution": null,
 		"quantiteMax": null,
 		"image": "housse-chaise.png",
+		"imageAlt": {
+			"fr": "Housse de chaise",
+			"en": "Chair cover"
+		},
 		"icone": "armchair"
 	},
 	{
 		"id": "nappes",
-		"ordre": 3,
+		"ordre": 22,
 		"categorie": {
 			"fr": "Linge de table",
 			"en": "Table linen"
@@ -75,11 +657,15 @@
 		"caution": null,
 		"quantiteMax": null,
 		"image": "nappe.png",
+		"imageAlt": {
+			"fr": "Nappe en tissu",
+			"en": "Fabric tablecloth"
+		},
 		"icone": "tablecloth"
 	},
 	{
 		"id": "serviettes",
-		"ordre": 4,
+		"ordre": 23,
 		"categorie": {
 			"fr": "Linge de table",
 			"en": "Table linen"
@@ -101,84 +687,10 @@
 		"caution": null,
 		"quantiteMax": null,
 		"image": "serviette.png",
+		"imageAlt": {
+			"fr": "Serviette de table en tissu",
+			"en": "Fabric table napkin"
+		},
 		"icone": "napkin"
-	},
-	{
-		"id": "verres",
-		"ordre": 5,
-		"categorie": {
-			"fr": "Vaisselle",
-			"en": "Tableware"
-		},
-		"nom": {
-			"fr": "Verre",
-			"en": "Glass"
-		},
-		"description": {
-			"fr": "Verre pour la table ou le cocktail.",
-			"en": "Glass for the table or cocktail reception."
-		},
-		"unite": {
-			"fr": "pièce",
-			"en": "item"
-		},
-		"prix": 0.35,
-		"prixProvisoire": true,
-		"caution": null,
-		"quantiteMax": null,
-		"image": "verre.png",
-		"icone": "wine"
-	},
-	{
-		"id": "assiettes",
-		"ordre": 6,
-		"categorie": {
-			"fr": "Vaisselle",
-			"en": "Tableware"
-		},
-		"nom": {
-			"fr": "Assiette",
-			"en": "Plate"
-		},
-		"description": {
-			"fr": "Assiette pour le service à table.",
-			"en": "Plate for table service."
-		},
-		"unite": {
-			"fr": "pièce",
-			"en": "item"
-		},
-		"prix": 0.35,
-		"prixProvisoire": true,
-		"caution": null,
-		"quantiteMax": null,
-		"image": "assiette.png",
-		"icone": "plate"
-	},
-	{
-		"id": "couverts",
-		"ordre": 7,
-		"categorie": {
-			"fr": "Vaisselle",
-			"en": "Tableware"
-		},
-		"nom": {
-			"fr": "Couverts",
-			"en": "Cutlery"
-		},
-		"description": {
-			"fr": "Pièce de couvert (fourchette, couteau ou cuillère).",
-			"en": "Single piece of cutlery (fork, knife or spoon)."
-		},
-		"unite": {
-			"fr": "pièce",
-			"en": "item"
-		},
-		"prix": 0.3,
-		"prixProvisoire": true,
-		"caution": null,
-		"quantiteMax": null,
-		"image": "couverts.png",
-		"icone": "utensils"
 	}
 ]

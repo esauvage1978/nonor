@@ -453,7 +453,7 @@ const fr: UiStrings = {
 		subtitle: 'Pour vos réceptions',
 		title: 'Location de matériel',
 		intro:
-			'Pour accompagner un buffet, un cocktail ou un repas, Éléonore peut aussi vous proposer la location de matériel de réception. Composez votre sélection : le total affiché est indicatif, et un devis définitif vous sera adressé sur demande. Le catalogue est encore en cours de constitution.',
+			'Pour accompagner un buffet, un cocktail ou un repas, Éléonore peut aussi vous proposer la location de matériel de réception. Composez votre sélection : le total affiché est indicatif, et un devis définitif vous sera adressé sur demande.',
 		seoDescription:
 			"Location de matériel de réception près d'Armentières : mange-debout, housses de chaise, nappes, serviettes, verres, assiettes et couverts. Simulateur de devis indicatif, tarifs provisoires.",
 		banner: 'Prix provisoires, à titre indicatif',
@@ -706,7 +706,7 @@ const en: UiStrings = {
 		subtitle: 'For your receptions',
 		title: 'Equipment rental',
 		intro:
-			'To accompany a buffet, cocktail reception or meal, Éléonore can also provide event equipment for hire. Build your selection below: the total shown is indicative, and a firm quote will be sent on request. The catalogue is still being put together.',
+			'To accompany a buffet, cocktail reception or meal, Éléonore can also provide event equipment for hire. Build your selection below: the total shown is indicative, and a firm quote will be sent on request.',
 		seoDescription:
 			'Event equipment hire near Armentières: cocktail tables, chair covers, tablecloths, napkins, glasses, plates and cutlery. Indicative quote calculator with provisional prices.',
 		banner: 'Provisional prices, for guidance only',

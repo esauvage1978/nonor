@@ -97,7 +97,7 @@ const t = fr
 		<img src={sprig.src} width={sprig.width} height={sprig.height} alt="" class="ca-menu__art" loading="lazy" aria-hidden="true" />
 		{
 			sections.map((s) => (
-				<section class="ca-section" id={`ca-${s.id}`} aria-labelledby={`ca-${s.id}-title`}>
+				<section class:list={['ca-section', { 'ca-section--wide': s.type === 'buffets' }]} id={`ca-${s.id}`} aria-labelledby={`ca-${s.id}-title`}>
 					<header class="ca-section__head">
 						<h2 id={`ca-${s.id}-title`} class="ca-section__title">
 							{s.titre[locale]}
@@ -612,22 +612,55 @@ const t = fr
 		color: var(--color-ink-soft);
 	}
 
-	.ca-buffets {
-		display: grid;
-		gap: 1rem;
-		grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+	/* Buffets : la section sort de la colonne de 60 rem pour laisser respirer les cartes */
+	.ca-section--wide {
+		--ca-breakout: max(0px, (100vw - 100% - 3rem) / 2);
+		margin-inline: calc(-1 * min(var(--ca-breakout), 12rem));
 	}
 
-	@media (min-width: 1100px) {
+	.ca-buffets {
+		display: grid;
+		gap: 1.25rem;
+		grid-template-columns: minmax(0, 1fr);
+		align-items: stretch;
+	}
+
+	@media (min-width: 560px) {
 		.ca-buffets {
-			grid-template-columns: repeat(5, 1fr);
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	/* dernière carte seule sur sa rangée : centrée */
+	@media (min-width: 560px) and (max-width: 899px) {
+		.ca-buffet:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
+			justify-self: center;
+			width: calc(50% - 0.625rem);
+		}
+	}
+
+	/* 3 colonnes puis 2, dernière rangée centrée */
+	@media (min-width: 900px) {
+		.ca-buffets {
+			grid-template-columns: repeat(6, minmax(0, 1fr));
+			gap: 1.5rem;
+		}
+
+		.ca-buffet {
+			grid-column: span 2;
+		}
+
+		.ca-buffet:nth-child(4) {
+			grid-column: 2 / span 2;
 		}
 	}
 
 	.ca-buffet {
 		display: flex;
 		flex-direction: column;
-		padding: 1.25rem 1rem 1.4rem;
+		min-width: 0;
+		padding: 1.6rem 1.5rem 1.75rem;
 		text-align: center;
 		background: #fff;
 		border: 1px solid var(--color-gold);
@@ -643,11 +676,11 @@ const t = fr
 	}
 
 	.ca-buffet__price {
-		margin: 0.15rem 0 0.9rem;
-		padding-bottom: 0.6rem;
+		margin: 0.2rem 0 1rem;
+		padding-bottom: 0.75rem;
 		border-bottom: 1px solid var(--color-gold);
 		font-family: var(--font-serif);
-		font-size: 2.2rem;
+		font-size: 2.4rem;
 		line-height: 1.1;
 		color: var(--color-gold-text);
 	}
@@ -657,10 +690,11 @@ const t = fr
 		margin: 0;
 		padding: 0;
 		display: grid;
-		gap: 0.3rem;
-		font-size: var(--text-sm);
+		gap: 0.45rem;
+		font-size: var(--text-base);
 		line-height: 1.45;
 		color: var(--color-ink);
+		text-wrap: balance;
 	}
 
 	.ca-buffets__text {

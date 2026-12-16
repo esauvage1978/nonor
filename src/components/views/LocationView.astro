@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import type { Locale } from '../../i18n/config';
 import { getRoutePath } from '../../i18n/routes';
 import { getUi } from '../../i18n/ui';
@@ -23,6 +23,25 @@ const articles = await getLocationArticles();
 const groups = groupLocationArticles(articles, locale);
 const contactHref = getRoutePath('contact', locale);
 const showProvisionalBanner = hasProvisionalPrices(articles);
+const zoomLabels =
+	locale === 'fr'
+		? { open: 'Agrandir la photo', close: 'Fermer', dialog: 'Photo agrandie' }
+		: { open: 'Enlarge photo', close: 'Close', dialog: 'Enlarged photo' };
+
+/** Version haute résolution (fond transparent) affichée dans la lightbox. */
+const zoomSources = new Map<string, string>();
+for (const article of articles) {
+	if (!article.image || zoomSources.has(article.image)) continue;
+	const photo = resolveLocationImage(article.image);
+	const large = await getImage({
+		src: photo,
+		format: 'webp',
+		width: Math.min(photo.width, 1200),
+		quality: 88,
+	});
+	zoomSources.set(article.image, large.src);
+}
+
 const priceFormat = new Intl.NumberFormat(locale === 'fr' ? 'fr-FR' : 'en-GB', {
 	style: 'currency',
 	currency: 'EUR',
@@ -95,8 +114,16 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 								return (
 									<li>
 										<article class="loc-card" data-article={article.id}>
-											<div class="loc-card__media">
+											<div class:list={['loc-card__media', { 'loc-card__media--photo': photo }]}>
 												{photo ? (
+													<button
+														type="button"
+														class="loc-card__zoom"
+														data-zoom-src={zoomSources.get(article.image!)}
+														data-zoom-alt={article.imageAlt?.[locale] ?? name}
+														data-zoom-caption={name}
+														aria-label={`${zoomLabels.open} : ${name}`}
+													>
 													<Image
 														src={photo}
 														alt={article.imageAlt?.[locale] ?? name}
@@ -108,6 +135,7 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 														loading="lazy"
 														decoding="async"
 													/>
+													</button>
 												) : (
 													<span aria-hidden="true"><Icon name={article.icone} size={36} circle /></span>
 												)}
@@ -201,8 +229,44 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 	</div>
 </section>
 
+<dialog class="loc-lightbox" aria-label={zoomLabels.dialog} data-loc-lightbox>
+	<figure class="loc-lightbox__figure">
+		<img class="loc-lightbox__img" alt="" data-loc-lightbox-img />
+		<figcaption class="loc-lightbox__caption" data-loc-lightbox-caption></figcaption>
+	</figure>
+	<button type="button" class="loc-lightbox__close" aria-label={zoomLabels.close} data-loc-lightbox-close>×</button>
+</dialog>
+
 <script>
 	import '../../scripts/location-simulator';
+</script>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('[data-loc-lightbox]');
+	if (dialog) {
+		const img = dialog.querySelector<HTMLImageElement>('[data-loc-lightbox-img]')!;
+		const caption = dialog.querySelector<HTMLElement>('[data-loc-lightbox-caption]')!;
+		let opener: HTMLElement | null = null;
+		document.querySelectorAll<HTMLButtonElement>('.loc-card__zoom').forEach((btn) =>
+			btn.addEventListener('click', () => {
+				opener = btn;
+				img.src = btn.dataset.zoomSrc ?? '';
+				img.alt = btn.dataset.zoomAlt ?? '';
+				caption.textContent = btn.dataset.zoomCaption ?? '';
+				dialog.showModal();
+			}),
+		);
+		dialog.querySelector('[data-loc-lightbox-close]')?.addEventListener('click', () => dialog.close());
+		// Clic en dehors de la photo (fond ou marges de la boîte) : fermeture.
+		dialog.addEventListener('click', (e) => {
+			const target = e.target as HTMLElement;
+			if (target === dialog || target.classList.contains('loc-lightbox__figure')) dialog.close();
+		});
+		dialog.addEventListener('close', () => {
+			img.removeAttribute('src');
+			opener?.focus();
+		});
+	}
 </script>
 
 <style>
@@ -305,6 +369,116 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		width: 3rem;
 		height: 3rem;
 		object-fit: contain;
+	}
+
+	/* Photos détourées : l'objet se pose directement sur le fond beige de la carte. */
+	.loc-card__media--photo {
+		width: 5.5rem;
+		height: 5.5rem;
+		border: 0;
+		border-radius: 0;
+		overflow: visible;
+		background: transparent;
+	}
+
+	.loc-card__zoom {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 100%;
+		height: 100%;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		cursor: zoom-in;
+		-webkit-tap-highlight-color: transparent;
+	}
+
+	.loc-card__media--photo img,
+	.loc-card__media--photo .loc-card__media-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		transition: transform 0.3s ease;
+	}
+
+	.loc-card__zoom:hover img,
+	.loc-card__zoom:focus-visible img {
+		transform: scale(1.07);
+	}
+
+	.loc-card__zoom:focus-visible {
+		outline: 2px solid var(--color-gold);
+		outline-offset: 3px;
+	}
+
+	.loc-lightbox {
+		width: min(94vw, 720px);
+		max-width: 94vw;
+		max-height: 94vh;
+		max-height: 94dvh;
+		padding: 0;
+		border: 0;
+		background: transparent;
+		color: var(--color-ink);
+		overflow: visible;
+	}
+
+	.loc-lightbox::backdrop {
+		background: rgba(30, 25, 21, 0.78);
+	}
+
+	.loc-lightbox__figure {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		gap: 0.75rem;
+		margin: 0;
+		padding: 1rem;
+	}
+
+	.loc-lightbox__img {
+		display: block;
+		width: auto;
+		height: auto;
+		max-width: 100%;
+		max-height: calc(90vh - 5rem);
+		max-height: calc(90dvh - 5rem);
+		object-fit: contain;
+		filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.35));
+	}
+
+	.loc-lightbox__caption {
+		padding: 0.35rem 1rem;
+		border-radius: 999px;
+		background: rgba(250, 248, 245, 0.94);
+		font-family: var(--font-serif);
+		font-size: 1rem;
+		text-align: center;
+	}
+
+	.loc-lightbox__close {
+		position: absolute;
+		top: 0;
+		right: 0;
+		width: 2.75rem;
+		height: 2.75rem;
+		border: 0;
+		border-radius: 50%;
+		background: rgba(250, 248, 245, 0.94);
+		color: var(--color-ink);
+		font-size: 1.6rem;
+		line-height: 1;
+		cursor: pointer;
+		box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+	}
+
+	@media (max-width: 480px) {
+		.loc-card__media--photo {
+			width: 4.75rem;
+			height: 4.75rem;
+		}
 	}
 
 	.loc-card__alt-price {

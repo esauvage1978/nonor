@@ -621,35 +621,6 @@
 		"icone": "armchair"
 	},
 	{
-		"id": "nappes",
-		"ordre": 22,
-		"categorie": {
-			"fr": "Linge de table",
-			"en": "Table linen"
-		},
-		"nom": {
-			"fr": "Nappe",
-			"en": "Tablecloth"
-		},
-		"description": {
-			"fr": "Nappe en tissu pour habiller une table de réception.",
-			"en": "Fabric tablecloth to dress a reception table."
-		},
-		"unite": {
-			"fr": "pièce",
-			"en": "item"
-		},
-		"prix": 10,
-		"prixProvisoire": true,
-		"quantiteMax": null,
-		"image": "nappe.png",
-		"imageAlt": {
-			"fr": "Nappe en tissu",
-			"en": "Fabric tablecloth"
-		},
-		"icone": "tablecloth"
-	},
-	{
 		"id": "serviettes",
 		"ordre": 23,
 		"categorie": {
@@ -690,15 +661,15 @@
 			"en": "Popcorn machine"
 		},
 		"description": {
-			"fr": "Machine à pop-corn de comptoir à parois vitrées, avec cuve chauffante et éclairage intérieur. Environ 48 gobelets par fournée.",
-			"en": "Countertop popcorn machine with glass walls, heating kettle and interior light. About 48 cups per batch."
+			"fr": "Machine à pop-corn de comptoir à parois vitrées, avec cuve chauffante et éclairage intérieur. Environ 48 gobelets par fournée. À rendre vidée et sale.",
+			"en": "Countertop popcorn machine with glass walls, heating kettle and interior light. About 48 cups per batch. To be returned emptied and unwashed."
 		},
 		"unite": {
 			"fr": "week-end",
 			"en": "weekend"
 		},
-		"prix": null,
-		"prixProvisoire": true,
+		"prix": 35,
+		"prixProvisoire": false,
 		"caution": null,
 		"quantiteMax": null,
 		"image": "machine-pop-corn.webp",
@@ -720,14 +691,14 @@
 			"en": "Candy floss machine"
 		},
 		"description": {
-			"fr": "Machine à barbe à papa avec cuve en inox de 52 cm et coupole transparente. Idéale pour animer un anniversaire ou une réception.",
-			"en": "Candy floss machine with a 52 cm stainless steel bowl and a transparent dome. Ideal for a birthday party or reception."
+			"fr": "Machine à barbe à papa avec cuve en inox de 52 cm et coupole transparente. Idéale pour animer un anniversaire ou une réception. À rendre vidée et sale.",
+			"en": "Candy floss machine with a 52 cm stainless steel bowl and a transparent dome. Ideal for a birthday party or reception. To be returned emptied and unwashed."
 		},
 		"unite": {
 			"fr": "week-end",
 			"en": "weekend"
 		},
-		"prix": 40,
+		"prix": 35,
 		"prixProvisoire": false,
 		"caution": 200,
 		"quantiteMax": null,
@@ -737,5 +708,240 @@
 			"en": "Red candy floss machine with stainless steel bowl and transparent dome"
 		},
 		"icone": "table"
+	},
+	{
+		"id": "rechaud-gaz",
+		"ordre": 26,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Réchaud gaz",
+			"en": "Gas stove"
+		},
+		"description": {
+			"fr": "Quand les plaques de cuisson ne suffisent pas, nos réchauds sont là. Fonctionne au butane (non fourni). Détendeur inclus.",
+			"en": "When the hobs are not enough, our stoves are here to help. Runs on butane (not supplied). Regulator included."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 35,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": 1,
+		"image": "rechaud-gaz.webp",
+		"imageAlt": {
+			"fr": "Réchaud gaz en inox à un feu",
+			"en": "Single-burner stainless steel gas stove"
+		},
+		"icone": "utensils"
+	},
+	{
+		"id": "friteuse-8l",
+		"ordre": 27,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Friteuse 8 L",
+			"en": "Deep fryer 8 L"
+		},
+		"description": {
+			"fr": "Friteuse électrique de 8 L avec panier et couvercle.",
+			"en": "8 L electric deep fryer with basket and lid."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 30,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": 3,
+		"image": "friteuse-8l.webp",
+		"imageAlt": {
+			"fr": "Friteuse électrique en inox avec panier et couvercle",
+			"en": "Stainless steel electric deep fryer with basket and lid"
+		},
+		"icone": "utensils"
+	},
+	{
+		"id": "chafing-dish-electrique",
+		"ordre": 28,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Chafing dish électrique",
+			"en": "Electric chafing dish"
+		},
+		"description": {
+			"fr": "Chafing dish électrique pour maintenir les plats au chaud.",
+			"en": "Electric chafing dish to keep dishes warm."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 20,
+		"prixProvisoire": false,
+		"caution": null,
+		"quantiteMax": 2,
+		"image": "chafing-dish-electrique.webp",
+		"imageAlt": {
+			"fr": "Chafing dish électrique en inox avec couvercle",
+			"en": "Stainless steel electric chafing dish with lid"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "presentoir-acrylique",
+		"ordre": 29,
+		"categorie": {
+			"fr": "Buffet et maintien en température",
+			"en": "Buffet and temperature control"
+		},
+		"nom": {
+			"fr": "Présentoir carré en acrylique à 4 étages",
+			"en": "Square 4-tier acrylic display stand"
+		},
+		"description": {
+			"fr": "Présentoir carré en acrylique à 4 étages, pour cupcakes, mignardises ou petits fours.",
+			"en": "Square 4-tier acrylic display stand for cupcakes, petits fours or bite-size treats."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 8,
+		"prixProvisoire": false,
+		"quantiteMax": 1,
+		"image": "presentoir-acrylique-4-etages.webp",
+		"imageAlt": {
+			"fr": "Présentoir carré en acrylique transparent à 4 étages garni de cupcakes",
+			"en": "Clear square 4-tier acrylic stand filled with cupcakes"
+		},
+		"icone": "plate"
+	},
+	{
+		"id": "flute-17cl",
+		"ordre": 30,
+		"categorie": {
+			"fr": "Verres",
+			"en": "Glassware"
+		},
+		"nom": {
+			"fr": "Flûte 17 cl",
+			"en": "Champagne flute 17 cl"
+		},
+		"description": {
+			"fr": "Flûte de 17 cl, idéale pour un vin d’honneur.",
+			"en": "17 cl flute, ideal for a welcome drink."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 0.3,
+		"prixProvisoire": false,
+		"quantiteMax": 200,
+		"image": "flute-17cl.webp",
+		"imageAlt": {
+			"fr": "Flûte à champagne transparente",
+			"en": "Clear champagne flute"
+		},
+		"icone": "wine"
+	},
+	{
+		"id": "nappe-ronde-275",
+		"ordre": 31,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Nappe ronde en polyester, diamètre 275 cm",
+			"en": "Round polyester tablecloth, 275 cm diameter"
+		},
+		"description": {
+			"fr": "Nappe ronde en polyester de 275 cm de diamètre. À rendre secouée et sale.",
+			"en": "Round polyester tablecloth, 275 cm in diameter. To be returned shaken out and unwashed."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 10,
+		"prixProvisoire": false,
+		"quantiteMax": 18,
+		"image": "nappe-ronde-275.webp",
+		"imageAlt": {
+			"fr": "Nappe ronde blanche sur une table ronde",
+			"en": "White round tablecloth on a round table"
+		},
+		"icone": "tablecloth"
+	},
+	{
+		"id": "nappe-rectangulaire-153x260",
+		"ordre": 32,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Nappe rectangulaire en polyester 153 × 260 cm",
+			"en": "Rectangular polyester tablecloth 153 × 260 cm"
+		},
+		"description": {
+			"fr": "Nappe rectangulaire en polyester de 153 × 260 cm. À rendre secouée et sale.",
+			"en": "Rectangular polyester tablecloth, 153 × 260 cm. To be returned shaken out and unwashed."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 10,
+		"prixProvisoire": false,
+		"quantiteMax": 10,
+		"image": "nappe-rectangulaire-153x260.webp",
+		"imageAlt": {
+			"fr": "Nappe rectangulaire blanche sur une table",
+			"en": "White rectangular tablecloth on a table"
+		},
+		"icone": "tablecloth"
+	},
+	{
+		"id": "nappe-extensible-180",
+		"ordre": 33,
+		"categorie": {
+			"fr": "Linge de table",
+			"en": "Table linen"
+		},
+		"nom": {
+			"fr": "Nappe blanche extensible pour table rectangulaire de 180 cm",
+			"en": "White stretch tablecloth for 180 cm rectangular tables"
+		},
+		"description": {
+			"fr": "Nappe blanche extensible pour tables rectangulaires de 180 cm. À rendre secouée et sale.",
+			"en": "White stretch tablecloth for 180 cm rectangular tables. To be returned shaken out and unwashed."
+		},
+		"unite": {
+			"fr": "pièce",
+			"en": "item"
+		},
+		"prix": 10,
+		"prixProvisoire": false,
+		"quantiteMax": 5,
+		"image": "nappe-extensible-180.webp",
+		"imageAlt": {
+			"fr": "Table rectangulaire habillée d’une nappe blanche extensible plissée",
+			"en": "Rectangular table dressed with a pleated white stretch tablecloth"
+		},
+		"icone": "tablecloth"
 	}
 ]

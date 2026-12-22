@@ -10,6 +10,8 @@ export type SimulatorArticle = {
 	prixProvisoire: boolean;
 	quantiteMax: number | null;
 	tarifNote?: Bilingual;
+	/** Absente = pas de caution ; null = montant à venir */
+	caution?: number | null;
 };
 
 type Copy = {
@@ -22,6 +24,9 @@ type Copy = {
 	messageIntro: string;
 	messageTotal: string;
 	messageFooter: string;
+	depositTotalForthcoming: string;
+	depositPending: string;
+	messageDeposit: string;
 	decrease: string;
 	increase: string;
 };
@@ -52,6 +57,7 @@ function buildMessage(
 	total: number | null,
 	partial: boolean,
 	provisional: boolean,
+	depositLabel: string | null = null,
 ): string {
 	const intro = copy.messageIntro;
 	const body = lines
@@ -77,7 +83,8 @@ function buildMessage(
 	]
 		.filter(Boolean)
 		.join(' ');
-	return `${intro}\n\n${body}\n\n${totalLine}\n${notes}`;
+	const depositLine = depositLabel ? `\n${copy.messageDeposit.replace('{deposit}', depositLabel)}` : '';
+	return `${intro}\n\n${body}\n\n${totalLine}${depositLine}\n${notes}`;
 }
 
 function init(): void {
@@ -101,6 +108,8 @@ function init(): void {
 	const quoteLinks = root.querySelectorAll<HTMLAnchorElement>('[data-quote-link]');
 	const sticky = root.querySelector<HTMLElement>('[data-sticky-total]');
 	const stickyValue = root.querySelector<HTMLElement>('[data-sticky-value]');
+	const depositRow = root.querySelector<HTMLElement>('[data-deposit-row]');
+	const depositValue = root.querySelector<HTMLElement>('[data-deposit-value]');
 
 	function currentQty(id: string): number {
 		const input = root.querySelector<HTMLInputElement>(`[data-qty="${id}"]`);
@@ -145,6 +154,20 @@ function init(): void {
 		const provisional = lines.some((line) => line.article.prixProvisoire && line.article.prix !== null);
 		const displayTotal = nonePriced || lines.length === 0 ? null : total;
 
+		// Cumul des cautions : quantité × caution chiffrée, « à venir » si une caution n'est pas encore fixée.
+		const withDeposit = lines.filter((line) => line.article.caution !== undefined);
+		const knownDeposit = withDeposit.filter((line) => typeof line.article.caution === 'number');
+		const pendingDeposit = withDeposit.length > knownDeposit.length;
+		const depositSum = knownDeposit.reduce((sum, line) => sum + (line.article.caution as number) * line.qty, 0);
+		const depositLabel =
+			withDeposit.length === 0
+				? null
+				: knownDeposit.length === 0
+					? copy.depositTotalForthcoming
+					: `${formatPrice(depositSum, locale)}${pendingDeposit ? ` ${copy.depositPending}` : ''}`;
+		if (depositRow) depositRow.hidden = depositLabel === null;
+		if (depositValue) depositValue.textContent = depositLabel ?? '—';
+
 		if (recapList && recapEmpty) {
 			recapEmpty.hidden = lines.length > 0;
 			recapList.replaceChildren();
@@ -183,7 +206,7 @@ function init(): void {
 						params.set('prestation', 'location-materiel');
 						params.set(
 							'message',
-							buildMessage(locale, copy, lines, displayTotal, partial || nonePriced, provisional),
+							buildMessage(locale, copy, lines, displayTotal, partial || nonePriced, provisional, depositLabel),
 						);
 						return `${contactPath}?${params.toString()}#formulaire`;
 					})();

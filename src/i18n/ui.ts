@@ -213,6 +213,10 @@ export interface UiStrings {
 		provisionalNote: string;
 		deposit: string;
 		depositForthcoming: string;
+		depositTotal: string;
+		depositTotalForthcoming: string;
+		depositPending: string;
+		messageDeposit: string;
 		termsTitle: string;
 		termsLimit: string;
 		termsReturn: string;
@@ -476,6 +480,10 @@ const fr: UiStrings = {
 		provisionalNote: 'Prix provisoires, à titre indicatif.',
 		deposit: 'Caution',
 		depositForthcoming: 'montant à venir',
+		depositTotal: 'Caution totale',
+		depositTotalForthcoming: 'À venir',
+		depositPending: '(+ à venir)',
+		messageDeposit: 'Caution totale : {deposit}',
 		termsTitle: 'Conditions de location',
 		termsLimit: 'La location de matériel est prévue pour 100 personnes maximum.',
 		termsReturn: 'Pas besoin de laver : la vaisselle et les verres se rendent sales. Merci simplement de vider les verres, de débarrasser la vaisselle de tout reste alimentaire et de secouer le linge avant de le rendre.',
@@ -735,6 +743,10 @@ const en: UiStrings = {
 		provisionalNote: 'Provisional prices, for guidance only.',
 		deposit: 'Deposit',
 		depositForthcoming: 'amount to be confirmed',
+		depositTotal: 'Total deposit',
+		depositTotalForthcoming: 'To be confirmed',
+		depositPending: '(+ to be confirmed)',
+		messageDeposit: 'Total deposit: {deposit}',
 		termsTitle: 'Rental conditions',
 		termsLimit: 'Equipment rental is intended for a maximum of 100 guests.',
 		termsReturn: 'No need to wash: tableware and glasses are returned dirty. Please simply empty the glasses, clear the tableware of any food leftovers and shake out the linen before returning it.',

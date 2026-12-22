@@ -56,6 +56,7 @@ const catalog = articles.map((article) => ({
 	prixProvisoire: article.prixProvisoire,
 	quantiteMax: article.quantiteMax,
 	tarifNote: article.tarifNote,
+	caution: article.caution,
 }));
 
 const copy = {
@@ -68,6 +69,9 @@ const copy = {
 	messageIntro: page.messageIntro,
 	messageTotal: page.messageTotal,
 	messageFooter: page.messageFooter,
+	depositTotalForthcoming: page.depositTotalForthcoming,
+	depositPending: page.depositPending,
+	messageDeposit: page.messageDeposit,
 	decrease: page.decrease,
 	increase: page.increase,
 };
@@ -206,6 +210,10 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 				<p class="loc-recap__total">
 					<span>{page.totalLabel}</span>
 					<strong data-total-value aria-live="polite">—</strong>
+				</p>
+				<p class="loc-recap__total loc-recap__deposit" data-deposit-row hidden>
+					<span>{page.depositTotal}</span>
+					<strong data-deposit-value aria-live="polite">—</strong>
 				</p>
 				<p class="loc-recap__notes" data-total-notes></p>
 				<a
@@ -700,6 +708,20 @@ function qtyLabel(name: string, action: 'decrease' | 'increase' | 'input'): stri
 		letter-spacing: 0;
 		text-transform: none;
 		color: var(--color-ink);
+	}
+
+	.loc-recap__deposit {
+		border-top: none;
+		margin-top: 0;
+		padding-top: 0.25rem;
+	}
+
+	.loc-recap__deposit strong {
+		font-size: 1.15rem;
+	}
+
+	.loc-recap__deposit[hidden] {
+		display: none;
 	}
 
 	.loc-recap__notes {
